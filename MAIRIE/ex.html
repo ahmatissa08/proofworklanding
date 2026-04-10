@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyse SWOT et Décisions Stratégiques - ServiLocal</title>
+    <style>
+        @media print {
+            .no-print { display: none; }
+            body { margin: 0; }
+            .page-break { page-break-after: always; }
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2C5F2D 0%, #97BC62 100%);
+            color: white;
+            padding: 60px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 60px;
+        }
+
+        h1 {
+            color: #2C5F2D;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 4px solid #97BC62;
+            padding-bottom: 1rem;
+        }
+
+        h2 {
+            color: #2C5F2D;
+            font-size: 2rem;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            color: #2C5F2D;
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        h4 {
+            color: #555;
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.8rem;
+        }
+
+        .swot-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px;
+            background: #333;
+            margin: 3rem 0;
+            border: 2px solid #333;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .swot-quadrant {
+            padding: 40px;
+            min-height: 400px;
+        }
+
+        .swot-strengths {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+        }
+
+        .swot-weaknesses {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+        }
+
+        .swot-opportunities {
+            background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+        }
+
+        .swot-threats {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+        }
+
+        .swot-quadrant h3 {
+            margin-top: 0;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .swot-quadrant ul {
+            margin-left: 1.5rem;
+        }
+
+        .swot-quadrant li {
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .matrix-container {
+            margin: 3rem 0;
+        }
+
+        .tows-matrix {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .tows-matrix th {
+            background: #2C5F2D;
+            color: white;
+            padding: 20px;
+            font-size: 1.1rem;
+            text-align: left;
+        }
+
+        .tows-matrix td {
+            padding: 25px;
+            border: 1px solid #ddd;
+            vertical-align: top;
+        }
+
+        .tows-matrix tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .tows-header {
+            background: #97BC62 !important;
+            color: white !important;
+            font-weight: bold;
+            font-size: 1.05rem;
+        }
+
+        .strategy-card {
+            background: white;
+            border-left: 5px solid #2C5F2D;
+            padding: 25px;
+            margin: 2rem 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-radius: 8px;
+        }
+
+        .strategy-card h4 {
+            color: #2C5F2D;
+            margin-top: 0;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .priority-high {
+            border-left-color: #d32f2f;
+        }
+
+        .priority-medium {
+            border-left-color: #f57c00;
+        }
+
+        .priority-low {
+            border-left-color: #388e3c;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .badge-high {
+            background: #ffcdd2;
+            color: #c62828;
+        }
+
+        .badge-medium {
+            background: #ffe0b2;
+            color: #e65100;
+        }
+
+        .badge-low {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .badge-critical {
+            background: #d32f2f;
+            color: white;
+        }
+
+        .decision-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+        }
+
+        .decision-table th {
+            background: #2C5F2D;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .decision-table td {
+            padding: 15px;
+            border: 1px solid #ddd;
+        }
+
+        .decision-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .action-box {
+            background: linear-gradient(135deg, #2C5F2D 0%, #97BC62 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .action-box h3 {
+            color: white;
+            margin-top: 0;
+        }
+
+        .action-box ul {
+            margin-left: 1.5rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+            margin: 3rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #97BC62;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 20px;
+            margin-bottom: 30px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid #2C5F2D;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -50px;
+            top: 25px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #2C5F2D;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #97BC62;
+        }
+
+        .timeline-item h4 {
+            margin-top: 0;
+            color: #2C5F2D;
+        }
+
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2C5F2D;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        .print-btn:hover {
+            background: #97BC62;
+        }
+
+        .highlight-box {
+            background: #f0f8f0;
+            border-left: 5px solid #2C5F2D;
+            padding: 20px;
+            margin: 2rem 0;
+            border-radius: 5px;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-top: 4px solid #2C5F2D;
+        }
+
+        .metric-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2C5F2D;
+        }
+
+        .page-break {
+            page-break-after: always;
+        }
+    </style>
+</head>
+<body>
+    <button class="print-btn no-print" onclick="window.print()">📄 Imprimer / PDF</button>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎯 Analyse SWOT & Décisions Stratégiques</h1>
+            <p>ServiLocal - Plateforme de Services Locaux</p>
+            <p style="margin-top: 1rem; font-size: 1rem;">Document Stratégique | Mars 2026</p>
+        </div>
+
+        <!-- Introduction -->
+        <div class="content">
+            <h1>Introduction</h1>
+            <p>Ce document présente une analyse stratégique approfondie de ServiLocal, incluant une analyse SWOT complète et les décisions stratégiques qui en découlent. L'objectif est de fournir un cadre clair pour la prise de décision et l'exécution opérationnelle des 36 prochains mois.</p>
+
+            <div class="highlight-box">
+                <h3>📊 Méthodologie</h3>
+                <p>Cette analyse combine :</p>
+                <ul>
+                    <li><strong>Analyse interne</strong> : Évaluation de nos forces et faiblesses organisationnelles</li>
+                    <li><strong>Analyse externe</strong> : Identification des opportunités et menaces du marché</li>
+                    <li><strong>Matrice TOWS</strong> : Croisement des facteurs pour définir des stratégies concrètes</li>
+                    <li><strong>Priorisation</strong> : Classement des actions selon impact et urgence</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Analyse SWOT Détaillée -->
+        <div class="content">
+            <h1>1. Analyse SWOT Détaillée</h1>
+
+            <div class="swot-container">
+                <div class="swot-quadrant swot-strengths">
+                    <h3>💪 FORCES (Strengths)</h3>
+                    <ul>
+                        <li><strong>Solution complète et intégrée</strong> : Plateforme tout-en-un (recherche, réservation, paiement, avis) qui élimine les frictions</li>
+                        <li><strong>Technologie mobile-first</strong> : Interface responsive optimisée pour smartphone (70% du trafic attendu)</li>
+                        <li><strong>Processus de vérification robuste</strong> : Validation des documents, assurances et qualifications des prestataires</li>
+                        <li><strong>Interface bilingue (FR/AR)</strong> : Adaptée au marché marocain avec support linguistique complet</li>
+                        <li><strong>Commission attractive</strong> : 10-18% vs 20-25% chez concurrents internationaux</li>
+                        <li><strong>Équipe locale</strong> : Connaissance approfondie du marché, culture et comportements d'achat</li>
+                        <li><strong>Prototype fonctionnel</strong> : MVP déjà développé, réduisant le time-to-market</li>
+                        <li><strong>Modèle économique testé</strong> : Marketplace biface avec effet de réseau démontré internationalement</li>
+                    </ul>
+                </div>
+
+                <div class="swot-quadrant swot-weaknesses">
+                    <h3>⚠️ FAIBLESSES (Weaknesses)</h3>
+                    <ul>
+                        <li><strong>Marque inconnue</strong> : Nouvelle entité sans notoriété ni capital de confiance établi</li>
+                        <li><strong>Dépendance masse critique</strong> : Besoin d'atteindre 1000+ prestataires et 80K utilisateurs pour effet réseau</li>
+                        <li><strong>Budget marketing limité</strong> : 485K MAD An 1 vs millions pour concurrents établis</li>
+                        <li><strong>Équipe initiale réduite</strong> : 8 personnes seulement au démarrage, risque de surcharge</li>
+                        <li><strong>Absence de track record</strong> : Pas d'historique de transactions ni d'études de cas</li>
+                        <li><strong>Coûts d'acquisition élevés</strong> : 35 MAD/client en An 1, impactant la rentabilité</li>
+                        <li><strong>Éducation du marché nécessaire</strong> : Nombreux prestataires peu familiers avec digital</li>
+                        <li><strong>Cash flow négatif An 1</strong> : -666K MAD, dépendance au financement</li>
+                    </ul>
+                </div>
+
+                <div class="swot-quadrant swot-opportunities">
+                    <h3>🚀 OPPORTUNITÉS (Opportunities)</h3>
+                    <ul>
+                        <li><strong>Marché en forte croissance</strong> : +15% annuel, 2,8 Mds MAD avec seulement 8% digitalisé</li>
+                        <li><strong>Pénétration smartphone</strong> : 67% et croissante, facilitant l'adoption</li>
+                        <li><strong>Concurrence digitale limitée</strong> : Aucun acteur dominant établi localement</li>
+                        <li><strong>Politiques de digitalisation</strong> : Programmes gouvernementaux "Maroc Digital 2030"</li>
+                        <li><strong>Urbanisation rapide</strong> : Croissance des grandes villes créant + de demande</li>
+                        <li><strong>Changement comportemental post-COVID</strong> : +35% demande services à domicile</li>
+                        <li><strong>Expansion géographique</strong> : 4 grandes villes puis 15+ villes secondaires</li>
+                        <li><strong>Partenariats stratégiques</strong> : Assureurs, banques, promoteurs immobiliers</li>
+                        <li><strong>Diversification revenus</strong> : Assurance, marketplace produits, services B2B</li>
+                        <li><strong>Acquisition stratégique</strong> : Intérêt potentiel d'Orange, Maroc Telecom, acteurs internationaux</li>
+                    </ul>
+                </div>
+
+                <div class="swot-quadrant swot-threats">
+                    <h3>⚡ MENACES (Threats)</h3>
+                    <ul>
+                        <li><strong>Entrée grands acteurs internationaux</strong> : TaskRabbit, Thumbtack pourraient localiser leur offre</li>
+                        <li><strong>Guerre des prix</strong> : Concurrents pourraient casser les prix avec financement massif</li>
+                        <li><strong>Problèmes de qualité</strong> : Un incident majeur pourrait ruiner la réputation</li>
+                        <li><strong>Résistance au changement</strong> : Prestataires traditionnels peu enclins à payer commissions</li>
+                        <li><strong>Réglementation</strong> : Nouvelles lois sur plateformes digitales ou statut travailleurs</li>
+                        <li><strong>Récession économique</strong> : Réduction dépenses discrétionnaires des ménages</li>
+                        <li><strong>Dépendance technologique</strong> : Panne serveurs, cyberattaques, bugs critiques</li>
+                        <li><strong>Désintermédiation</strong> : Clients/prestataires se contactent directement après 1ère mise en relation</li>
+                        <li><strong>Copycats locaux</strong> : Clonage du modèle par entrepreneurs locaux</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2>1.1 Analyse Quantitative des Facteurs SWOT</h2>
+
+            <table class="decision-table">
+                <thead>
+                    <tr>
+                        <th>Catégorie</th>
+                        <th>Facteur</th>
+                        <th>Impact (1-10)</th>
+                        <th>Contrôlabilité (1-10)</th>
+                        <th>Score Pondéré</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #d4edda;">
+                        <td rowspan="3"><strong>Forces</strong></td>
+                        <td>Solution complète intégrée</td>
+                        <td>9</td>
+                        <td>10</td>
+                        <td><strong>90</strong></td>
+                    </tr>
+                    <tr style="background: #d4edda;">
+                        <td>Commission attractive</td>
+                        <td>8</td>
+                        <td>9</td>
+                        <td><strong>72</strong></td>
+                    </tr>
+                    <tr style="background: #d4edda;">
+                        <td>Équipe locale experte</td>
+                        <td>7</td>
+                        <td>8</td>
+                        <td><strong>56</strong></td>
+                    </tr>
+                    <tr style="background: #fff3cd;">
+                        <td rowspan="3"><strong>Faiblesses</strong></td>
+                        <td>Marque inconnue</td>
+                        <td>9</td>
+                        <td>7</td>
+                        <td><strong>63</strong></td>
+                    </tr>
+                    <tr style="background: #fff3cd;">
+                        <td>Dépendance masse critique</td>
+                        <td>10</td>
+                        <td>6</td>
+                        <td><strong>60</strong></td>
+                    </tr>
+                    <tr style="background: #fff3cd;">
+                        <td>Budget marketing limité</td>
+                        <td>7</td>
+                        <td>8</td>
+                        <td><strong>56</strong></td>
+                    </tr>
+                    <tr style="background: #d1ecf1;">
+                        <td rowspan="3"><strong>Opportunités</strong></td>
+                        <td>Marché en forte croissance</td>
+                        <td>10</td>
+                        <td>3</td>
+                        <td><strong>30</strong></td>
+                    </tr>
+                    <tr style="background: #d1ecf1;">
+                        <td>Concurrence limitée</td>
+                        <td>9</td>
+                        <td>5</td>
+                        <td><strong>45</strong></td>
+                    </tr>
+                    <tr style="background: #d1ecf1;">
+                        <td>Expansion géographique</td>
+                        <td>8</td>
+                        <td>9</td>
+                        <td><strong>72</strong></td>
+                    </tr>
+                    <tr style="background: #f8d7da;">
+                        <td rowspan="3"><strong>Menaces</strong></td>
+                        <td>Entrée grands acteurs</td>
+                        <td>9</td>
+                        <td>2</td>
+                        <td><strong>18</strong></td>
+                    </tr>
+                    <tr style="background: #f8d7da;">
+                        <td>Problèmes qualité service</td>
+                        <td>10</td>
+                        <td>7</td>
+                        <td><strong>70</strong></td>
+                    </tr>
+                    <tr style="background: #f8d7da;">
+                        <td>Désintermédiation</td>
+                        <td>7</td>
+                        <td>6</td>
+                        <td><strong>42</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="highlight-box">
+                <h4>🎯 Insights Clés de l'Analyse Quantitative</h4>
+                <ul>
+                    <li><strong>Force principale :</strong> Solution complète intégrée (score 90) - à capitaliser dans le marketing</li>
+                    <li><strong>Faiblesse critique :</strong> Dépendance à la masse critique (score 60) - priorité absolue</li>
+                    <li><strong>Opportunité majeure :</strong> Expansion géographique (score 72) - planification dès An 1</li>
+                    <li><strong>Menace sérieuse :</strong> Problèmes de qualité (score 70) - investir dans contrôle qualité</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Matrice TOWS -->
+        <div class="content">
+            <h1>2. Matrice TOWS (Stratégies Croisées)</h1>
+
+            <p>La matrice TOWS croise les facteurs SWOT pour générer des stratégies actionnables :</p>
+
+            <table class="tows-matrix">
+                <thead>
+                    <tr>
+                        <th style="width: 15%;"></th>
+                        <th style="width: 42.5%;">💪 FORCES</th>
+                        <th style="width: 42.5%;">⚠️ FAIBLESSES</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="tows-header">🚀 OPPORTUNITÉS</td>
+                        <td>
+                            <strong>Stratégies SO (Maxi-Maxi)</strong><br>
+                            <em>Utiliser les forces pour saisir les opportunités</em><br><br>
+                            
+                            <strong>S1-O1 :</strong> Capitaliser sur notre solution complète pour capturer rapidement la croissance du marché digitalisé (+15%/an)<br><br>
+                            
+                            <strong>S2-O2 :</strong> Exploiter notre technologie mobile-first pour conquérir les 67% d'utilisateurs smartphone<br><br>
+                            
+                            <strong>S3-O3 :</strong> Utiliser notre processus de vérification comme différenciateur face à la concurrence faible<br><br>
+                            
+                            <strong>S5-O8 :</strong> Proposer nos commissions attractives (10-18%) pour créer des partenariats stratégiques avec banques/assureurs<br><br>
+                            
+                            <strong>S6-O7 :</strong> Tirer parti de notre connaissance locale pour une expansion géographique rapide et efficace
+                        </td>
+                        <td>
+                            <strong>Stratégies WO (Mini-Maxi)</strong><br>
+                            <em>Surmonter les faiblesses pour saisir les opportunités</em><br><br>
+                            
+                            <strong>W1-O4 :</strong> S'appuyer sur les programmes gouvernementaux de digitalisation pour gagner en crédibilité et notoriété<br><br>
+                            
+                            <strong>W2-O1 :</strong> Profiter de la forte croissance du marché pour atteindre rapidement la masse critique nécessaire<br><br>
+                            
+                            <strong>W3-O9 :</strong> Compenser le budget marketing limité par des partenariats stratégiques à coût réduit<br><br>
+                            
+                            <strong>W7-O4 :</strong> Utiliser les initiatives gouvernementales pour éduquer le marché et former les prestataires<br><br>
+                            
+                            <strong>W8-O10 :</strong> Viser une acquisition stratégique rapide pour compenser le cash flow négatif An 1
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="tows-header">⚡ MENACES</td>
+                        <td>
+                            <strong>Stratégies ST (Maxi-Mini)</strong><br>
+                            <em>Utiliser les forces pour éviter les menaces</em><br><br>
+                            
+                            <strong>S1-T1 :</strong> Créer une barrière à l'entrée avec notre solution complète avant l'arrivée des géants internationaux<br><br>
+                            
+                            <strong>S3-T3 :</strong> Notre processus de vérification robuste minimise les risques de problèmes de qualité<br><br>
+                            
+                            <strong>S5-T2 :</strong> Nos commissions déjà compétitives nous protègent d'une guerre des prix<br><br>
+                            
+                            <strong>S6-T4 :</strong> Notre équipe locale peut mieux convaincre les prestataires traditionnels résistants au changement<br><br>
+                            
+                            <strong>S7-T8 :</strong> Intégrer des mécanismes anti-désintermédiation dès le prototype (paiements intégrés, programme fidélité)
+                        </td>
+                        <td>
+                            <strong>Stratégies WT (Mini-Mini)</strong><br>
+                            <em>Minimiser les faiblesses et éviter les menaces</em><br><br>
+                            
+                            <strong>W1-T1 :</strong> Construire rapidement la notoriété de marque avant l'arrivée des acteurs internationaux (marketing agressif)<br><br>
+                            
+                            <strong>W2-T8 :</strong> Atteindre la masse critique rapidement pour créer un effet réseau qui limite la désintermédiation<br><br>
+                            
+                            <strong>W4-T7 :</strong> Recruter une équipe tech solide pour assurer la stabilité technologique<br><br>
+                            
+                            <strong>W3-T2 :</strong> Optimiser le budget marketing pour maximiser ROI et éviter d'être submergé par concurrents mieux financés<br><br>
+                            
+                            <strong>W8-T6 :</strong> Atteindre la rentabilité rapidement pour résister à une éventuelle récession
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Décisions Stratégiques -->
+        <div class="content">
+            <h1>3. Prises de Décisions Stratégiques</h1>
+
+            <p>Suite à l'analyse SWOT et TOWS, voici les décisions stratégiques majeures pour ServiLocal, classées par priorité et impact :</p>
+
+            <h2>3.1 Décisions Stratégiques Critiques (An 1)</h2>
+
+            <div class="strategy-card priority-high">
+                <h4>🎯 DÉCISION #1 : Focus Géographique Strict</h4>
+                <span class="badge badge-critical">CRITIQUE</span>
+                <span class="badge badge-high">PRIORITÉ 1</span>
+                <p><strong>Décision :</strong> Lancer UNIQUEMENT à Casablanca en An 1, refuser toute expansion prématurée.</p>
+                
+                <p><strong>Rationale :</strong></p>
+                <ul>
+                    <li>Concentrer 100% des ressources marketing sur un seul marché pour atteindre rapidement la masse critique (1000 prestataires, 80K utilisateurs)</li>
+                    <li>Casablanca représente 35% du marché total adressable</li>
+                    <li>Éviter la dispersion des ressources humaines et financières limitées</li>
+                    <li>Créer un effet réseau local fort avant d'attaquer d'autres villes</li>
+                </ul>
+
+                <p><strong>Métriques de Succès :</strong></p>
+                <ul>
+                    <li>✅ 500 prestataires actifs à Casablanca (Mois 6)</li>
+                    <li>✅ 50 000 utilisateurs enregistrés (Mois 12)</li>
+                    <li>✅ 2 500 transactions/mois (Mois 12)</li>
+                    <li>✅ Densité : 1 prestataire pour 100 utilisateurs</li>
+                </ul>
+
+                <p><strong>Date de Révision :</strong> Mois 10 pour décider expansion An 2</p>
+            </div>
+
+            <div class="strategy-card priority-high">
+                <h4>🎯 DÉCISION #2 : Stratégie "Poulet-Œuf" - Prestataires d'Abord</h4>
+                <span class="badge badge-high">PRIORITÉ 1</span>
+                <p><strong>Décision :</strong> Recruter 200 prestataires AVANT le lancement public aux consommateurs.</p>
+                
+                <p><strong>Rationale :</strong></p>
+                <ul>
+                    <li>Problème classique des marketplaces : clients arrivent, ne trouvent pas d'offre, abandonnent</li>
+                    <li>Solution : "Seed Supply First" - construire l'offre avant de générer la demande</li>
+                    <li>3 mois de pré-lancement pour recruter 200 prestataires via vente directe</li>
+                    <li>Une fois l'offre établie, activation massive du marketing client</li>
+                </ul>
+
+                <p><strong>Plan d'Exécution :</strong></p>
+                <ul>
+                    <li><strong>Mois 1-3 :</strong> Équipe commerciale terrain recrute 200 prestataires (67/mois)</li>
+                    <li><strong>Mois 4 :</strong> Soft launch avec premiers utilisateurs beta (1 000 personnes)</li>
+                    <li><strong>Mois 5 :</strong> Lancement public grand public avec 200+ prestataires actifs</li>
+                </ul>
+
+                <p><strong>Budget Alloué :</strong> 150K MAD pour recrutement prestataires (commissions, incentives, commercial)</p>
+            </div>
+
+            <div class="strategy-card priority-high">
+                <h4>🎯 DÉCISION #3 : Qualité > Quantité - Vérification Stricte</h4>
+                <span class="badge badge-high">PRIORITÉ 1</span>
+                <p><strong>Décision :</strong> Investir dans un processus de vérification manuel et rigoureux, quitte à ralentir l'onboarding.</p>
+                
+                <p><strong>Rationale :</strong></p>
+                <ul>
+                    <li>La confiance est notre actif #1 - un incident grave ruinerait la marque naissante</li>
+                    <li>Différenciation vs groupes Facebook/WhatsApp qui n'ont aucune vérification</li>
+                    <li>Justifie notre commission (clients paient pour la sécurité et la qualité)</li>
+                    <li>Coût : 1 personne full-time (salaire 60K MAD/an) pour vérifier ~500 prestataires/an</li>
+                </ul>
+
+                <p><strong>Processus de Vérification :</strong></p>
+                <ol>
+                    <li>Vérification identité (CIN, registre commerce si applicable)</li>
+                    <li>Validation qualifications (diplômes, certifications métier)</li>
+                    <li>Vérification assurance responsabilité civile professionnelle</li>
+                    <li>Appel téléphonique de qualification (15 min)</li>
+                    <li>Test de premier service avec client mystère (optionnel pour catégories critiques)</li>
+                    <li>Délai moyen d'approbation : 48-72h</li>
+                </ol>
+
+                <p><strong>Taux de Rejet Acceptable :</strong> 20-30% des candidatures (qualité prime sur quantité)</p>
+            </div>
+
+            <div class="strategy-card priority-medium">
+                <h4>🎯 DÉCISION #4 : Paiement Intégré Obligatoire (Année 2)</h4>
+                <span class="badge badge-medium">PRIORITÉ 2</span>
+                <p><strong>Décision :</strong> Rendre le paiement via plateforme OBLIGATOIRE à partir de l'An 2 pour réduire la désintermédiation.</p>
+                
+                <p><strong>Rationale :</strong></p>
+                <ul>
+                    <li>Menace critique : après 1ère mise en relation, client et prestataire se contactent directement</li>
+                    <li>Paiement intégré = lock-in puissant (récurrence, historique, protection acheteur/vendeur)</li>
+                    <li>An 1 : optionnel pour faciliter adoption (friction moindre)</li>
+                    <li>An 2 : obligatoire une fois effet réseau établi</li>
+                </ul>
+
+                <p><strong>Mesures Anti-Désintermédiation :</strong></p>
+                <ul>
+                    <li>💳 Paiement intégré avec protection achat</li>
+                    <li>🎁 Programme de fidélité (points perdus si hors plateforme)</li>
+                    <li>📊 Tableau de bord prestataire avec analytics (incitation à rester)</li>
+                    <li>⚖️ Clause contractuelle interdisant contournement</li>
+                    <li>🔍 Détection patterns suspects (même client/prestataire, 0 transaction)</li>
+                </ul>
+
+                <p><strong>KPI de Suivi :</strong> Taux de désintermédiation < 15% (objectif An 2)</p>
+            </div>
+
+            <div class="strategy-card priority-medium">
+                <h4>🎯 DÉCISION #5 : Marketing Performance-Driven Pure</h4>
+                <span class="badge badge-medium">PRIORITÉ 2</span>
+                <p><strong>Décision :</strong> En An 1, 100% du budget marketing digital sera alloué à des canaux mesurables avec ROI clair (Facebook Ads, Google Ads, référence).</p>
+                
+                <p><strong>Rationale :</strong></p>
+                <ul>
+                    <li>Budget limité (175K MAD digital An 1) nécessite efficacité maximale</li>
+                    <li>Zéro budget sur "brand awareness" non mesurable (TV, radio, affichage)</li>
+                    <li>Chaque dirham doit être traçable jusqu'à l'acquisition client</li>
+                    <li>Objectif : CAC ≤ 35 MAD avec LTV de 180 MAD (ratio 5:1)</li>
+                </ul>
+
+                <p><strong>Mix Marketing An 1 :</strong></p>
+                <table class="decision-table" style="margin-top: 1rem;">
+                    <tr>
+                        <td><strong>Facebook/Instagram Ads</strong></td>
+                        <td>50% (87,5K MAD)</td>
+                        <td>Ciblage géographique précis, audiences lookalike</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Google Search Ads</strong></td>
+                        <td>25% (43,7K MAD)</td>
+                        <td>Mots-clés intent fort ("plombier Casablanca urgent")</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Programme Parrainage</strong></td>
+                        <td>15% (26,2K MAD)</td>
+                        <td>15% réduction pour parrain + filleul, viral</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Partenariats Locaux</strong></td>
+                        <td>10% (17,5K MAD)</td>
+                        <td>Cafés, résidences, syndics de copropriété</td>
+                    </tr>
+                </table>
+
+                <p><strong>Règle d'Or :</strong> Toute campagne avec CAC > 40 MAD est stoppée immédiatement et budget réalloué.</p>
+            </div>
+
+            <h2>3.2 Décisions Opérationnelles Clés</h2>
+
+            <div class="strategy-card priority-low">
+                <h4>🎯 DÉCISION #6 : Équipe Lean avec Freelances</h4>
+                <span class="badge badge-low">PRIORITÉ 3</span>
+                <p><strong>Décision :</strong> Maintenir une équipe core de 8 personnes en CDI + compléter avec freelances selon les besoins.</p>
+                
+                <p><strong>Structure Équipe An 1 :</strong></p>
+                <ul>
+                    <li><strong>Core Team (8 CDI) :</strong> 
+                        <ul>
+                            <li>1 CEO/Fondateur</li>
+                            <li>1 CTO + 2 Développeurs</li>
+                            <li>1 Responsable Marketing</li>
+                            <li>2 Commerciaux terrain (prestataires)</li>
+                            <li>1 Support Client / Opérations</li>
+                        </ul>
+                    </li>
+                    <li><strong>Freelances (variable) :</strong>
+                        <ul>
+                            <li>Designer UI/UX (missions ponctuelles)</li>
+                            <li>Copywriter / Content creator</li>
+                            <li>Community Manager (temps partiel)</li>
+                            <li>Développeurs pour features spécifiques</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <p><strong>Économies :</strong> -30% sur masse salariale vs équipe full-time équivalente</p>
+            </div>
+
+            <div class="strategy-card priority-low">
+                <h4>🎯 DÉCISION #7 : Tarification Dynamique dès le Début</h4>
+                <span class="badge badge-low">PRIORITÉ 3</span>
+                <p><strong>Décision :</strong> Implémenter une tarification différenciée selon le type de prestataire et le volume de transactions.</p>
+                
+                <p><strong>Structure Tarifaire Confirmée :</strong></p>
+                <table class="decision-table" style="margin-top: 1rem;">
+                    <tr>
+                        <th>Plan</th>
+                        <th>Abonnement</th>
+                        <th>Commission</th>
+                        <th>Cible</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Starter</strong></td>
+                        <td>Gratuit</td>
+                        <td>18%</td>
+                        <td>Nouveaux prestataires, faible volume (< 5 trans./mois)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pro</strong></td>
+                        <td>299 MAD/mois</td>
+                        <td>12%</td>
+                        <td>Prestataires réguliers (5-20 trans./mois)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Premium</strong></td>
+                        <td>599 MAD/mois</td>
+                        <td>10%</td>
+                        <td>Prestataires intensifs (> 20 trans./mois)</td>
+                    </tr>
+                </table>
+
+                <p><strong>Rationale :</strong> Les prestataires à fort volume ont intérêt à payer l'abonnement (économie nette sur commissions). Exemple : 20 transactions/mois à 450 MAD = économie de 720 MAD/mois avec plan Premium (599 MAD) vs gratuit.</p>
+            </div>
+
+            <h2>3.3 Décisions Technologiques</h2>
+
+            <div class="strategy-card priority-medium">
+                <h4>🎯 DÉCISION #8 : Architecture Cloud-Native dès le Départ</h4>
+                <span class="badge badge-medium">PRIORITÉ 2</span>
+                <p><strong>Décision :</strong> Construire sur AWS/Google Cloud avec architecture microservices pour scalabilité future.</p>
+                
+                <p><strong>Stack Technologique Validée :</strong></p>
+                <ul>
+                    <li><strong>Frontend :</strong> React.js + Next.js (SEO + performance)</li>
+                    <li><strong>Mobile :</strong> React Native (code partagé iOS/Android)</li>
+                    <li><strong>Backend :</strong> Node.js + Express (API RESTful)</li>
+                    <li><strong>Base de données :</strong> PostgreSQL (relationnel) + Redis (cache)</li>
+                    <li><strong>Hosting :</strong> AWS (ou Google Cloud selon coûts)</li>
+                    <li><strong>CDN :</strong> CloudFlare pour performance globale</li>
+                    <li><strong>Monitoring :</strong> Datadog ou Sentry</li>
+                </ul>
+
+                <p><strong>Coût Infrastructure An 1 :</strong> 48K MAD (~4K MAD/mois) - scalable selon usage</p>
+
+                <p><strong>Principe :</strong> "Build for scale from day 1" - éviter la dette technique qui coûtera 10x plus cher en An 2-3.</p>
+            </div>
+
+            <h2>3.4 Décisions Financières</h2>
+
+            <div class="strategy-card priority-high">
+                <h4>🎯 DÉCISION #9 : Runway de 18 Mois Minimum</h4>
+                <span class="badge badge-high">PRIORITÉ 1</span>
+                <p><strong>Décision :</strong> Lever 900K MAD pour assurer 18 mois d'opération sans nouveau financement, même en cas de retards.</p>
+                
+                <p><strong>Rationale :</strong></p>
+                <ul>
+                    <li>Point mort prévu mois 15 - besoin de marge de sécurité</li>
+                    <li>Éviter la "death spiral" : pas d'argent → réduction équipe → croissance ralentie → plus difficile de lever</li>
+                    <li>Pouvoir négocier prochaine levée en position de force (pas de pression de trésorerie)</li>
+                    <li>Buffer pour absorber retards de développement ou obstacles imprévus</li>
+                </ul>
+
+                <p><strong>Structure Levée :</strong></p>
+                <ul>
+                    <li>300K MAD : Capital fondateurs + F&F (33%)</li>
+                    <li>400K MAD : Business Angels (44%)</li>
+                    <li>200K MAD : Prêt bancaire / fonds innovation (22%)</li>
+                </ul>
+
+                <p><strong>Dilution :</strong> Viser 20-30% pour investisseurs externes (valorisation post-money 3-4M MAD)</p>
+            </div>
+
+            <div class="strategy-card priority-medium">
+                <h4>🎯 DÉCISION #10 : Métriques North Star</h4>
+                <span class="badge badge-medium">PRIORITÉ 2</span>
+                <p><strong>Décision :</strong> Définir 3 métriques North Star mesurées hebdomadairement et communiquées à toute l'équipe.</p>
+                
+                <p><strong>3 Métriques North Star :</strong></p>
+                <ol>
+                    <li><strong>GMV Hebdomadaire (Gross Merchandise Value)</strong>
+                        <ul>
+                            <li>Volume total des transactions sur la plateforme</li>
+                            <li>Objectif An 1 : Atteindre 270K MAD/semaine (= 14M MAD/an)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Taux de Rétention M1</strong>
+                        <ul>
+                            <li>% de nouveaux utilisateurs qui reviennent au mois 1</li>
+                            <li>Objectif : > 40% (signe de product-market fit)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Ratio Supply/Demand</strong>
+                        <ul>
+                            <li>Nombre d'utilisateurs actifs par prestataire actif</li>
+                            <li>Objectif : 100:1 (équilibre marketplace saine)</li>
+                        </ul>
+                    </li>
+                </ol>
+
+                <p><strong>Cadence :</strong> Réunion équipe tous les lundis 9h pour review des 3 métriques + décisions actions correctives.</p>
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Roadmap Stratégique -->
+        <div class="content">
+            <h1>4. Roadmap d'Exécution Stratégique</h1>
+
+            <h2>4.1 Timeline des Décisions Critiques</h2>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>🗓️ MOIS 1-2 : Phase de Préparation</h4>
+                    <ul>
+                        <li>✅ Clôture levée de fonds (900K MAD)</li>
+                        <li>✅ Recrutement CTO + 2 développeurs</li>
+                        <li>✅ Recrutement 2 commerciaux terrain</li>
+                        <li>✅ Configuration infrastructure cloud (AWS/GCP)</li>
+                        <li>✅ Lancement campagne recrutement prestataires</li>
+                        <li>✅ Définition process de vérification détaillé</li>
+                    </ul>
+                    <p><strong>Livrable :</strong> Équipe complète, infrastructure prête, pipeline de 50 prestataires candidats</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>🗓️ MOIS 3-4 : Développement & Acquisition Supply</h4>
+                    <ul>
+                        <li>✅ Développement backend + authentification</li>
+                        <li>✅ Intégration système de paiement (CMI)</li>
+                        <li>✅ Recrutement de 200 prestataires vérifiés</li>
+                        <li>✅ Formation prestataires à la plateforme</li>
+                        <li>✅ Tests internes et debugging</li>
+                        <li>✅ Création contenu marketing (vidéos, photos)</li>
+                    </ul>
+                    <p><strong>Livrable :</strong> Plateforme V1.0 fonctionnelle, 200 prestataires prêts, matériel marketing créé</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>🗓️ MOIS 5 : Soft Launch (Beta Privée)</h4>
+                    <ul>
+                        <li>✅ Invitation de 1 000 beta users (famille, amis, réseau)</li>
+                        <li>✅ Monitoring intensif (bugs, UX, feedback)</li>
+                        <li>✅ Objectif : 100 transactions test</li>
+                        <li>✅ Itérations rapides sur feedback</li>
+                        <li>✅ Préparation campagne marketing lancement public</li>
+                    </ul>
+                    <p><strong>Livrable :</strong> Plateforme stabilisée, premiers avis clients collectés, bugs critiques résolus</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>🗓️ MOIS 6 : Lancement Public (Casablanca)</h4>
+                    <ul>
+                        <li>🚀 Campagne marketing massive (Facebook/Instagram/Google)</li>
+                        <li>🚀 Relations presse (médias tech, économie)</li>
+                        <li>🚀 Événement de lancement (webinar, rencontre prestataires)</li>
+                        <li>🚀 Activation programme de parrainage</li>
+                        <li>🚀 Objectif : 5 000 nouveaux inscrits mois 6</li>
+                    </ul>
+                    <p><strong>Livrable :</strong> 5K utilisateurs, 500 prestataires actifs, 500 transactions/mois</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>🗓️ MOIS 7-12 : Scaling & Optimisation</h4>
+                    <ul>
+                        <li>📈 Scaling marketing basé sur ROI canaux</li>
+                        <li>📈 Optimisation conversion (A/B tests)</li>
+                        <li>📈 Développement app mobile (React Native)</li>
+                        <li>📈 Ajout messagerie interne plateforme</li>
+                        <li>📈 Expansion équipe (+3 personnes)</li>
+                        <li>📈 Objectif fin An 1 : 50K utilisateurs, 2 500 transactions/mois</li>
+                    </ul>
+                    <p><strong>Livrable :</strong> App mobile lancée, 50K utilisateurs, GMV mensuel 1,1M MAD</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>🗓️ MOIS 13-18 : Expansion Géographique</h4>
+                    <ul>
+                        <li>🌍 Lancement Rabat (mois 13)</li>
+                        <li>🌍 Lancement Marrakech (mois 15)</li>
+                        <li>🌍 Réplication playbook Casablanca</li>
+                        <li>🌍 Recrutement équipes commerciales locales</li>
+                        <li>🌍 Adaptation marketing par ville</li>
+                        <li>🌍 Objectif fin An 2 : 180K utilisateurs, 12K transactions/mois</li>
+                    </ul>
+                    <p><strong>Livrable :</strong> Présence 3 villes majeures, point mort atteint (mois 15)</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>🗓️ MOIS 19-36 : Consolidation & Innovation</h4>
+                    <ul>
+                        <li>🏆 Expansion 4ème ville (Tanger/Fès)</li>
+                        <li>🏆 Lancement marketplace produits (outils, pièces)</li>
+                        <li>🏆 Développement IA pour recommandations</li>
+                        <li>🏆 Programme d'assurance services</li>
+                        <li>🏆 Partenariats stratégiques (banques, assurances)</li>
+                        <li>🏆 Objectif fin An 3 : 500K utilisateurs, 35K transactions/mois</li>
+                    </ul>
+                    <p><strong>Livrable :</strong> Leader national établi, rentabilité forte (50% marge nette), préparation levée Série A ou exit</p>
+                </div>
+            </div>
+
+            <h2>4.2 Critères de Go/No-Go pour Chaque Phase</h2>
+
+            <table class="decision-table">
+                <thead>
+                    <tr>
+                        <th>Phase</th>
+                        <th>Critères de Succès (GO)</th>
+                        <th>Signaux d'Alarme (NO-GO)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Soft Launch → Public Launch</strong></td>
+                        <td>
+                            • 100+ transactions beta<br>
+                            • NPS > 30<br>
+                            • Bugs critiques = 0<br>
+                            • Taux conversion > 8%
+                        </td>
+                        <td>
+                            • Bugs bloquants persistants<br>
+                            • Taux de désintermédiation > 40%<br>
+                            • NPS < 10<br>
+                            • Taux de plaintes > 20%
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Casablanca → Expansion</strong></td>
+                        <td>
+                            • 50K utilisateurs actifs Casa<br>
+                            • 500 prestataires actifs<br>
+                            • GMV 1M+ MAD/mois<br>
+                            • CAC < 30 MAD<br>
+                            • Trésorerie > 200K MAD
+                        </td>
+                        <td>
+                            • GMV stagnant (< 700K/mois)<br>
+                            • CAC > 45 MAD<br>
+                            • Churn prestataires > 25%<br>
+                            • Trésorerie < 150K MAD
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>An 2 → An 3 (Scale Up)</strong></td>
+                        <td>
+                            • 180K utilisateurs An 2<br>
+                            • 3+ villes couvertes<br>
+                            • EBITDA positif<br>
+                            • Ratio LTV/CAC > 10<br>
+                            • NPS > 50
+                        </td>
+                        <td>
+                            • Croissance ralentie (< 100%)<br>
+                            • EBITDA négatif mois 18+<br>
+                            • Ratio LTV/CAC < 5<br>
+                            • Nouveaux concurrents captent > 20% marché
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Risques et Contingences -->
+        <div class="content">
+            <h1>5. Gestion des Risques et Plans de Contingence</h1>
+
+            <h2>5.1 Matrice de Risques Stratégiques</h2>
+
+            <table class="decision-table">
+                <thead>
+                    <tr>
+                        <th>Risque</th>
+                        <th>Probabilité</th>
+                        <th>Impact</th>
+                        <th>Score</th>
+                        <th>Plan de Contingence</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #ffebee;">
+                        <td><strong>Échec à atteindre masse critique</strong></td>
+                        <td>Moyen (40%)</td>
+                        <td>Critique</td>
+                        <td>🔴 8/10</td>
+                        <td>
+                            • Pivot vers modèle B2B (entreprises cherchent services pour employés)<br>
+                            • Fusion avec concurrent similaire<br>
+                            • Réduction drastique coûts + focus ultra-niche (ex: uniquement plomberie)
+                        </td>
+                    </tr>
+                    <tr style="background: #ffebee;">
+                        <td><strong>Incident majeur de qualité (accident, fraude)</strong></td>
+                        <td>Faible (15%)</td>
+                        <td>Critique</td>
+                        <td>🔴 7/10</td>
+                        <td>
+                            • Assurance responsabilité civile plateforme (prime 30K MAD/an)<br>
+                            • Fonds de garantie client (50K MAD bloqués)<br>
+                            • Plan de communication de crise préparé<br>
+                            • Suspension immédiate prestataire + investigation
+                        </td>
+                    </tr>
+                    <tr style="background: #fff3e0;">
+                        <td><strong>Concurrent bien financé entre sur marché</strong></td>
+                        <td>Élevé (60%)</td>
+                        <td>Moyen</td>
+                        <td>🟠 6/10</td>
+                        <td>
+                            • Accélérer atteinte masse critique (marketing agressif)<br>
+                            • Créer partenariats exclusifs avec top prestataires<br>
+                            • Différenciation via qualité/vérification strict<br>
+                            • Considérer alliance/rachat par concurrent
+                        </td>
+                    </tr>
+                    <tr style="background: #fff3e0;">
+                        <td><strong>Burn rate plus élevé que prévu</strong></td>
+                        <td>Moyen (35%)</td>
+                        <td>Moyen</td>
+                        <td>🟠 5/10</td>
+                        <td>
+                            • Trigger : Trésorerie < 300K MAD à Mois 6<br>
+                            • Actions : Réduction équipe (-2 personnes), gel recrutements<br>
+                            • Augmentation commissions (+2%)<br>
+                            • Bridge financing 200K MAD auprès investisseurs existants
+                        </td>
+                    </tr>
+                    <tr style="background: #fff9c4;">
+                        <td><strong>Taux de désintermédiation élevé</strong></td>
+                        <td>Moyen (40%)</td>
+                        <td>Moyen</td>
+                        <td>🟡 5/10</td>
+                        <td>
+                            • Rendre paiement obligatoire plus tôt (Mois 9 vs 12)<br>
+                            • Programme fidélité ultra-agressif<br>
+                            • Facturation prestataires qui contournent (clause pénale)<br>
+                            • Détection automatisée patterns suspects
+                        </td>
+                    </tr>
+                    <tr style="background: #e8f5e9;">
+                        <td><strong>Problèmes techniques/bugs majeurs</strong></td>
+                        <td>Faible (20%)</td>
+                        <td>Moyen</td>
+                        <td>🟢 3/10</td>
+                        <td>
+                            • Architecture cloud scalable dès départ<br>
+                            • Monitoring 24/7 (Datadog/Sentry)<br>
+                            • CTO expérimenté avec track record<br>
+                            • Budget contingence tech (50K MAD)
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>5.2 Indicateurs d'Alerte Précoce</h2>
+
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <div class="metric-label">🚨 Alerte Rouge - Action Immédiate</div>
+                    <div class="metric-value" style="font-size: 1.2rem;">
+                        • Trésorerie < 200K MAD<br>
+                        • CAC > 50 MAD<br>
+                        • Churn > 70% M1<br>
+                        • Croissance GMV < 5%/mois
+                    </div>
+                </div>
+
+                <div class="metric-card" style="border-top-color: #f57c00;">
+                    <div class="metric-label">⚠️ Alerte Orange - Surveillance Renforcée</div>
+                    <div class="metric-value" style="font-size: 1.2rem; color: #f57c00;">
+                        • Trésorerie < 350K MAD<br>
+                        • CAC > 40 MAD<br>
+                        • Churn > 60% M1<br>
+                        • NPS < 30
+                    </div>
+                </div>
+
+                <div class="metric-card" style="border-top-color: #388e3c;">
+                    <div class="metric-label">✅ Zone Verte - Trajectoire Saine</div>
+                    <div class="metric-value" style="font-size: 1.2rem; color: #388e3c;">
+                        • Trésorerie > 400K MAD<br>
+                        • CAC < 35 MAD<br>
+                        • Churn < 50% M1<br>
+                        • Croissance > 15%/mois
+                    </div>
+                </div>
+            </div>
+
+            <h2>5.3 Plan de Pivot si Nécessaire</h2>
+
+            <div class="highlight-box">
+                <h4>🔄 Scénarios de Pivot Potentiels</h4>
+                
+                <p><strong>Pivot #1 : Niche Verticale</strong></p>
+                <p>Si difficulté à atteindre masse critique sur multi-catégories → Focus sur UNE catégorie (ex: plomberie) et devenir LE leader absolu de cette niche.</p>
+                <ul>
+                    <li><strong>Déclencheur :</strong> < 200 prestataires actifs à Mois 9</li>
+                    <li><strong>Avantage :</strong> Marketing ciblé, expertise reconnue, densité par catégorie</li>
+                </ul>
+
+                <p><strong>Pivot #2 : Modèle B2B</strong></p>
+                <p>Si acquisition B2C trop coûteuse → Cibler les entreprises qui cherchent des prestataires pour leurs employés (facility management).</p>
+                <ul>
+                    <li><strong>Déclencheur :</strong> CAC > 50 MAD de façon persistante</li>
+                    <li><strong>Avantage :</strong> Contrats longs terme, volumes garantis, CAC plus faible</li>
+                </ul>
+
+                <p><strong>Pivot #3 : SaaS pour Prestataires</strong></p>
+                <p>Si désintermédiation trop forte → Devenir un outil SaaS de gestion pour prestataires (CRM, facturation, agenda) plutôt qu'une marketplace.</p>
+                <ul>
+                    <li><strong>Déclencheur :</strong> Désintermédiation > 50%</li>
+                    <li><strong>Avantage :</strong> Revenus récurrents prévisibles, pas de dépendance transactions</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Conclusion -->
+        <div class="content">
+            <h1>6. Conclusion et Prochaines Étapes</h1>
+
+            <div class="action-box">
+                <h3>🎯 Synthèse des Décisions Stratégiques Clés</h3>
+                <ol>
+                    <li><strong>Focus Géographique :</strong> Casablanca uniquement en An 1</li>
+                    <li><strong>Séquence Lancement :</strong> Prestataires d'abord (200+), puis clients</li>
+                    <li><strong>Qualité > Quantité :</strong> Vérification stricte de tous les prestataires</li>
+                    <li><strong>Marketing ROI-Driven :</strong> 100% digital mesurable, CAC ≤ 35 MAD</li>
+                    <li><strong>Anti-Désintermédiation :</strong> Paiement intégré obligatoire An 2</li>
+                    <li><strong>Équipe Lean :</strong> 8 CDI + freelances selon besoins</li>
+                    <li><strong>Tarification Intelligente :</strong> 3 plans (Starter gratuit, Pro, Premium)</li>
+                    <li><strong>Tech Scalable :</strong> Cloud-native dès jour 1</li>
+                    <li><strong>Runway Sécurisé :</strong> 900K MAD pour 18 mois minimum</li>
+                    <li><strong>Métriques North Star :</strong> GMV, Rétention M1, Ratio Supply/Demand</li>
+                </ol>
+            </div>
+
+            <h2>6.1 Actions Immédiates (30 Premiers Jours)</h2>
+
+            <table class="decision-table">
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>Responsable</th>
+                        <th>Deadline</th>
+                        <th>Priorité</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Finaliser pitch deck investisseurs</td>
+                        <td>CEO</td>
+                        <td>J+7</td>
+                        <td><span class="badge badge-critical">CRITIQUE</span></td>
+                    </tr>
+                    <tr>
+                        <td>Identifier 30 investisseurs potentiels</td>
+                        <td>CEO</td>
+                        <td>J+10</td>
+                        <td><span class="badge badge-high">HAUTE</span></td>
+                    </tr>
+                    <tr>
+                        <td>Recruter CTO (offres, entretiens)</td>
+                        <td>CEO</td>
+                        <td>J+30</td>
+                        <td><span class="badge badge-critical">CRITIQUE</span></td>
+                    </tr>
+                    <tr>
+                        <td>Sélectionner infrastructure cloud (AWS vs GCP)</td>
+                        <td>CTO</td>
+                        <td>J+15</td>
+                        <td><span class="badge badge-medium">MOYENNE</span></td>
+                    </tr>
+                    <tr>
+                        <td>Créer processus de vérification détaillé</td>
+                        <td>CEO</td>
+                        <td>J+20</td>
+                        <td><span class="badge badge-high">HAUTE</span></td>
+                    </tr>
+                    <tr>
+                        <td>Recruter 2 commerciaux terrain</td>
+                        <td>CEO</td>
+                        <td>J+30</td>
+                        <td><span class="badge badge-high">HAUTE</span></td>
+                    </tr>
+                    <tr>
+                        <td>Identifier 100 premiers prestataires cibles</td>
+                        <td>Commercial</td>
+                        <td>J+25</td>
+                        <td><span class="badge badge-medium">MOYENNE</span></td>
+                    </tr>
+                    <tr>
+                        <td>Valider conventions bancaires (CMI)</td>
+                        <td>CEO</td>
+                        <td>J+30</td>
+                        <td><span class="badge badge-medium">MOYENNE</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>6.2 Critères de Succès An 1</h2>
+
+            <div class="highlight-box">
+                <h4>✅ Objectifs Quantitatifs</h4>
+                <ul>
+                    <li>50 000 utilisateurs actifs</li>
+                    <li>500 prestataires vérifiés et actifs</li>
+                    <li>2 500 transactions/mois (Mois 12)</li>
+                    <li>431K MAD de revenus</li>
+                    <li>CAC ≤ 35 MAD</li>
+                    <li>NPS ≥ 40</li>
+                    <li>Taux de rétention M3 ≥ 40%</li>
+                </ul>
+
+                <h4>✅ Objectifs Qualitatifs</h4>
+                <ul>
+                    <li>Marque établie à Casablanca (top of mind pour services locaux)</li>
+                    <li>Processus de vérification reconnu comme standard qualité</li>
+                    <li>Équipe complète et performante (12+ personnes)</li>
+                    <li>App mobile lancée (iOS + Android)</li>
+                    <li>Product-market fit validé (NPS, rétention, growth organique)</li>
+                    <li>Préparation expansion géographique An 2</li>
+                </ul>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #2C5F2D 0%, #97BC62 100%); color: white; padding: 40px; border-radius: 15px; text-align: center; margin: 3rem 0;">
+                <h2 style="color: white; margin-top: 0;">🚀 Prêts à Exécuter</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 0;">Ce document fournit le cadre stratégique pour les 36 prochains mois. Chaque décision majeure doit être revue trimestriellement et ajustée selon les données réelles du marché.</p>
+                <p style="font-size: 1rem; margin-top: 1.5rem; opacity: 0.9;"><em>"Strategy without tactics is the slowest route to victory. Tactics without strategy is the noise before defeat." - Sun Tzu</em></p>
+            </div>
+
+            <div style="margin-top: 4rem; padding-top: 2rem; border-top: 2px solid #ddd; text-align: center;">
+                <p style="font-size: 0.9rem; color: #888;">Document confidentiel - ServiLocal Strategic Planning</p>
+                <p style="font-size: 0.9rem; color: #888;">Dernière mise à jour : Mars 2026</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

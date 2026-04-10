@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServiLocal - Services Locaux à Votre Porte</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Karla:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2C5F2D;
+            --primary-light: #97BC62;
+            --accent: #FF6B35;
+            --dark: #1a1a1a;
+            --light: #f8f7f4;
+            --cream: #faf9f6;
+            --border: #e0ddd5;
+        }
+
+        body {
+            font-family: 'Karla', sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: var(--cream);
+            padding: 1.5rem 0;
+            border-bottom: 2px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2rem;
+            color: var(--primary);
+            font-style: italic;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 0.7rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+            border: 2px solid var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            border-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(44, 95, 45, 0.2);
+        }
+
+        /* Hero */
+        .hero {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            color: #555;
+            max-width: 500px;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        /* Search Bar */
+        .search-section {
+            background: white;
+            max-width: 1400px;
+            margin: -3rem auto 4rem;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 1rem;
+        }
+
+        .search-bar input,
+        .search-bar select {
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-family: 'Karla', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .search-bar input:focus,
+        .search-bar select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .search-btn {
+            padding: 1rem 2.5rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .search-btn:hover {
+            background: #ff5722;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        /* Categories */
+        .categories {
+            max-width: 1400px;
+            margin: 0 auto 5rem;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .category-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-count {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Providers */
+        .providers {
+            max-width: 1400px;
+            margin: 0 auto 5rem;
+            padding: 0 2rem;
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1.5rem;
+            border: 2px solid var(--border);
+            background: white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-family: 'Karla', sans-serif;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .provider-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .provider-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .provider-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+            border-color: var(--primary-light);
+        }
+
+        .provider-header {
+            padding: 1.5rem;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .provider-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            font-weight: 700;
+        }
+
+        .provider-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .provider-category {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .provider-body {
+            padding: 1.5rem;
+        }
+
+        .provider-description {
+            margin-bottom: 1rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .provider-stats {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 10px;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .stat-icon {
+            color: var(--accent);
+        }
+
+        .provider-footer {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-contact,
+        .btn-reserve {
+            flex: 1;
+            padding: 0.9rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Karla', sans-serif;
+            font-size: 1rem;
+        }
+
+        .btn-contact {
+            background: var(--light);
+            color: var(--dark);
+            border: 2px solid var(--border);
+        }
+
+        .btn-contact:hover {
+            background: var(--border);
+        }
+
+        .btn-reserve {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-reserve:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            animation: slideUp 0.3s;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #888;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: var(--dark);
+        }
+
+        .modal h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-family: 'Karla', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 2rem 2rem;
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2rem;
+            color: var(--primary-light);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: var(--primary-light);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-light);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            text-align: center;
+            color: #888;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .search-bar {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .provider-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Success Message */
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border: 2px solid #c3e6cb;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideDown 0.3s;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">ServiLocal</div>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#providers">Prestataires</a></li>
+                <li><a href="#about">À propos</a></li>
+                <li><a href="#" class="btn-primary">Devenir Prestataire</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Trouvez le Bon Pro, Près de Chez Vous</h1>
+            <p>Plombiers, électriciens, coiffeurs, informaticiens... Tous les services dont vous avez besoin, disponibles en un clic.</p>
+            <a href="#providers" class="btn-primary">Parcourir les Services</a>
+        </div>
+        <div class="hero-image">
+            <svg width="100%" height="400" viewBox="0 0 600 400" style="background: linear-gradient(135deg, #97BC62 0%, #2C5F2D 100%); border-radius: 20px;">
+                <circle cx="150" cy="150" r="80" fill="rgba(255,255,255,0.2)"/>
+                <circle cx="450" cy="250" r="100" fill="rgba(255,255,255,0.15)"/>
+                <rect x="200" y="120" width="200" height="200" fill="rgba(255,255,255,0.1)" rx="20"/>
+                <text x="300" y="220" font-size="80" fill="white" text-anchor="middle" font-family="DM Serif Display">🛠️</text>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <div class="search-section">
+        <div class="search-bar">
+            <input type="text" id="searchService" placeholder="Quel service recherchez-vous ?">
+            <select id="searchLocation">
+                <option value="">Votre ville</option>
+                <option value="casablanca">Casablanca</option>
+                <option value="rabat">Rabat</option>
+                <option value="marrakech">Marrakech</option>
+                <option value="tanger">Tanger</option>
+                <option value="fes">Fès</option>
+            </select>
+            <button class="search-btn" onclick="searchServices()">Rechercher</button>
+        </div>
+    </div>
+
+    <!-- Categories Section -->
+    <section class="categories" id="services">
+        <h2 class="section-title">Nos Catégories de Services</h2>
+        <div class="category-grid">
+            <div class="category-card" onclick="filterByCategory('plomberie')">
+                <div class="category-icon">🔧</div>
+                <div class="category-name">Plomberie</div>
+                <div class="category-count">45 prestataires</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('electricite')">
+                <div class="category-icon">⚡</div>
+                <div class="category-name">Électricité</div>
+                <div class="category-count">38 prestataires</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('informatique')">
+                <div class="category-icon">💻</div>
+                <div class="category-name">Informatique</div>
+                <div class="category-count">52 prestataires</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('coiffure')">
+                <div class="category-icon">✂️</div>
+                <div class="category-name">Coiffure</div>
+                <div class="category-count">29 prestataires</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('reparation')">
+                <div class="category-icon">📱</div>
+                <div class="category-name">Réparation Téléphone</div>
+                <div class="category-count">34 prestataires</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('menage')">
+                <div class="category-icon">🧹</div>
+                <div class="category-name">Ménage</div>
+                <div class="category-count">41 prestataires</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('peinture')">
+                <div class="category-icon">🎨</div>
+                <div class="category-name">Peinture</div>
+                <div class="category-count">27 prestataires</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('jardinage')">
+                <div class="category-icon">🌱</div>
+                <div class="category-name">Jardinage</div>
+                <div class="category-count">19 prestataires</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Providers Section -->
+    <section class="providers" id="providers">
+        <h2 class="section-title">Prestataires Recommandés</h2>
+        
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterByCategory('tous')">Tous</button>
+            <button class="filter-btn" onclick="filterByCategory('plomberie')">Plomberie</button>
+            <button class="filter-btn" onclick="filterByCategory('electricite')">Électricité</button>
+            <button class="filter-btn" onclick="filterByCategory('informatique')">Informatique</button>
+            <button class="filter-btn" onclick="filterByCategory('coiffure')">Coiffure</button>
+            <button class="filter-btn" onclick="filterByCategory('reparation')">Réparation</button>
+        </div>
+
+        <div class="provider-grid" id="providerGrid">
+            <!-- Provider cards will be generated here -->
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="success-message" id="successMessage">
+                ✅ Votre réservation a été envoyée avec succès !
+            </div>
+            <h2>Réserver un Service</h2>
+            <form id="bookingForm" onsubmit="submitBooking(event)">
+                <div class="form-group">
+                    <label>Nom complet</label>
+                    <input type="text" required placeholder="Votre nom">
+                </div>
+                <div class="form-group">
+                    <label>Téléphone</label>
+                    <input type="tel" required placeholder="06XX XX XX XX">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required placeholder="votre@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Date souhaitée</label>
+                    <input type="date" required>
+                </div>
+                <div class="form-group">
+                    <label>Heure souhaitée</label>
+                    <input type="time" required>
+                </div>
+                <div class="form-group">
+                    <label>Détails du service</label>
+                    <textarea placeholder="Décrivez votre besoin..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Confirmer la Réservation</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div class="modal" id="contactModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeContactModal()">&times;</button>
+            <div class="success-message" id="contactSuccessMessage">
+                ✅ Votre message a été envoyé avec succès !
+            </div>
+            <h2>Contacter le Prestataire</h2>
+            <form id="contactForm" onsubmit="submitContact(event)">
+                <div class="form-group">
+                    <label>Nom complet</label>
+                    <input type="text" required placeholder="Votre nom">
+                </div>
+                <div class="form-group">
+                    <label>Téléphone</label>
+                    <input type="tel" required placeholder="06XX XX XX XX">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required placeholder="votre@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea required placeholder="Décrivez votre besoin..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Envoyer le Message</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">ServiLocal</div>
+                <p>La plateforme qui connecte les habitants avec les meilleurs prestataires de services locaux.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Plomberie</a></li>
+                    <li><a href="#">Électricité</a></li>
+                    <li><a href="#">Informatique</a></li>
+                    <li><a href="#">Coiffure</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Entreprise</h4>
+                <ul>
+                    <li><a href="#">À propos</a></li>
+                    <li><a href="#">Devenir Prestataire</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Carrières</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Centre d'aide</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Conditions d'utilisation</a></li>
+                    <li><a href="#">Confidentialité</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ServiLocal. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Provider data
+        const providers = [
+            {
+                name: "Ahmed Bennani",
+                category: "plomberie",
+                description: "Plombier professionnel avec 15 ans d'expérience. Intervention rapide 7j/7.",
+                rating: 4.8,
+                reviews: 127,
+                price: "200-500 MAD"
+            },
+            {
+                name: "Fatima Alaoui",
+                category: "coiffure",
+                description: "Coiffeuse diplômée, spécialiste coloration et coupe tendance.",
+                rating: 4.9,
+                reviews: 89,
+                price: "150-400 MAD"
+            },
+            {
+                name: "Youssef Chakir",
+                category: "informatique",
+                description: "Expert en réparation PC, installation réseau et dépannage informatique.",
+                rating: 4.7,
+                reviews: 156,
+                price: "300-800 MAD"
+            },
+            {
+                name: "Karim Tazi",
+                category: "electricite",
+                description: "Électricien certifié, installation et rénovation électrique complète.",
+                rating: 4.9,
+                reviews: 203,
+                price: "250-600 MAD"
+            },
+            {
+                name: "Nadia Berrada",
+                category: "menage",
+                description: "Service de ménage professionnel, produits écologiques, équipe formée.",
+                rating: 4.6,
+                reviews: 94,
+                price: "100-300 MAD"
+            },
+            {
+                name: "Mohamed Rami",
+                category: "reparation",
+                description: "Spécialiste réparation smartphones et tablettes. Pièces d'origine garanties.",
+                rating: 4.8,
+                reviews: 142,
+                price: "150-500 MAD"
+            },
+            {
+                name: "Samira Idrissi",
+                category: "peinture",
+                description: "Peintre décoratrice, intérieur et extérieur. Devis gratuit.",
+                rating: 4.7,
+                reviews: 78,
+                price: "400-1200 MAD"
+            },
+            {
+                name: "Hassan Lahlou",
+                category: "jardinage",
+                description: "Jardinier paysagiste, entretien et aménagement d'espaces verts.",
+                rating: 4.5,
+                reviews: 61,
+                price: "200-700 MAD"
+            },
+            {
+                name: "Rachid El Fassi",
+                category: "plomberie",
+                description: "Dépannage plomberie urgente, débouchage canalisations, fuites d'eau.",
+                rating: 4.6,
+                reviews: 115,
+                price: "180-450 MAD"
+            },
+            {
+                name: "Leila Mansouri",
+                category: "coiffure",
+                description: "Salon à domicile, coiffure mariage, soin capillaire premium.",
+                rating: 4.9,
+                reviews: 167,
+                price: "200-600 MAD"
+            },
+            {
+                name: "Omar Ziani",
+                category: "informatique",
+                description: "Installation systèmes, configuration réseau, formation bureautique.",
+                rating: 4.8,
+                reviews: 98,
+                price: "350-900 MAD"
+            },
+            {
+                name: "Zineb Amrani",
+                category: "electricite",
+                description: "Installation domotique, éclairage LED, tableau électrique.",
+                rating: 4.7,
+                reviews: 134,
+                price: "300-700 MAD"
+            }
+        ];
+
+        let currentCategory = 'tous';
+        let currentProvider = null;
+
+        // Initialize
+        function init() {
+            displayProviders(providers);
+        }
+
+        // Display providers
+        function displayProviders(providersToShow) {
+            const grid = document.getElementById('providerGrid');
+            grid.innerHTML = '';
+
+            providersToShow.forEach((provider, index) => {
+                const initial = provider.name.charAt(0);
+                const card = `
+                    <div class="provider-card" data-category="${provider.category}">
+                        <div class="provider-header">
+                            <div class="provider-avatar">${initial}</div>
+                            <div class="provider-info">
+                                <h3>${provider.name}</h3>
+                                <div class="provider-category">${getCategoryName(provider.category)}</div>
+                            </div>
+                        </div>
+                        <div class="provider-body">
+                            <p class="provider-description">${provider.description}</p>
+                            <div class="provider-stats">
+                                <div class="stat">
+                                    <span class="stat-icon">⭐</span>
+                                    <span>${provider.rating}/5</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-icon">💬</span>
+                                    <span>${provider.reviews} avis</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-icon">💰</span>
+                                    <span>${provider.price}</span>
+                                </div>
+                            </div>
+                            <div class="provider-footer">
+                                <button class="btn-contact" onclick="openContactModal('${provider.name}')">Contacter</button>
+                                <button class="btn-reserve" onclick="openModal('${provider.name}')">Réserver</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+        }
+
+        // Get category name
+        function getCategoryName(category) {
+            const categories = {
+                'plomberie': 'Plomberie',
+                'electricite': 'Électricité',
+                'informatique': 'Informatique',
+                'coiffure': 'Coiffure',
+                'reparation': 'Réparation Téléphone',
+                'menage': 'Ménage',
+                'peinture': 'Peinture',
+                'jardinage': 'Jardinage'
+            };
+            return categories[category] || category;
+        }
+
+        // Filter by category
+        function filterByCategory(category) {
+            currentCategory = category;
+            
+            // Update filter buttons
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Filter providers
+            if (category === 'tous') {
+                displayProviders(providers);
+            } else {
+                const filtered = providers.filter(p => p.category === category);
+                displayProviders(filtered);
+            }
+
+            // Scroll to providers
+            document.getElementById('providers').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Search services
+        function searchServices() {
+            const searchTerm = document.getElementById('searchService').value.toLowerCase();
+            const location = document.getElementById('searchLocation').value;
+
+            let filtered = providers;
+
+            if (searchTerm) {
+                filtered = filtered.filter(p => 
+                    p.name.toLowerCase().includes(searchTerm) ||
+                    p.description.toLowerCase().includes(searchTerm) ||
+                    getCategoryName(p.category).toLowerCase().includes(searchTerm)
+                );
+            }
+
+            displayProviders(filtered);
+            document.getElementById('providers').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Modal functions
+        function openModal(providerName) {
+            currentProvider = providerName;
+            document.getElementById('bookingModal').classList.add('active');
+            document.getElementById('successMessage').classList.remove('show');
+        }
+
+        function closeModal() {
+            document.getElementById('bookingModal').classList.remove('active');
+            document.getElementById('bookingForm').reset();
+        }
+
+        function openContactModal(providerName) {
+            currentProvider = providerName;
+            document.getElementById('contactModal').classList.add('active');
+            document.getElementById('contactSuccessMessage').classList.remove('show');
+        }
+
+        function closeContactModal() {
+            document.getElementById('contactModal').classList.remove('active');
+            document.getElementById('contactForm').reset();
+        }
+
+        // Submit booking
+        function submitBooking(e) {
+            e.preventDefault();
+            
+            // Show success message
+            document.getElementById('successMessage').classList.add('show');
+            
+            // Here you would normally send the data to a server
+            console.log('Booking submitted for:', currentProvider);
+            
+            // Reset form after delay
+            setTimeout(() => {
+                closeModal();
+            }, 2000);
+        }
+
+        // Submit contact
+        function submitContact(e) {
+            e.preventDefault();
+            
+            // Show success message
+            document.getElementById('contactSuccessMessage').classList.add('show');
+            
+            // Here you would normally send the data to a server
+            console.log('Contact submitted for:', currentProvider);
+            
+            // Reset form after delay
+            setTimeout(() => {
+                closeContactModal();
+            }, 2000);
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            const bookingModal = document.getElementById('bookingModal');
+            const contactModal = document.getElementById('contactModal');
+            if (event.target === bookingModal) {
+                closeModal();
+            }
+            if (event.target === contactModal) {
+                closeContactModal();
+            }
+        }
+
+        // Initialize on load
+        init();
+    </script>
+</body>
+</html>

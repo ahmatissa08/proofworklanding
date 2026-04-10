@@ -1,0 +1,2827 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Mairie de N'Djaména · Plateforme Municipale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════════════════
+   DESIGN SYSTEM — Prestige Colonial Moderne
+   Palette: Ivoire profond · Or tchadien · Nuit bleue
+   ══════════════════════════════════════════════ */
+:root {
+  /* Couleurs primaires */
+  --ink:        #0D1B2E;
+  --ink2:       #1D3352;
+  --ink3:       #2B4A78;
+  --gold:       #B8860B;
+  --gold2:      #D4A017;
+  --gold3:      #F0BC2A;
+  --gold-pale:  #FBF3DC;
+  --cream:      #F5F0E8;
+  --cream2:     #EDE7D8;
+  --cream3:     #E3DAC6;
+  --white:      #FDFCF8;
+  
+  /* Sémantiques */
+  --success:    #1A6B3A;
+  --success-bg: #EAFAF0;
+  --warning:    #8B5E00;
+  --warning-bg: #FFF8E1;
+  --danger:     #8B1A1A;
+  --danger-bg:  #FFF0F0;
+  --info:       #0D4A8B;
+  --info-bg:    #EFF6FF;
+  
+  /* Texte */
+  --text:       #1A1208;
+  --text2:      #4A3C28;
+  --text3:      #8A7860;
+  --text4:      #B8A890;
+  
+  /* Layout */
+  --sidebar-w:  268px;
+  --topbar-h:   64px;
+  
+  /* Effets */
+  --r-sm:    6px;
+  --r:       10px;
+  --r-lg:    16px;
+  --r-xl:    24px;
+  --sh:      0 1px 4px rgba(13,27,46,.08), 0 4px 16px rgba(13,27,46,.05);
+  --sh2:     0 4px 20px rgba(13,27,46,.12), 0 16px 40px rgba(13,27,46,.08);
+  --sh3:     0 8px 32px rgba(13,27,46,.16), 0 32px 64px rgba(13,27,46,.1);
+  
+  /* Fonts */
+  --font-serif: 'DM Serif Display', serif;
+  --font-sans:  'DM Sans', sans-serif;
+  --font-mono:  'DM Mono', monospace;
+}
+
+/* ── RESET ── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { font-size: 14px; -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font-sans); background: var(--cream); color: var(--text); height: 100vh; overflow: hidden; }
+button, input, select, textarea { font-family: var(--font-sans); }
+button { cursor: pointer; }
+a { text-decoration: none; color: inherit; }
+
+/* ══════════════════════════════════════════════
+   PAGE DE CONNEXION
+   ══════════════════════════════════════════════ */
+#login-page {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+.login-art {
+  flex: 1;
+  background: var(--ink);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 3.5rem 4rem;
+  overflow: hidden;
+}
+.login-art-bg {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(184,134,11,.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 80% 90%, rgba(43,74,120,.4) 0%, transparent 60%),
+    linear-gradient(160deg, #0D1B2E 0%, #1D3352 50%, #0A1520 100%);
+}
+.login-art-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: .04;
+  background-image: 
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,.5) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,.5) 40px);
+}
+.login-art-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.06);
+}
+.login-art-circle:nth-child(1) { width: 600px; height: 600px; top: -200px; right: -200px; }
+.login-art-circle:nth-child(2) { width: 400px; height: 400px; top: -100px; right: -50px; }
+.login-art-circle:nth-child(3) { width: 200px; height: 200px; top: 50px; right: 100px; }
+.login-art-gold {
+  position: absolute;
+  top: 3rem; left: 4rem;
+  display: flex; align-items: center; gap: 1rem;
+  z-index: 2;
+}
+.login-art-seal {
+  width: 48px; height: 48px;
+  background: linear-gradient(135deg, var(--gold2) 0%, var(--gold3) 100%);
+  border-radius: var(--r);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  box-shadow: 0 0 0 6px rgba(184,134,11,.15), 0 0 0 12px rgba(184,134,11,.06);
+  animation: sealPulse 3s ease-in-out infinite;
+}
+@keyframes sealPulse {
+  0%,100% { box-shadow: 0 0 0 6px rgba(184,134,11,.15), 0 0 0 12px rgba(184,134,11,.06); }
+  50% { box-shadow: 0 0 0 8px rgba(184,134,11,.2), 0 0 0 16px rgba(184,134,11,.08); }
+}
+.login-art-brandname { font-family: var(--font-serif); color: white; font-size: 1rem; line-height: 1.3; }
+.login-art-brandname small { display: block; font-family: var(--font-sans); font-size: .58rem; opacity: .4; text-transform: uppercase; letter-spacing: .18em; font-weight: 500; margin-top: .15rem; }
+.login-art-content { position: relative; z-index: 2; }
+.login-art-content h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  color: white;
+  line-height: 1.1;
+  margin-bottom: 1.2rem;
+}
+.login-art-content h1 em { font-style: italic; color: var(--gold3); }
+.login-art-content p { color: rgba(255,255,255,.5); font-size: .88rem; font-weight: 300; line-height: 1.75; max-width: 380px; margin-bottom: 2rem; }
+.login-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chip {
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .28rem .75rem;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.1);
+  color: rgba(255,255,255,.6);
+  border-radius: 20px;
+  font-size: .68rem; font-weight: 500;
+  transition: all .2s;
+}
+.chip:hover { background: rgba(255,255,255,.12); color: white; }
+.login-art-decor {
+  position: absolute;
+  bottom: 3.5rem; right: 4rem;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: .62rem;
+  color: rgba(255,255,255,.2);
+  letter-spacing: .1em;
+}
+
+/* Login Form */
+.login-form-panel {
+  width: 420px;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem 3.2rem;
+  position: relative;
+  border-left: 1px solid var(--cream3);
+  overflow-y: auto;
+}
+.login-form-panel::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold3) 100%);
+}
+.lf-head { margin-bottom: 2rem; }
+.lf-head h2 { font-family: var(--font-serif); font-size: 1.8rem; color: var(--ink); margin-bottom: .25rem; }
+.lf-head p { font-size: .82rem; color: var(--text3); }
+.role-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: 1.8rem; }
+.role-tab {
+  display: flex; flex-direction: column; align-items: center; gap: .3rem;
+  padding: .85rem .5rem;
+  border: 1.5px solid var(--cream3);
+  border-radius: var(--r);
+  background: var(--white);
+  font-size: .7rem; font-weight: 600;
+  color: var(--text3);
+  transition: all .2s;
+  position: relative;
+  overflow: hidden;
+}
+.role-tab::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, var(--gold-pale), transparent); opacity: 0; transition: opacity .2s; }
+.role-tab:hover { border-color: var(--gold); color: var(--gold); }
+.role-tab.active { border-color: var(--gold); background: var(--gold-pale); color: var(--gold); }
+.role-tab.active::before { opacity: 1; }
+.role-tab .ri { font-size: 1.3rem; display: block; position: relative; z-index: 1; }
+.role-tab span { position: relative; z-index: 1; }
+.field { margin-bottom: 1rem; }
+.field label { display: block; font-size: .7rem; font-weight: 600; color: var(--text2); margin-bottom: .3rem; letter-spacing: .02em; }
+.field input, .field select {
+  width: 100%;
+  padding: .68rem .9rem;
+  border: 1.5px solid var(--cream3);
+  border-radius: var(--r-sm);
+  font-size: .86rem;
+  color: var(--text);
+  background: var(--white);
+  outline: none;
+  transition: all .2s;
+  appearance: none;
+}
+.field input:focus, .field select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(184,134,11,.1);
+}
+.btn-login-main {
+  width: 100%;
+  padding: .9rem;
+  background: linear-gradient(135deg, var(--ink2) 0%, var(--ink) 100%);
+  color: white;
+  border: none;
+  border-radius: var(--r-sm);
+  font-size: .88rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  margin-top: .5rem;
+  transition: all .25s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-login-main::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, var(--ink3), var(--ink2)); opacity: 0; transition: opacity .25s; }
+.btn-login-main:hover::before { opacity: 1; }
+.btn-login-main:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(13,27,46,.25); }
+.btn-login-main:active { transform: translateY(0); }
+.btn-login-main span { position: relative; z-index: 1; }
+.lf-note { text-align: center; font-size: .65rem; color: var(--text4); margin-top: 1.2rem; }
+.divider { height: 1px; background: var(--cream3); margin: 1.2rem 0; }
+
+/* ══════════════════════════════════════════════
+   APP SHELL
+   ══════════════════════════════════════════════ */
+#app { display: none; height: 100vh; overflow: hidden; }
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--ink);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.sidebar::-webkit-scrollbar { display: none; }
+
+/* Sidebar top décoration */
+.sidebar::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold3) 100%);
+}
+
+.sb-head {
+  padding: 1.3rem 1.1rem 1rem;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.sb-brand { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+.sb-seal {
+  width: 34px; height: 34px;
+  background: linear-gradient(135deg, var(--gold2), var(--gold3));
+  border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .9rem;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 4px rgba(184,134,11,.12);
+}
+.sb-brandname { font-family: var(--font-serif); color: white; font-size: .82rem; line-height: 1.3; }
+.sb-brandname small { display: block; font-family: var(--font-sans); font-size: .52rem; opacity: .35; text-transform: uppercase; letter-spacing: .15em; font-weight: 400; margin-top: .1rem; }
+.sb-user {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: var(--r-sm);
+  padding: .65rem .8rem;
+  display: flex; align-items: center; gap: .7rem;
+}
+.sb-avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ink3), var(--ink2));
+  border: 2px solid rgba(184,134,11,.4);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .72rem; font-weight: 700; color: var(--gold3);
+  flex-shrink: 0;
+}
+.sb-username { font-size: .78rem; font-weight: 600; color: white; }
+.sb-role { font-size: .55rem; color: var(--gold3); text-transform: uppercase; letter-spacing: .1em; font-weight: 500; }
+.sb-status { display: flex; align-items: center; gap: .3rem; margin-top: .12rem; font-size: .6rem; color: rgba(255,255,255,.3); }
+.status-dot { width: 5px; height: 5px; border-radius: 50%; background: #2ECC71; flex-shrink: 0; animation: blink 2.5s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+.sb-nav { flex: 1; padding: .8rem 0; }
+.nav-section {
+  font-size: .54rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.22);
+  padding: .5rem 1.2rem .2rem;
+  display: flex; align-items: center; gap: .5rem;
+}
+.nav-section::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,.06); }
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .52rem 1.2rem;
+  color: rgba(255,255,255,.45);
+  cursor: pointer;
+  transition: all .15s;
+  border-left: 2px solid transparent;
+  font-size: .8rem;
+  font-weight: 500;
+  position: relative;
+}
+.nav-link:hover { background: rgba(255,255,255,.04); color: rgba(255,255,255,.8); }
+.nav-link.active {
+  background: rgba(184,134,11,.1);
+  color: var(--gold3);
+  border-left-color: var(--gold2);
+}
+.nav-icon { font-size: .85rem; width: 1rem; text-align: center; flex-shrink: 0; }
+.nav-label { flex: 1; }
+.nav-count {
+  background: rgba(139,26,26,.85);
+  color: white;
+  font-size: .55rem;
+  font-weight: 700;
+  padding: .1rem .4rem;
+  border-radius: 10px;
+  min-width: 18px;
+  text-align: center;
+}
+.nav-count.warn { background: rgba(139,94,0,.85); }
+
+.sb-bottom {
+  padding: .8rem 1.1rem;
+  border-top: 1px solid rgba(255,255,255,.06);
+}
+.sb-logout {
+  display: flex; align-items: center; gap: .55rem;
+  width: 100%;
+  background: none;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: var(--r-sm);
+  color: rgba(255,255,255,.3);
+  font-size: .75rem;
+  padding: .5rem .8rem;
+  transition: all .2s;
+}
+.sb-logout:hover { background: rgba(255,255,255,.05); color: rgba(255,255,255,.6); border-color: rgba(255,255,255,.15); }
+
+/* MAIN */
+.main {
+  margin-left: var(--sidebar-w);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+/* TOPBAR */
+.topbar {
+  height: var(--topbar-h);
+  background: var(--white);
+  border-bottom: 1px solid var(--cream3);
+  display: flex;
+  align-items: center;
+  padding: 0 1.8rem;
+  gap: 1rem;
+  flex-shrink: 0;
+  box-shadow: 0 1px 0 var(--cream2);
+}
+.topbar-breadcrumb { flex: 1; }
+.topbar-page { font-family: var(--font-serif); font-size: 1.1rem; color: var(--ink); display: block; }
+.topbar-sub { font-size: .65rem; color: var(--text3); display: block; margin-top: .05rem; font-weight: 400; }
+.topbar-actions { display: flex; align-items: center; gap: .6rem; }
+.search-wrap {
+  display: flex; align-items: center;
+  background: var(--cream);
+  border: 1.5px solid var(--cream3);
+  border-radius: var(--r-sm);
+  padding: .38rem .8rem;
+  gap: .4rem;
+  width: 220px;
+  transition: all .2s;
+}
+.search-wrap:focus-within { border-color: var(--gold); background: var(--white); box-shadow: 0 0 0 3px rgba(184,134,11,.08); width: 270px; }
+.search-wrap input { border: none; background: none; outline: none; font-size: .8rem; color: var(--text); width: 100%; }
+.search-wrap input::placeholder { color: var(--text4); }
+.search-wrap .si { font-size: .85rem; color: var(--text4); flex-shrink: 0; }
+.tb-btn {
+  width: 36px; height: 36px;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--cream3);
+  background: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .9rem;
+  color: var(--text2);
+  transition: all .2s;
+  position: relative;
+  cursor: pointer;
+}
+.tb-btn:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-pale); }
+.tb-dot {
+  position: absolute; top: 5px; right: 5px;
+  width: 6px; height: 6px;
+  background: #E53E3E;
+  border-radius: 50%;
+  border: 1.5px solid var(--white);
+}
+.tb-date {
+  font-size: .72rem;
+  color: var(--text3);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+  border-left: 1px solid var(--cream3);
+  padding-left: .8rem;
+  margin-left: .2rem;
+}
+
+/* CONTENT */
+.page-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.8rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cream3) transparent;
+}
+.page-content::-webkit-scrollbar { width: 4px; }
+.page-content::-webkit-scrollbar-thumb { background: var(--cream3); border-radius: 2px; }
+
+/* ── VIEWS ── */
+.view { display: none; animation: fadeIn .3s ease; }
+.view.active { display: block; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+/* ══════════════════════════════════════════════
+   COMPOSANTS
+   ══════════════════════════════════════════════ */
+
+/* Stat Cards */
+.kpi-grid { display: grid; gap: 1rem; margin-bottom: 1.2rem; }
+.kpi-4 { grid-template-columns: repeat(4,1fr); }
+.kpi-3 { grid-template-columns: repeat(3,1fr); }
+.kpi-2 { grid-template-columns: 1fr 1fr; }
+.kpi-card {
+  background: var(--white);
+  border-radius: var(--r-lg);
+  padding: 1.2rem 1.4rem;
+  border: 1px solid var(--cream3);
+  box-shadow: var(--sh);
+  position: relative;
+  overflow: hidden;
+  transition: transform .2s, box-shadow .2s;
+  cursor: default;
+}
+.kpi-card:hover { transform: translateY(-3px); box-shadow: var(--sh2); }
+.kpi-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; }
+.kpi-card.kc-blue::after   { background: linear-gradient(90deg, var(--info), #4A90D9); }
+.kpi-card.kc-gold::after   { background: linear-gradient(90deg, var(--gold), var(--gold3)); }
+.kpi-card.kc-green::after  { background: linear-gradient(90deg, var(--success), #27AE60); }
+.kpi-card.kc-red::after    { background: linear-gradient(90deg, var(--danger), #E74C3C); }
+.kpi-card.kc-teal::after   { background: linear-gradient(90deg, #0E7B6B, #16A085); }
+.kpi-card.kc-purple::after { background: linear-gradient(90deg, #5B21B6, #8B5CF6); }
+.kpi-card.kc-amber::after  { background: linear-gradient(90deg, #92400E, #D97706); }
+.kpi-card.kc-slate::after  { background: linear-gradient(90deg, #334155, #64748B); }
+.kpi-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: .9rem; }
+.kpi-icon {
+  width: 40px; height: 40px;
+  border-radius: var(--r);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.kc-blue   .kpi-icon { background: #EFF6FF; }
+.kc-gold   .kpi-icon { background: var(--gold-pale); }
+.kc-green  .kpi-icon { background: var(--success-bg); }
+.kc-red    .kpi-icon { background: var(--danger-bg); }
+.kc-teal   .kpi-icon { background: #F0FDFA; }
+.kc-purple .kpi-icon { background: #F5F3FF; }
+.kc-amber  .kpi-icon { background: #FFFBEB; }
+.kc-slate  .kpi-icon { background: #F8FAFC; }
+.kpi-badge {
+  font-size: .62rem; font-weight: 700;
+  padding: .18rem .52rem;
+  border-radius: 10px;
+}
+.badge-pos { background: #DCFCE7; color: #166534; }
+.badge-neg { background: #FEE2E2; color: #991B1B; }
+.badge-neu { background: var(--cream2); color: var(--text2); }
+.kpi-val { font-family: var(--font-serif); font-size: 2rem; color: var(--ink); line-height: 1; margin-bottom: .25rem; }
+.kpi-label { font-size: .7rem; color: var(--text3); font-weight: 500; }
+
+/* Cards */
+.card {
+  background: var(--white);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--cream3);
+  box-shadow: var(--sh);
+  overflow: hidden;
+}
+.card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 1.4rem;
+  border-bottom: 1px solid var(--cream2);
+  gap: .8rem;
+}
+.card-title {
+  font-family: var(--font-serif);
+  font-size: .95rem;
+  color: var(--ink);
+  display: flex; align-items: center; gap: .5rem;
+}
+.card-body { padding: 1.4rem; }
+.card-body-flush { padding: 0; }
+
+/* Tables */
+.tbl { width: 100%; border-collapse: collapse; }
+.tbl thead th {
+  padding: .65rem 1rem;
+  text-align: left;
+  font-size: .62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--text3);
+  border-bottom: 1px solid var(--cream2);
+  background: var(--cream);
+  white-space: nowrap;
+}
+.tbl tbody tr {
+  border-bottom: 1px solid var(--cream2);
+  transition: background .1s;
+}
+.tbl tbody tr:last-child { border-bottom: none; }
+.tbl tbody tr:hover { background: #FAFAF7; }
+.tbl td {
+  padding: .8rem 1rem;
+  font-size: .82rem;
+  color: var(--text);
+  vertical-align: middle;
+}
+.tbl td .mono { font-family: var(--font-mono); font-size: .78rem; color: var(--text2); }
+.tbl-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .8rem 1.2rem;
+  border-top: 1px solid var(--cream2);
+  font-size: .72rem;
+  color: var(--text3);
+}
+
+/* Badges */
+.badge {
+  display: inline-flex; align-items: center; gap: .2rem;
+  padding: .22rem .6rem;
+  border-radius: 20px;
+  font-size: .64rem; font-weight: 600;
+  white-space: nowrap;
+}
+.b-green  { background: #DCFCE7; color: #166534; }
+.b-amber  { background: #FEF3C7; color: #92400E; }
+.b-red    { background: #FEE2E2; color: #991B1B; }
+.b-blue   { background: #DBEAFE; color: #1E40AF; }
+.b-teal   { background: #CCFBF1; color: #134E4A; }
+.b-purple { background: #EDE9FE; color: #5B21B6; }
+.b-gray   { background: var(--cream2); color: var(--text2); }
+.b-gold   { background: var(--gold-pale); color: var(--gold); }
+.b-dot::before { content: '•'; font-size: .8rem; line-height: 0; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .52rem 1.1rem;
+  border-radius: var(--r-sm);
+  font-size: .78rem; font-weight: 600;
+  border: none;
+  transition: all .2s;
+  cursor: pointer;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+.btn-sm { padding: .32rem .75rem; font-size: .71rem; }
+.btn-xs { padding: .22rem .55rem; font-size: .65rem; }
+
+.btn-primary { background: var(--ink); color: white; }
+.btn-primary:hover { background: var(--ink2); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(13,27,46,.25); }
+
+.btn-gold { background: linear-gradient(135deg, var(--gold2), var(--gold3)); color: white; }
+.btn-gold:hover { filter: brightness(1.05); transform: translateY(-1px); }
+
+.btn-success { background: var(--success); color: white; }
+.btn-success:hover { background: #1D7A42; }
+
+.btn-danger { background: var(--danger); color: white; }
+.btn-danger:hover { background: #9E1F1F; }
+
+.btn-warning { background: var(--warning); color: white; }
+.btn-warning:hover { background: #9A6800; }
+
+.btn-outline {
+  background: var(--white);
+  border: 1.5px solid var(--cream3);
+  color: var(--text2);
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-pale); }
+
+.btn-ghost { background: none; border: none; color: var(--text3); }
+.btn-ghost:hover { color: var(--text); }
+
+/* Section headers */
+.sec-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1.2rem; gap: .8rem;
+}
+.sec-head h2 { font-family: var(--font-serif); font-size: 1.1rem; color: var(--ink); }
+.sec-head .actions { display: flex; gap: .5rem; }
+
+/* Pill filters */
+.pill-row { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.pill {
+  padding: .3rem .8rem;
+  border-radius: 20px;
+  border: 1.5px solid var(--cream3);
+  background: var(--white);
+  font-size: .7rem; font-weight: 600;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all .15s;
+}
+.pill.on { background: var(--ink); border-color: var(--ink); color: white; }
+.pill:hover:not(.on) { border-color: var(--gold); color: var(--gold); }
+
+/* Forms */
+.fg { display: grid; gap: .85rem; }
+.fg-2 { grid-template-columns: 1fr 1fr; }
+.fg-3 { grid-template-columns: 1fr 1fr 1fr; }
+.full { grid-column: 1/-1; }
+.ff { display: flex; flex-direction: column; gap: .3rem; }
+.ff label { font-size: .7rem; font-weight: 600; color: var(--text2); }
+.ff .req { color: #E53E3E; }
+.ff input, .ff select, .ff textarea {
+  padding: .6rem .85rem;
+  border: 1.5px solid var(--cream3);
+  border-radius: var(--r-sm);
+  font-size: .84rem;
+  color: var(--text);
+  outline: none;
+  transition: all .2s;
+  background: var(--white);
+  appearance: none;
+}
+.ff input:focus, .ff select:focus, .ff textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(184,134,11,.1);
+}
+.ff textarea { resize: vertical; min-height: 80px; }
+.ff-help { font-size: .65rem; color: var(--text4); margin-top: .15rem; }
+
+/* Section label inside form */
+.form-section {
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--gold);
+  padding-bottom: .5rem;
+  border-bottom: 1px solid var(--cream2);
+  margin-bottom: -.1rem;
+}
+
+/* Alert boxes */
+.alert {
+  display: flex; align-items: flex-start; gap: .7rem;
+  padding: .85rem 1rem;
+  border-radius: var(--r-sm);
+  margin-bottom: .75rem;
+}
+.alert:last-child { margin-bottom: 0; }
+.alert-warning { background: var(--warning-bg); border: 1px solid #FDE68A; }
+.alert-info    { background: var(--info-bg); border: 1px solid #BFDBFE; }
+.alert-success { background: var(--success-bg); border: 1px solid #BBF7D0; }
+.alert-error   { background: var(--danger-bg); border: 1px solid #FECACA; }
+.alert-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+.alert strong { display: block; font-size: .8rem; font-weight: 700; margin-bottom: .12rem; }
+.alert p { font-size: .73rem; line-height: 1.5; opacity: .85; }
+
+/* Progress bars */
+.prog-item { margin-bottom: .85rem; }
+.prog-item:last-child { margin-bottom: 0; }
+.prog-labels { display: flex; justify-content: space-between; font-size: .72rem; margin-bottom: .3rem; }
+.prog-labels span:first-child { font-weight: 600; color: var(--text); }
+.prog-labels span:last-child { color: var(--text3); }
+.prog-track { height: 6px; background: var(--cream2); border-radius: 3px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 3px; transition: width .8s ease; }
+
+/* Grid layouts */
+.gl-21 { display: grid; grid-template-columns: 2fr 1fr; gap: 1.2rem; }
+.gl-12 { display: grid; grid-template-columns: 1fr 2fr; gap: 1.2rem; }
+.gl-2  { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.gl-3  { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.2rem; }
+.mb { margin-bottom: 1.2rem; }
+.mb-sm { margin-bottom: .8rem; }
+
+/* Activity feed */
+.activity-feed { display: flex; flex-direction: column; }
+.activity-item {
+  display: flex; align-items: flex-start; gap: .8rem;
+  padding: .75rem 0;
+  border-bottom: 1px solid var(--cream2);
+}
+.activity-item:last-child { border-bottom: none; }
+.a-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: .3rem;
+}
+.a-text { flex: 1; }
+.a-text strong { display: block; font-size: .8rem; font-weight: 600; color: var(--text); }
+.a-text span { font-size: .7rem; color: var(--text3); }
+.a-time { font-size: .65rem; color: var(--text4); font-family: var(--font-mono); white-space: nowrap; }
+
+/* Chart bars */
+.chart-w { display: flex; gap: 5px; align-items: flex-end; height: 130px; }
+.chart-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: .3rem; }
+.chart-bars { flex: 1; display: flex; align-items: flex-end; gap: 2px; width: 100%; }
+.chart-bar { flex: 1; border-radius: 3px 3px 0 0; min-height: 2px; }
+.chart-lbl { font-size: .55rem; color: var(--text3); }
+.chart-col.current .chart-lbl { color: var(--gold); font-weight: 700; }
+
+/* Portal */
+.portal-hero {
+  background: linear-gradient(135deg, var(--ink) 0%, var(--ink2) 60%, var(--ink3) 100%);
+  border-radius: var(--r-xl);
+  padding: 2.2rem 2.5rem;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1.2rem;
+}
+.portal-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: 
+    radial-gradient(ellipse 50% 80% at 90% 50%, rgba(184,134,11,.15) 0%, transparent 60%),
+    repeating-linear-gradient(135deg, transparent, transparent 29px, rgba(255,255,255,.015) 30px);
+}
+.portal-hero h2 { font-family: var(--font-serif); font-size: 1.6rem; position: relative; z-index: 1; margin-bottom: .35rem; }
+.portal-hero p { opacity: .6; font-size: .84rem; font-weight: 300; line-height: 1.65; position: relative; z-index: 1; max-width: 440px; }
+.portal-ctas { display: flex; gap: .6rem; margin-top: 1.4rem; flex-wrap: wrap; position: relative; z-index: 1; }
+.portal-cta-primary { background: var(--gold2); color: var(--ink); font-weight: 700; }
+.portal-cta-primary:hover { background: var(--gold3); }
+.portal-cta-ghost { background: rgba(255,255,255,.1); color: white; border: 1px solid rgba(255,255,255,.2); }
+.portal-cta-ghost:hover { background: rgba(255,255,255,.18); }
+
+.srv-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-bottom: 1.2rem; }
+.srv-card {
+  background: var(--white);
+  border: 1.5px solid var(--cream3);
+  border-radius: var(--r-lg);
+  padding: 1.3rem;
+  cursor: pointer;
+  transition: all .2s;
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center;
+}
+.srv-card:hover { border-color: var(--gold); box-shadow: var(--sh2); transform: translateY(-3px); }
+.srv-icon { font-size: 1.8rem; margin-bottom: .7rem; display: block; }
+.srv-name { font-family: var(--font-serif); font-size: .88rem; color: var(--ink); margin-bottom: .2rem; }
+.srv-desc { font-size: .7rem; color: var(--text3); line-height: 1.45; margin-bottom: .5rem; }
+
+/* Steps */
+.steps { display: flex; margin-bottom: 1.4rem; }
+.step { flex: 1; text-align: center; position: relative; }
+.step::after { content: ''; position: absolute; top: 14px; left: 50%; right: -50%; height: 2px; background: var(--cream3); z-index: 0; }
+.step:last-child::after { display: none; }
+.step-num {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .68rem; font-weight: 700;
+  margin: 0 auto .4rem;
+  position: relative; z-index: 1;
+  background: var(--cream3);
+  color: var(--text3);
+}
+.step.done .step-num { background: var(--success); color: white; }
+.step.active .step-num { background: var(--gold2); color: white; }
+.step.done::after { background: var(--success); }
+.step-lbl { font-size: .62rem; font-weight: 600; color: var(--text3); }
+.step.active .step-lbl { color: var(--gold); }
+.step.done .step-lbl { color: var(--success); }
+
+/* Timeline */
+.tl { display: flex; flex-direction: column; gap: 0; }
+.tl-item { display: flex; gap: .9rem; position: relative; padding-bottom: 1rem; }
+.tl-item::before { content: ''; position: absolute; left: 14px; top: 28px; bottom: 0; width: 2px; background: var(--cream3); }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-item:last-child::before { display: none; }
+.tl-dot {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .75rem;
+  flex-shrink: 0;
+  border: 2px solid var(--cream3);
+  background: var(--white);
+  z-index: 1;
+}
+.tl-dot.done { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+.tl-dot.active { background: var(--info-bg); border-color: var(--info); color: var(--info); }
+.tl-body { flex: 1; padding-top: .18rem; }
+.tl-title { font-size: .83rem; font-weight: 600; color: var(--text); }
+.tl-sub { font-size: .7rem; color: var(--text3); margin-top: .1rem; }
+
+/* Notification panel */
+.notif-panel {
+  display: none;
+  position: fixed; top: 68px; right: 1.5rem;
+  width: 340px;
+  background: var(--white);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--cream3);
+  box-shadow: var(--sh3);
+  z-index: 1000;
+  overflow: hidden;
+  animation: dropIn .2s ease;
+}
+.notif-panel.open { display: block; }
+@keyframes dropIn { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+.notif-head {
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid var(--cream2);
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--font-serif);
+  font-size: .92rem;
+  color: var(--ink);
+}
+.notif-item {
+  padding: .85rem 1.2rem;
+  border-bottom: 1px solid var(--cream2);
+  display: flex; gap: .7rem; align-items: flex-start;
+  cursor: pointer;
+  transition: background .12s;
+}
+.notif-item:last-child { border-bottom: none; }
+.notif-item:hover { background: var(--cream); }
+.notif-item.unread { background: #FDFCF8; }
+.notif-item.unread::before { content: ''; display: block; width: 4px; height: 4px; border-radius: 50%; background: var(--gold2); flex-shrink: 0; margin-top: 6px; }
+.notif-item-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+.notif-item-text strong { display: block; font-size: .78rem; font-weight: 600; margin-bottom: .1rem; }
+.notif-item-text span { font-size: .67rem; color: var(--text3); }
+
+/* Modal */
+.modal-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(13,27,46,.5);
+  z-index: 2000;
+  align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--white);
+  border-radius: var(--r-xl);
+  width: 90%;
+  max-width: 700px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--sh3);
+  animation: modalIn .25s cubic-bezier(.34,1.56,.64,1);
+  scrollbar-width: thin;
+  scrollbar-color: var(--cream3) transparent;
+}
+.modal::-webkit-scrollbar { width: 3px; }
+.modal::-webkit-scrollbar-thumb { background: var(--cream3); }
+@keyframes modalIn { from{opacity:0;transform:scale(.92)} to{opacity:1;transform:scale(1)} }
+.modal-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 1.5rem;
+  border-bottom: 1px solid var(--cream2);
+  position: sticky; top: 0;
+  background: var(--white);
+  z-index: 1;
+}
+.modal-head h3 { font-family: var(--font-serif); font-size: 1.05rem; color: var(--ink); }
+.modal-close {
+  width: 28px; height: 28px;
+  border-radius: var(--r-sm);
+  border: none;
+  background: var(--cream);
+  color: var(--text3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .85rem;
+  cursor: pointer;
+  transition: all .15s;
+}
+.modal-close:hover { background: var(--cream3); color: var(--text); }
+.modal-body { padding: 1.5rem; }
+.modal-foot {
+  display: flex; justify-content: flex-end; gap: .6rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--cream2);
+  position: sticky; bottom: 0;
+  background: var(--white);
+}
+
+/* Acte preview */
+.acte-preview {
+  border: 2px solid var(--ink);
+  border-radius: var(--r);
+  padding: 2.2rem;
+  text-align: center;
+  position: relative;
+  background: var(--white);
+}
+.acte-preview .watermark {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%) rotate(-30deg);
+  font-family: var(--font-serif);
+  font-size: 4rem;
+  color: var(--ink);
+  opacity: .03;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.acte-republic { font-family: var(--font-serif); font-size: .65rem; letter-spacing: .15em; text-transform: uppercase; color: var(--text3); margin-bottom: .2rem; }
+.acte-mairie { font-family: var(--font-serif); font-size: .85rem; font-weight: 600; color: var(--ink); }
+.acte-sub { font-size: .6rem; color: var(--text3); margin-bottom: 1.2rem; }
+.acte-title {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--ink);
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  padding: .5rem 0;
+  margin-bottom: 1.2rem;
+}
+.acte-body { text-align: left; font-size: .82rem; line-height: 1.95; color: var(--text); }
+.acte-name { font-family: var(--font-serif); font-size: 1.1rem; color: var(--ink); text-align: center; margin: .6rem 0; }
+.acte-foot {
+  display: flex; justify-content: space-between;
+  margin-top: 1.4rem;
+  padding-top: .8rem;
+  border-top: 1px solid var(--cream3);
+  font-size: .7rem;
+}
+.acte-foot span { color: var(--text3); }
+.acte-foot strong { color: var(--ink); }
+
+/* LOADING */
+.loading { display: flex; align-items: center; justify-content: center; padding: 2.5rem; gap: .75rem; color: var(--text3); font-size: .82rem; }
+.spinner { width: 20px; height: 20px; border: 2px solid var(--cream3); border-top-color: var(--gold); border-radius: 50%; animation: spin .6s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* TOAST */
+.toast-wrap { position: fixed; bottom: 1.8rem; right: 1.8rem; z-index: 9999; display: flex; flex-direction: column; gap: .5rem; }
+.toast {
+  display: flex; align-items: center; gap: .6rem;
+  padding: .9rem 1.3rem;
+  border-radius: var(--r);
+  font-size: .82rem; font-weight: 600;
+  box-shadow: var(--sh3);
+  animation: toastIn .3s cubic-bezier(.34,1.56,.64,1);
+  max-width: 380px;
+  color: white;
+}
+.toast.ok { background: linear-gradient(135deg, #1A6B3A, #1D7A42); }
+.toast.err { background: linear-gradient(135deg, #8B1A1A, #9E1F1F); }
+.toast.info { background: linear-gradient(135deg, var(--ink2), var(--ink3)); }
+@keyframes toastIn { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:translateX(0)} }
+
+/* ══════════════════════════════════════════════
+   LOADING STATE
+   ══════════════════════════════════════════════ */
+.data-loading { opacity: .5; pointer-events: none; }
+
+/* Infra progress inline */
+.infra-prog { display: flex; align-items: center; gap: .5rem; }
+.infra-bar { flex: 1; height: 5px; background: var(--cream2); border-radius: 3px; overflow: hidden; }
+.infra-fill { height: 100%; border-radius: 3px; }
+
+/* Permis delay indicator */
+.delay-chip {
+  display: inline-flex; align-items: center; gap: .25rem;
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  font-weight: 600;
+  padding: .15rem .4rem;
+  border-radius: 4px;
+}
+.delay-ok { color: var(--success); background: var(--success-bg); }
+.delay-warn { color: var(--warning); background: var(--warning-bg); }
+.delay-over { color: var(--danger); background: var(--danger-bg); }
+
+/* Empty state */
+.empty-state { text-align: center; padding: 3rem; }
+.empty-state .ei { font-size: 2.5rem; margin-bottom: .8rem; opacity: .4; }
+.empty-state p { font-size: .82rem; color: var(--text3); }
+/* === BADGE CONNEXION DB TEMPS RÉEL === */
+.db-badge {
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .28rem .65rem;
+  border-radius: 20px;
+  font-size: .64rem; font-weight: 600;
+  transition: all .4s; white-space: nowrap;
+  border: 1px solid transparent;
+}
+.db-badge-ok  { background: #DCFCE7; color: #166534; border-color: #BBF7D0; }
+.db-badge-off { background: #FEF3C7; color: #92400E; border-color: #FDE68A; }
+.db-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.db-dot-ok  { background: #16A34A; animation: blink 2s ease-in-out infinite; }
+.db-dot-off { background: #D97706; }
+</style>
+</head>
+<body>
+
+<!-- ╔══════════════════════════════════════════╗ -->
+<!-- ║            PAGE DE CONNEXION            ║ -->
+<!-- ╚══════════════════════════════════════════╝ -->
+<div id="login-page">
+  <!-- Art Panel -->
+  <div class="login-art">
+    <div class="login-art-bg"></div>
+    <div class="login-art-pattern"></div>
+    <div class="login-art-circle"></div>
+    <div class="login-art-circle"></div>
+    <div class="login-art-circle"></div>
+
+    <div class="login-art-gold">
+      <div class="login-art-seal">🏛</div>
+      <div class="login-art-brandname">
+        Mairie de N'Djaména
+        <small>République du Tchad</small>
+      </div>
+    </div>
+
+    <div class="login-art-content">
+      <h1>Gérer la<br/>capitale avec<br/><em>excellence</em></h1>
+      <p>Plateforme numérique intégrée pour la gestion de l'état civil, de l'urbanisme et des services aux 1,3 million de citoyens de N'Djaména.</p>
+      <div class="login-chips">
+        <span class="chip">📋 État Civil</span>
+        <span class="chip">🏗 Urbanisme</span>
+        <span class="chip">🗺 Foncier</span>
+        <span class="chip">🌐 Portail Citoyen</span>
+        <span class="chip">📊 Analytics</span>
+        <span class="chip">🔒 Sécurisé</span>
+      </div>
+    </div>
+
+    <div class="login-art-decor">
+      v4.0 · N'DJAMÉNA · 2025
+    </div>
+  </div>
+
+  <!-- Form Panel -->
+  <div class="login-form-panel">
+    <div class="lf-head">
+      <h2>Bienvenue</h2>
+      <p>Connectez-vous à votre espace de travail</p>
+    </div>
+
+    <div class="role-tabs">
+      <button class="role-tab active" onclick="pickRole(this,'Secrétaire Général')">
+        <span class="ri">🏛</span>
+        <span>Administrateur</span>
+      </button>
+      <button class="role-tab" onclick="pickRole(this,'Agent État Civil')">
+        <span class="ri">📋</span>
+        <span>État Civil</span>
+      </button>
+      <button class="role-tab" onclick="pickRole(this,'Agent Urbanisme')">
+        <span class="ri">🏗</span>
+        <span>Urbanisme</span>
+      </button>
+      <button class="role-tab" onclick="pickRole(this,'Citoyen')">
+        <span class="ri">🏘</span>
+        <span>Citoyen</span>
+      </button>
+    </div>
+
+    <div class="field">
+      <label>Matricule</label>
+      <input type="text" id="loginMat" value="ADM-NDJ-001" placeholder="ex: ADM-NDJ-001"/>
+    </div>
+    <div class="field">
+      <label>Mot de passe</label>
+      <input type="password" id="loginPwd" value="admin123" placeholder="••••••••"/>
+    </div>
+    <div class="field">
+      <label>Arrondissement</label>
+      <select>
+        <option>Administration Centrale</option>
+        <option>1er Arrondissement — Farcha</option>
+        <option>2ème Arrondissement — Moursal</option>
+        <option>3ème Arrondissement</option>
+        <option>4ème Arrondissement — Abena</option>
+        <option>5ème Arrondissement — Ndrouaw</option>
+        <option>6ème Arrondissement — Diguel</option>
+        <option>7ème Arrondissement — Habena</option>
+        <option>8ème Arrondissement — Lamadji</option>
+      </select>
+    </div>
+
+    <button class="btn-login-main" onclick="doLogin()"><span>Accéder à la plateforme &nbsp;→</span></button>
+    <div class="lf-note">
+      🔒 Connexion chiffrée · Mairie de N'Djaména © 2025
+    </div>
+  </div>
+</div>
+
+<!-- ╔══════════════════════════════════════════╗ -->
+<!-- ║               APPLICATION               ║ -->
+<!-- ╚══════════════════════════════════════════╝ -->
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sb-head">
+      <div class="sb-brand">
+        <div class="sb-seal">🏛</div>
+        <div class="sb-brandname">N'Djaména<small>Plateforme Municipale</small></div>
+      </div>
+      <div class="sb-user">
+        <div class="sb-avatar" id="sbAvatar">SG</div>
+        <div>
+          <div class="sb-username" id="sbName">Administrateur</div>
+          <div class="sb-role" id="sbRole">Secrétaire Général</div>
+          <div class="sb-status"><span class="status-dot"></span>En ligne</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="sb-nav">
+      <div class="nav-section">Principal</div>
+      <a class="nav-link active" data-view="dashboard" onclick="go('dashboard',this)">
+        <span class="nav-icon">📊</span><span class="nav-label">Tableau de bord</span>
+      </a>
+      <a class="nav-link" data-view="portail" onclick="go('portail',this)">
+        <span class="nav-icon">🌐</span><span class="nav-label">Portail Citoyen</span>
+      </a>
+
+      <div class="nav-section">État Civil</div>
+      <a class="nav-link" data-view="naissances" onclick="go('naissances',this)">
+        <span class="nav-icon">👶</span><span class="nav-label">Naissances</span>
+        <span class="nav-count" id="cnt-naissances">12</span>
+      </a>
+      <a class="nav-link" data-view="mariages" onclick="go('mariages',this)">
+        <span class="nav-icon">💍</span><span class="nav-label">Mariages</span>
+      </a>
+      <a class="nav-link" data-view="deces" onclick="go('deces',this)">
+        <span class="nav-icon">📜</span><span class="nav-label">Décès</span>
+      </a>
+      <a class="nav-link" data-view="registres" onclick="go('registres',this)">
+        <span class="nav-icon">📚</span><span class="nav-label">Registres & Archives</span>
+      </a>
+
+      <div class="nav-section">Urbanisme</div>
+      <a class="nav-link" data-view="permis" onclick="go('permis',this)">
+        <span class="nav-icon">🏗</span><span class="nav-label">Permis de Construire</span>
+        <span class="nav-count warn" id="cnt-permis">7</span>
+      </a>
+      <a class="nav-link" data-view="foncier" onclick="go('foncier',this)">
+        <span class="nav-icon">🗺</span><span class="nav-label">Foncier & Parcelles</span>
+      </a>
+      <a class="nav-link" data-view="infrastr" onclick="go('infrastr',this)">
+        <span class="nav-icon">🛣</span><span class="nav-label">Infrastructures</span>
+      </a>
+
+      <div class="nav-section">Administration</div>
+      <a class="nav-link" data-view="rapports" onclick="go('rapports',this)">
+        <span class="nav-icon">📑</span><span class="nav-label">Rapports & Stats</span>
+      </a>
+      <a class="nav-link" data-view="courrier" onclick="go('courrier',this)">
+        <span class="nav-icon">✉️</span><span class="nav-label">Courrier</span>
+        <span class="nav-count" id="cnt-courrier">5</span>
+      </a>
+      <a class="nav-link" data-view="parametres" onclick="go('parametres',this)">
+        <span class="nav-icon">⚙️</span><span class="nav-label">Paramètres</span>
+      </a>
+    </nav>
+
+    <div class="sb-bottom">
+      <button class="sb-logout" onclick="doLogout()">⬅&nbsp; Déconnexion</button>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="topbar-breadcrumb">
+        <span class="topbar-page" id="topTitle">Tableau de bord</span>
+        <span class="topbar-sub" id="topSub">Vue générale · N'Djaména</span>
+      </div>
+      <div class="topbar-actions">
+        <div class="search-wrap">
+          <span class="si">🔍</span>
+          <input id="globalSearch" placeholder="Rechercher un acte, citoyen…" oninput="handleSearch(this.value)"/>
+        </div>
+        <div class="tb-btn" onclick="toggleNotif()" title="Notifications">🔔<span class="tb-dot"></span></div>
+        <div class="tb-btn" onclick="go('parametres',null)" title="Paramètres">⚙️</div>
+        <div class="tb-btn" title="Aide">❓</div>
+        <div class="tb-date" id="tbDate"></div>
+        <div id="db-status-badge" class="db-badge db-badge-off" title="Statut connexion MySQL"><span class="db-dot db-dot-off"></span>Connexion…</div>
+        <span id="last-sync" style="font-family:var(--font-mono);font-size:.6rem;color:var(--text4);margin-left:.3rem"></span>
+      </div>
+    </div>
+
+    <!-- NOTIF PANEL -->
+    <div class="notif-panel" id="notifPanel">
+      <div class="notif-head">Notifications <span class="badge b-red">5</span></div>
+      <div class="notif-item unread"><span class="notif-item-icon">👶</span><div class="notif-item-text"><strong>12 naissances en attente</strong><span>Validation requise · 1h</span></div></div>
+      <div class="notif-item unread"><span class="notif-item-icon">🏗</span><div class="notif-item-text"><strong>7 permis — délai dépassé</strong><span>Réponse urgente · 2h</span></div></div>
+      <div class="notif-item unread"><span class="notif-item-icon">⚠️</span><div class="notif-item-text"><strong>PC-2025-033 — Délai critique</strong><span>2 jours restants · Urgent</span></div></div>
+      <div class="notif-item"><span class="notif-item-icon">✉️</span><div class="notif-item-text"><strong>5 courriers non traités</strong><span>Hier</span></div></div>
+      <div class="notif-item"><span class="notif-item-icon">📑</span><div class="notif-item-text"><strong>Rapport octobre disponible</strong><span>Il y a 3 jours</span></div></div>
+    </div>
+
+    <!-- PAGE CONTENT -->
+    <div class="page-content" id="pageContent">
+
+      <!-- ▓▓▓▓ DASHBOARD ▓▓▓▓ -->
+      <div class="view active" id="view-dashboard">
+
+        <!-- KPIs row 1 -->
+        <div class="kpi-grid kpi-4 mb">
+          <div class="kpi-card kc-blue">
+            <div class="kpi-top"><div class="kpi-icon">👥</div><span class="kpi-badge badge-pos">+3.2%</span></div>
+            <div class="kpi-val" id="kpi-pop">48 320</div>
+            <div class="kpi-label">Population enregistrée</div>
+          </div>
+          <div class="kpi-card kc-green">
+            <div class="kpi-top"><div class="kpi-icon">📋</div><span class="kpi-badge badge-pos">+15%</span></div>
+            <div class="kpi-val">1 247</div>
+            <div class="kpi-label">Actes émis ce mois</div>
+          </div>
+          <div class="kpi-card kc-gold">
+            <div class="kpi-top"><div class="kpi-icon">🏗</div><span class="kpi-badge badge-neu" id="kpi-permis">34</span></div>
+            <div class="kpi-val" id="kpi-permis-val">34</div>
+            <div class="kpi-label">Permis en cours</div>
+          </div>
+          <div class="kpi-card kc-red">
+            <div class="kpi-top"><div class="kpi-icon">⚠️</div><span class="kpi-badge badge-neg" id="kpi-retard">24</span></div>
+            <div class="kpi-val" id="kpi-retard-val">24</div>
+            <div class="kpi-label">Dossiers en retard</div>
+          </div>
+        </div>
+
+        <!-- KPIs row 2 -->
+        <div class="kpi-grid kpi-4 mb">
+          <div class="kpi-card kc-teal">
+            <div class="kpi-top"><div class="kpi-icon">👶</div><span class="kpi-badge badge-pos">+22</span></div>
+            <div class="kpi-val" id="kpi-naiss">189</div>
+            <div class="kpi-label">Naissances (oct.)</div>
+          </div>
+          <div class="kpi-card kc-purple">
+            <div class="kpi-top"><div class="kpi-icon">💍</div><span class="kpi-badge badge-pos">+5</span></div>
+            <div class="kpi-val" id="kpi-mar">47</div>
+            <div class="kpi-label">Mariages (oct.)</div>
+          </div>
+          <div class="kpi-card kc-amber">
+            <div class="kpi-top"><div class="kpi-icon">📜</div></div>
+            <div class="kpi-val" id="kpi-dec">31</div>
+            <div class="kpi-label">Décès (oct.)</div>
+          </div>
+          <div class="kpi-card kc-slate">
+            <div class="kpi-top"><div class="kpi-icon">✉️</div><span class="kpi-badge badge-neg">5</span></div>
+            <div class="kpi-val">5</div>
+            <div class="kpi-label">Courriers non traités</div>
+          </div>
+        </div>
+
+        <!-- Charts + Alerts -->
+        <div class="gl-21 mb">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">📈 Activité mensuelle 2025</div>
+              <div style="display:flex;gap:.4rem">
+                <button class="btn btn-outline btn-xs">Exporter</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart-w" id="dashChart">
+                <!-- Généré par JS -->
+              </div>
+              <div style="display:flex;gap:1.2rem;margin-top:.9rem;font-size:.7rem;color:var(--text3);">
+                <span><span style="display:inline-block;width:8px;height:8px;background:var(--info);border-radius:2px;margin-right:4px;vertical-align:middle"></span>Naissances</span>
+                <span><span style="display:inline-block;width:8px;height:8px;background:#6B3FA0;border-radius:2px;margin-right:4px;vertical-align:middle"></span>Mariages</span>
+                <span><span style="display:inline-block;width:8px;height:8px;background:var(--danger);border-radius:2px;margin-right:4px;vertical-align:middle"></span>Décès</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:1rem">
+            <div class="card">
+              <div class="card-head"><div class="card-title">🏗 Permis — Répartition</div></div>
+              <div class="card-body">
+                <div class="prog-item"><div class="prog-labels"><span>Accordés</span><span>53% · 18</span></div><div class="prog-track"><div class="prog-fill" style="width:53%;background:var(--success)"></div></div></div>
+                <div class="prog-item"><div class="prog-labels"><span>En instruction</span><span>21% · 7</span></div><div class="prog-track"><div class="prog-fill" style="width:21%;background:#2870C2"></div></div></div>
+                <div class="prog-item"><div class="prog-labels"><span>En attente</span><span>18% · 6</span></div><div class="prog-track"><div class="prog-fill" style="width:18%;background:var(--gold2)"></div></div></div>
+                <div class="prog-item"><div class="prog-labels"><span>Refusés</span><span>8% · 3</span></div><div class="prog-track"><div class="prog-fill" style="width:8%;background:var(--danger)"></div></div></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><div class="card-title">🔔 Alertes urgentes</div></div>
+              <div class="card-body" style="padding:.9rem">
+                <div id="dash-alertes">
+                  <div class="loading"><div class="spinner"></div>Chargement depuis MySQL…</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Last actes + activité -->
+        <div class="gl-2">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">📋 Derniers actes</div>
+              <button class="btn btn-outline btn-sm" onclick="go('naissances',null)">Voir tout →</button>
+            </div>
+            <div class="card-body-flush">
+              <table class="tbl">
+                <thead><tr><th>Réf.</th><th>Type</th><th>Nom</th><th>Statut</th><th></th></tr></thead>
+                <tbody id="dash-actes">
+                  <tr><td><span class="mono">N-2025-1247</span></td><td><span class="badge b-blue">Naissance</span></td><td>Mahamat Idriss</td><td><span class="badge b-amber">En attente</span></td><td><button class="btn btn-ghost btn-xs" onclick="openModal('modal-acte')">👁</button></td></tr>
+                  <tr><td><span class="mono">M-2025-348</span></td><td><span class="badge b-purple">Mariage</span></td><td>Fatimé & Abdelkrim</td><td><span class="badge b-green">Validé</span></td><td><button class="btn btn-ghost btn-xs" onclick="openModal('modal-acte')">👁</button></td></tr>
+                  <tr><td><span class="mono">N-2025-1246</span></td><td><span class="badge b-blue">Naissance</span></td><td>Amina Moussa</td><td><span class="badge b-green">Validé</span></td><td><button class="btn btn-ghost btn-xs" onclick="openModal('modal-acte')">👁</button></td></tr>
+                  <tr><td><span class="mono">D-2025-089</span></td><td><span class="badge b-gray">Décès</span></td><td>Ibrahim Youssouf</td><td><span class="badge b-green">Validé</span></td><td><button class="btn btn-ghost btn-xs" onclick="openModal('modal-acte')">👁</button></td></tr>
+                  <tr><td><span class="mono">N-2025-1245</span></td><td><span class="badge b-blue">Naissance</span></td><td>Khadidja Hassan</td><td><span class="badge b-amber">En attente</span></td><td><button class="btn btn-ghost btn-xs" onclick="openModal('modal-acte')">👁</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div class="card-title">⚡ Activité en temps réel</div></div>
+            <div class="card-body" style="padding:.6rem 1.2rem">
+              <div class="activity-feed" id="dash-activity">
+                <div class="activity-item"><div class="a-dot" style="background:#2870C2"></div><div class="a-text"><strong>Déclaration N-2025-1247 créée</strong><span>Agent Karim Djibrine</span></div><div class="a-time">10:32</div></div>
+                <div class="activity-item"><div class="a-dot" style="background:var(--success)"></div><div class="a-text"><strong>Permis PC-2025-032 accordé</strong><span>Agent Moussa Abba</span></div><div class="a-time">09:48</div></div>
+                <div class="activity-item"><div class="a-dot" style="background:var(--gold2)"></div><div class="a-text"><strong>Mariage M-2025-348 célébré</strong><span>Agent Halimé Oumar</span></div><div class="a-time">09:15</div></div>
+                <div class="activity-item"><div class="a-dot" style="background:var(--danger)"></div><div class="a-text"><strong>Permis PC-2025-031 refusé</strong><span>Non-conformité PLU</span></div><div class="a-time">08:50</div></div>
+                <div class="activity-item"><div class="a-dot" style="background:#6B3FA0"></div><div class="a-text"><strong>Archive Q3 état civil clôturée</strong><span>Système automatique</span></div><div class="a-time">08:00</div></div>
+                <div class="activity-item"><div class="a-dot" style="background:var(--success)"></div><div class="a-text"><strong>Décès D-2025-089 validé</strong><span>Agent Karim Djibrine</span></div><div class="a-time">Hier</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ▓▓▓▓ PORTAIL CITOYEN ▓▓▓▓ -->
+      <div class="view" id="view-portail">
+        <div class="portal-hero">
+          <h2>Portail Citoyen — Mairie de N'Djaména</h2>
+          <p>Accédez à tous les services municipaux en ligne. Déposez vos demandes, suivez vos dossiers et obtenez vos actes sans vous déplacer.</p>
+          <div class="portal-ctas">
+            <button class="btn portal-cta-primary" onclick="openModal('modal-naissance')">📋 Déclarer une naissance</button>
+            <button class="btn portal-cta-ghost" onclick="showTracking()">🔍 Suivre mon dossier</button>
+            <button class="btn portal-cta-ghost" onclick="openModal('modal-permis')">🏗 Demander un permis</button>
+          </div>
+        </div>
+        <div class="srv-grid">
+          <div class="srv-card" onclick="openModal('modal-naissance')"><span class="srv-icon">👶</span><div class="srv-name">Déclaration de naissance</div><div class="srv-desc">Enregistrement d'une naissance dans les 30 jours</div><span class="badge b-green">En ligne ✓</span></div>
+          <div class="srv-card"><span class="srv-icon">💍</span><div class="srv-name">Mariage civil</div><div class="srv-desc">Dépôt de dossier pour célébration civile</div><span class="badge b-green">En ligne ✓</span></div>
+          <div class="srv-card"><span class="srv-icon">📜</span><div class="srv-name">Extrait d'acte</div><div class="srv-desc">Copie ou extrait intégral d'acte d'état civil</div><span class="badge b-green">En ligne ✓</span></div>
+          <div class="srv-card" onclick="openModal('modal-permis')"><span class="srv-icon">🏗</span><div class="srv-name">Permis de construire</div><div class="srv-desc">Demande d'autorisation de travaux</div><span class="badge b-blue">Dépôt en ligne</span></div>
+          <div class="srv-card"><span class="srv-icon">🏘</span><div class="srv-name">Certificat de résidence</div><div class="srv-desc">Attestation de domicile officielle</div><span class="badge b-green">En ligne ✓</span></div>
+          <div class="srv-card"><span class="srv-icon">📣</span><div class="srv-name">Signalement</div><div class="srv-desc">Signaler un problème dans votre quartier</div><span class="badge b-green">En ligne ✓</span></div>
+          <div class="srv-card"><span class="srv-icon">🗺</span><div class="srv-name">Plan Local d'Urbanisme</div><div class="srv-desc">Consultation du PLU de N'Djaména</div><span class="badge b-teal">Consultation</span></div>
+          <div class="srv-card"><span class="srv-icon">📊</span><div class="srv-name">Données ouvertes</div><div class="srv-desc">Statistiques et données publiques</div><span class="badge b-gray">Accès libre</span></div>
+          <div class="srv-card" onclick="showTracking()"><span class="srv-icon">🔍</span><div class="srv-name">Suivi de dossier</div><div class="srv-desc">Consulter l'avancement de vos demandes</div><span class="badge b-blue">Numéro de suivi</span></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div class="card-title">🔍 Suivi de dossier en ligne</div></div>
+          <div class="card-body">
+            <div style="display:flex;gap:.8rem;margin-bottom:1.2rem">
+              <input id="trackInput" type="text" style="flex:1;padding:.6rem .9rem;border:1.5px solid var(--cream3);border-radius:var(--r-sm);font-size:.86rem;outline:none;" placeholder="Numéro de dossier (ex: N-2025-1247 ou PC-2025-034)"/>
+              <button class="btn btn-primary" onclick="showTracking()">Rechercher</button>
+            </div>
+            <div id="trackResult" style="display:none">
+              <div class="steps">
+                <div class="step done"><div class="step-num">✓</div><div class="step-lbl">Déposé</div></div>
+                <div class="step done"><div class="step-num">✓</div><div class="step-lbl">Reçu</div></div>
+                <div class="step active"><div class="step-num">3</div><div class="step-lbl">En traitement</div></div>
+                <div class="step"><div class="step-num">4</div><div class="step-lbl">Validé</div></div>
+                <div class="step"><div class="step-num">5</div><div class="step-lbl">Émis</div></div>
+              </div>
+              <div class="alert alert-info"><span class="alert-icon">ℹ️</span><div><strong>Dossier N-2025-1247 — En cours de traitement</strong><p>Déclaration de naissance · Délai prévu : 2 jours ouvrés · Agent : Karim Djibrine · +235 60 00 11 22</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ▓▓▓▓ NAISSANCES ▓▓▓▓ -->
+      <div class="view" id="view-naissances">
+        <div class="sec-head">
+          <h2>Registre des Naissances</h2>
+          <div class="actions">
+            <button class="btn btn-outline btn-sm">⬇ Exporter</button>
+            <button class="btn btn-outline btn-sm">🖨 Imprimer</button>
+            <button class="btn btn-gold" onclick="openModal('modal-naissance')">+ Nouvelle déclaration</button>
+          </div>
+        </div>
+        <div class="kpi-grid kpi-4 mb">
+          <div class="kpi-card kc-blue"><div class="kpi-top"><div class="kpi-icon">👶</div><span class="kpi-badge badge-pos">+22</span></div><div class="kpi-val">189</div><div class="kpi-label">Ce mois (oct.)</div></div>
+          <div class="kpi-card kc-green"><div class="kpi-top"><div class="kpi-icon">✅</div></div><div class="kpi-val">1 847</div><div class="kpi-label">Enregistrés 2025</div></div>
+          <div class="kpi-card kc-gold"><div class="kpi-top"><div class="kpi-icon">⏳</div><span class="kpi-badge badge-neg">12</span></div><div class="kpi-val">12</div><div class="kpi-label">En attente</div></div>
+          <div class="kpi-card kc-slate"><div class="kpi-top"><div class="kpi-icon">⚖️</div></div><div class="kpi-val">51/49%</div><div class="kpi-label">♂ Garçons / ♀ Filles</div></div>
+        </div>
+        <div class="pill-row">
+          <button class="pill on" onclick="pillSwitch(this)">Tous</button>
+          <button class="pill" onclick="pillSwitch(this)">En attente</button>
+          <button class="pill" onclick="pillSwitch(this)">Validés</button>
+          <button class="pill" onclick="pillSwitch(this)">Ce mois</button>
+        </div>
+        <div class="card">
+          <div class="card-head"><div class="card-title">Déclarations de Naissance</div></div>
+          <div class="card-body-flush">
+            <table class="tbl">
+              <thead><tr><th>N° Acte</th><th>Nom complet</th><th>Date naiss.</th><th>Lieu</th><th>Père / Mère</th><th>Statut</th><th>Actions</th></tr></thead>
+              <tbody id="tbl-naissances">
+                <tr><td><span class="mono">N-2025-1247</span></td><td><strong>Mahamat Idriss</strong></td><td>28/10/2025</td><td>Centre Médical Amriguébé</td><td style="font-size:.75rem;color:var(--text3)">Idriss Mahamat<br/>Fatime Idriss</td><td><span class="badge b-amber b-dot">En attente</span></td><td><div style="display:flex;gap:.3rem"><button class="btn btn-success btn-xs" onclick="validerActe(this,'Acte de naissance N-2025-1247 validé')">✓ Valider</button><button class="btn btn-outline btn-xs" onclick="openModal('modal-acte')">👁 Acte</button></div></td></tr>
+                <tr><td><span class="mono">N-2025-1246</span></td><td><strong>Amina Moussa</strong></td><td>27/10/2025</td><td>Hôpital Général de Référence</td><td style="font-size:.75rem;color:var(--text3)">Moussa Abakar<br/>Halimé Ali</td><td><span class="badge b-green b-dot">Validé</span></td><td><button class="btn btn-outline btn-xs" onclick="openModal('modal-acte')">📄 Acte</button></td></tr>
+                <tr><td><span class="mono">N-2025-1245</span></td><td><strong>Khadidja Hassan</strong></td><td>26/10/2025</td><td>Domicile familial</td><td style="font-size:.75rem;color:var(--text3)">Hassan Brahim<br/>Mariam Hassan</td><td><span class="badge b-amber b-dot">En attente</span></td><td><div style="display:flex;gap:.3rem"><button class="btn btn-success btn-xs" onclick="validerActe(this,'Acte de naissance N-2025-1245 validé')">✓ Valider</button><button class="btn btn-outline btn-xs">👁</button></div></td></tr>
+                <tr><td><span class="mono">N-2025-1244</span></td><td><strong>Adam Saleh</strong></td><td>25/10/2025</td><td>Clinique El Feth</td><td style="font-size:.75rem;color:var(--text3)">Saleh Adam<br/>Zara Saleh</td><td><span class="badge b-green b-dot">Validé</span></td><td><button class="btn btn-outline btn-xs" onclick="openModal('modal-acte')">📄 Acte</button></td></tr>
+                <tr><td><span class="mono">N-2025-1243</span></td><td><strong>Roukaya Nour</strong></td><td>24/10/2025</td><td>Hôpital La Renaissance</td><td style="font-size:.75rem;color:var(--text3)">Nour Mahamat<br/>Aisha Nour</td><td><span class="badge b-green b-dot">Validé</span></td><td><button class="btn btn-outline btn-xs" onclick="openModal('modal-acte')">📄 Acte</button></td></tr>
+                <tr><td><span class="mono">N-2025-1242</span></td><td><strong>Oumar Abdelkrim</strong></td><td>23/10/2025</td><td>Centre Médical Chagoua</td><td style="font-size:.75rem;color:var(--text3)">Abdelkrim Oumar<br/>Rahel Youssouf</td><td><span class="badge b-red b-dot">Incomplet</span></td><td><button class="btn btn-warning btn-xs">✏ Compléter</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tbl-pagination" id="pag-naissances">
+            <span>Affichage 1–6 sur <strong>189</strong> actes</span>
+            <div style="display:flex;gap:.4rem">
+              <button class="btn btn-outline btn-xs">← Préc.</button>
+              <button class="btn btn-primary btn-xs">1</button>
+              <button class="btn btn-outline btn-xs">2</button>
+              <button class="btn btn-outline btn-xs">3</button>
+              <button class="btn btn-outline btn-xs">Suiv. →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ▓▓▓▓ MARIAGES ▓▓▓▓ -->
+      <div class="view" id="view-mariages">
+        <div class="sec-head"><h2>Registre des Mariages</h2><div class="actions"><button class="btn btn-outline btn-sm">⬇ Exporter</button><button class="btn btn-gold" onclick="openModal('modal-mariage')">+ Nouveau mariage</button></div></div>
+        <div class="kpi-grid kpi-4 mb">
+          <div class="kpi-card kc-purple"><div class="kpi-top"><div class="kpi-icon">💍</div><span class="kpi-badge badge-pos">+5</span></div><div class="kpi-val">47</div><div class="kpi-label">Ce mois</div></div>
+          <div class="kpi-card kc-green"><div class="kpi-top"><div class="kpi-icon">✅</div></div><div class="kpi-val">482</div><div class="kpi-label">Célébrés 2025</div></div>
+          <div class="kpi-card kc-gold"><div class="kpi-top"><div class="kpi-icon">📅</div></div><div class="kpi-val">8</div><div class="kpi-label">Planifiés</div></div>
+          <div class="kpi-card kc-blue"><div class="kpi-top"><div class="kpi-icon">📋</div></div><div class="kpi-val">3</div><div class="kpi-label">Incomplets</div></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div class="card-title">Mariages Civils</div></div>
+          <div class="card-body-flush">
+            <table class="tbl">
+              <thead><tr><th>N° Acte</th><th>Époux</th><th>Épouse</th><th>Date cérémonie</th><th>Régime</th><th>Officiant</th><th>Statut</th><th>Actions</th></tr></thead>
+              <tbody id="tbl-mariages">
+                <tr><td><span class="mono">M-2025-348</span></td><td>Abdelkrim Oumar</td><td>Fatimé Mahamat</td><td>27/10 · 10h00</td><td>Communauté réduite</td><td>M. le Maire</td><td><span class="badge b-green">Célébré</span></td><td><button class="btn btn-outline btn-xs" onclick="openModal('modal-acte')">📄 Acte</button></td></tr>
+                <tr><td><span class="mono">M-2025-347</span></td><td>Brahim Saleh</td><td>Aisha Nour</td><td>25/10 · 09h30</td><td>Séparation de biens</td><td>Adj. au Maire</td><td><span class="badge b-green">Célébré</span></td><td><button class="btn btn-outline btn-xs" onclick="openModal('modal-acte')">📄 Acte</button></td></tr>
+                <tr><td><span class="mono">M-2025-349</span></td><td>Hassan Adoum</td><td>Mariam Idriss</td><td>05/11 · 11h00</td><td>Communauté réduite</td><td>M. le Maire</td><td><span class="badge b-blue">Planifié</span></td><td><div style="display:flex;gap:.3rem"><button class="btn btn-warning btn-xs">✏</button><button class="btn btn-outline btn-xs">Dossier</button></div></td></tr>
+                <tr><td><span class="mono">M-2025-350</span></td><td>Youssouf Khamis</td><td>Hawa Moussa</td><td>12/11 · 10h30</td><td>—</td><td>—</td><td><span class="badge b-amber">Incomplet</span></td><td><button class="btn btn-warning btn-xs">✏ Compléter</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ▓▓▓▓ DÉCÈS ▓▓▓▓ -->
+      <div class="view" id="view-deces">
+        <div class="sec-head"><h2>Registre des Décès</h2><div class="actions"><button class="btn btn-outline btn-sm">⬇ Exporter</button><button class="btn btn-gold" onclick="openModal('modal-deces')">+ Déclarer un décès</button></div></div>
+        <div class="kpi-grid kpi-4 mb">
+          <div class="kpi-card kc-amber"><div class="kpi-top"><div class="kpi-icon">📜</div></div><div class="kpi-val">31</div><div class="kpi-label">Ce mois</div></div>
+          <div class="kpi-card kc-green"><div class="kpi-top"><div class="kpi-icon">✅</div></div><div class="kpi-val">298</div><div class="kpi-label">Enregistrés 2025</div></div>
+          <div class="kpi-card kc-gold"><div class="kpi-top"><div class="kpi-icon">⏳</div></div><div class="kpi-val">4</div><div class="kpi-label">En attente</div></div>
+          <div class="kpi-card kc-blue"><div class="kpi-top"><div class="kpi-icon">📊</div></div><div class="kpi-val">52.4</div><div class="kpi-label">Âge moyen (ans)</div></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div class="card-title">Registre des Décès</div></div>
+          <div class="card-body-flush">
+            <table class="tbl">
+              <thead><tr><th>N° Acte</th><th>Défunt</th><th>Date décès</th><th>Lieu</th><th>Cause</th><th>Déclarant</th><th>Statut</th><th>Actions</th></tr></thead>
+              <tbody id="tbl-deces">
+                <tr><td><span class="mono">D-2025-089</span></td><td><strong>Ibrahim Youssouf</strong> <span style="color:var(--text3);font-size:.72rem">· 68 ans</span></td><td>26/10/2025</td><td>Hôpital La Renaissance</td><td>Cardio-vasculaire</td><td>Youssouf Brahim</td><td><span class="badge b-green">Validé</span></td><td><button class="btn btn-outline btn-xs" onclick="openModal('modal-acte')">📄</button></td></tr>
+                <tr><td><span class="mono">D-2025-088</span></td><td><strong>Halimé Adoum</strong> <span style="color:var(--text3);font-size:.72rem">· 42 ans</span></td><td>24/10/2025</td><td>Clinique Al Mouna</td><td>Complications</td><td>Adoum Saleh</td><td><span class="badge b-green">Validé</span></td><td><button class="btn btn-outline btn-xs" onclick="openModal('modal-acte')">📄</button></td></tr>
+                <tr><td><span class="mono">D-2025-087</span></td><td><strong>Mahamat Nour</strong> <span style="color:var(--text3);font-size:.72rem">· 5 ans</span></td><td>22/10/2025</td><td>CHU Bon Samaritain</td><td>Paludisme</td><td>Nour Mahamat</td><td><span class="badge b-amber">En attente</span></td><td><div style="display:flex;gap:.3rem"><button class="btn btn-success btn-xs" onclick="validerActe(this,'Décès D-2025-087 validé')">✓</button><button class="btn btn-outline btn-xs">👁</button></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ▓▓▓▓ REGISTRES ▓▓▓▓ -->
+      <div class="view" id="view-registres">
+        <div class="sec-head"><h2>Registres & Archives</h2><div class="actions"><button class="btn btn-outline btn-sm">🗄 Archiver</button><button class="btn btn-primary">⬇ Registre</button></div></div>
+        <div class="kpi-grid kpi-3 mb">
+          <div class="kpi-card kc-blue"><div class="kpi-top"><div class="kpi-icon">📚</div></div><div class="kpi-val">14 280</div><div class="kpi-label">Actes numérisés</div></div>
+          <div class="kpi-card kc-green"><div class="kpi-top"><div class="kpi-icon">📅</div></div><div class="kpi-val">1990–2025</div><div class="kpi-label">Couverture archives</div></div>
+          <div class="kpi-card kc-gold"><div class="kpi-top"><div class="kpi-icon">🔍</div></div><div class="kpi-val">3 428</div><div class="kpi-label">Recherches ce mois</div></div>
+        </div>
+        <div class="gl-2">
+          <div class="card">
+            <div class="card-head"><div class="card-title">Registres par type</div></div>
+            <div class="card-body">
+              <div class="prog-item"><div class="prog-labels"><span>Naissances</span><span>7 412 actes</span></div><div class="prog-track"><div class="prog-fill" style="width:75%;background:#2870C2"></div></div></div>
+              <div class="prog-item"><div class="prog-labels"><span>Mariages</span><span>3 218 actes</span></div><div class="prog-track"><div class="prog-fill" style="width:45%;background:#6B3FA0"></div></div></div>
+              <div class="prog-item"><div class="prog-labels"><span>Décès</span><span>2 890 actes</span></div><div class="prog-track"><div class="prog-fill" style="width:35%;background:var(--warning)"></div></div></div>
+              <div class="prog-item"><div class="prog-labels"><span>Légalisations</span><span>760 actes</span></div><div class="prog-track"><div class="prog-fill" style="width:12%;background:var(--success)"></div></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div class="card-title">Recherche dans les archives</div></div>
+            <div class="card-body">
+              <div class="fg fg-2" style="margin-bottom:.9rem">
+                <div class="ff"><label>Prénom</label><input placeholder="ex: Mahamat"/></div>
+                <div class="ff"><label>Nom de famille</label><input placeholder="ex: Idriss"/></div>
+                <div class="ff"><label>Type d'acte</label><select><option>Tous</option><option>Naissance</option><option>Mariage</option><option>Décès</option></select></div>
+                <div class="ff"><label>Année</label><input type="number" placeholder="ex: 2010" min="1990" max="2025"/></div>
+              </div>
+              <button class="btn btn-primary">🔍 Rechercher</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ▓▓▓▓ PERMIS ▓▓▓▓ -->
+      <div class="view" id="view-permis">
+        <div class="sec-head"><h2>Permis de Construire</h2><div class="actions"><button class="btn btn-outline btn-sm">⬇ Exporter</button><button class="btn btn-gold" onclick="openModal('modal-permis')">+ Nouvelle demande</button></div></div>
+        <div class="kpi-grid kpi-4 mb">
+          <div class="kpi-card kc-blue"><div class="kpi-top"><div class="kpi-icon">🏗</div></div><div class="kpi-val">34</div><div class="kpi-label">Dossiers actifs</div></div>
+          <div class="kpi-card kc-green"><div class="kpi-top"><div class="kpi-icon">✅</div><span class="kpi-badge badge-pos">+8</span></div><div class="kpi-val">18</div><div class="kpi-label">Accordés ce mois</div></div>
+          <div class="kpi-card kc-gold"><div class="kpi-top"><div class="kpi-icon">⏳</div><span class="kpi-badge badge-neg">7</span></div><div class="kpi-val">7</div><div class="kpi-label">En instruction</div></div>
+          <div class="kpi-card kc-red"><div class="kpi-top"><div class="kpi-icon">❌</div></div><div class="kpi-val">3</div><div class="kpi-label">Refusés</div></div>
+        </div>
+        <div class="pill-row">
+          <button class="pill on" onclick="pillSwitch(this)">Tous (34)</button>
+          <button class="pill" onclick="pillSwitch(this)">En instruction (7)</button>
+          <button class="pill" onclick="pillSwitch(this)">Accordés (18)</button>
+          <button class="pill" onclick="pillSwitch(this)">Refusés (3)</button>
+          <button class="pill" onclick="pillSwitch(this)">⚠ Délai dépassé (6)</button>
+        </div>
+        <div class="card">
+          <div class="card-head"><div class="card-title">Dossiers de permis</div></div>
+          <div class="card-body-flush">
+            <table class="tbl">
+              <thead><tr><th>Réf.</th><th>Demandeur</th><th>Type travaux</th><th>Adresse</th><th>Surface</th><th>Délai légal</th><th>Statut</th><th>Actions</th></tr></thead>
+              <tbody id="tbl-permis">
+                <tr><td><span class="mono">PC-2025-034</span></td><td><strong>Oumar Brahim</strong></td><td>Villa R+1</td><td>Moursal, Rue 42</td><td>180 m²</td><td><span class="delay-chip delay-over">⏰ J+26</span></td><td><span class="badge b-amber">En instruction</span></td><td><div style="display:flex;gap:.3rem"><button class="btn btn-success btn-xs" onclick="accorderPermis(this,'PC-2025-034')">✓ Accorder</button><button class="btn btn-outline btn-xs" onclick="openModal('modal-detail-permis')">👁</button></div></td></tr>
+                <tr><td><span class="mono">PC-2025-033</span></td><td><strong>Halimé Abakar</strong></td><td>Extension commerce</td><td>Marché Central, Lot 14</td><td>60 m²</td><td><span class="delay-chip delay-warn">⚠ J+30</span></td><td><span class="badge b-amber">En instruction</span></td><td><div style="display:flex;gap:.3rem"><button class="btn btn-success btn-xs" onclick="accorderPermis(this,'PC-2025-033')">✓</button><button class="btn btn-outline btn-xs" onclick="openModal('modal-detail-permis')">👁</button></div></td></tr>
+                <tr><td><span class="mono">PC-2025-032</span></td><td><strong>SARL BatiChad</strong></td><td>Immeuble R+3</td><td>Av. Charles de Gaulle</td><td>850 m²</td><td><span class="delay-chip delay-ok">✓ J+38</span></td><td><span class="badge b-green">Accordé</span></td><td><button class="btn btn-outline btn-xs" onclick="openModal('modal-acte')">📄 Permis</button></td></tr>
+                <tr><td><span class="mono">PC-2025-031</span></td><td><strong>Idriss Mahamat</strong></td><td>Clôture + portail</td><td>Amriguébé, Rue 18</td><td>—</td><td><span class="delay-chip delay-ok">✓ J+43</span></td><td><span class="badge b-red">Refusé</span></td><td><button class="btn btn-warning btn-xs">📝 Motif</button></td></tr>
+                <tr><td><span class="mono">PC-2025-030</span></td><td><strong>Saleh Nour</strong></td><td>Construction R+0</td><td>Diguel, Lot 228</td><td>120 m²</td><td><span class="delay-chip delay-ok">✓ J+48</span></td><td><span class="badge b-green">Accordé</span></td><td><button class="btn btn-outline btn-xs" onclick="openModal('modal-acte')">📄</button></td></tr>
+                <tr><td><span class="mono">PC-2025-029</span></td><td><strong>Préfecture N'Djaména</strong></td><td>Rénovation adm.</td><td>Bd du 27 Octobre</td><td>340 m²</td><td><span class="delay-chip delay-ok">✓ J+53</span></td><td><span class="badge b-teal">En révision</span></td><td><button class="btn btn-warning btn-xs">📝</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tbl-pagination">
+            <span>Affichage 1–6 sur <strong>34</strong> dossiers</span>
+            <div style="display:flex;gap:.4rem"><button class="btn btn-outline btn-xs">← Préc.</button><button class="btn btn-primary btn-xs">1</button><button class="btn btn-outline btn-xs">2</button><button class="btn btn-outline btn-xs">Suiv. →</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ▓▓▓▓ FONCIER ▓▓▓▓ -->
+      <div class="view" id="view-foncier">
+        <div class="sec-head"><h2>Foncier & Parcelles</h2><div class="actions"><button class="btn btn-outline btn-sm">🗺 Cadastre</button><button class="btn btn-gold">+ Nouvelle parcelle</button></div></div>
+        <div class="kpi-grid kpi-4 mb">
+          <div class="kpi-card kc-blue"><div class="kpi-top"><div class="kpi-icon">🗺</div></div><div class="kpi-val">12 480</div><div class="kpi-label">Parcelles enregistrées</div></div>
+          <div class="kpi-card kc-green"><div class="kpi-top"><div class="kpi-icon">✅</div></div><div class="kpi-val">9 842</div><div class="kpi-label">Titres délivrés</div></div>
+          <div class="kpi-card kc-gold"><div class="kpi-top"><div class="kpi-icon">⏳</div></div><div class="kpi-val">438</div><div class="kpi-label">En immatriculation</div></div>
+          <div class="kpi-card kc-red"><div class="kpi-top"><div class="kpi-icon">⚖️</div></div><div class="kpi-val">52</div><div class="kpi-label">Litiges actifs</div></div>
+        </div>
+        <div class="gl-21">
+          <div class="card">
+            <div class="card-head"><div class="card-title">Parcelles récentes</div></div>
+            <div class="card-body-flush">
+              <table class="tbl">
+                <thead><tr><th>N° Titre</th><th>Propriétaire</th><th>Quartier</th><th>Superficie</th><th>Usage</th><th>Statut</th></tr></thead>
+                <tbody id="tbl-foncier">
+                  <tr><td><span class="mono">TF-4482</span></td><td>Oumar Saleh</td><td>Moursal</td><td>350 m²</td><td>Résidentiel</td><td><span class="badge b-green">Immatriculé</span></td></tr>
+                  <tr><td><span class="mono">TF-4481</span></td><td>SARL ABC Immo.</td><td>Chagoua</td><td>1 200 m²</td><td>Commercial</td><td><span class="badge b-amber">En cours</span></td></tr>
+                  <tr><td><span class="mono">TF-4480</span></td><td>Mahamat Ali</td><td>Farcha</td><td>420 m²</td><td>Résidentiel</td><td><span class="badge b-green">Immatriculé</span></td></tr>
+                  <tr><td><span class="mono">TF-4479</span></td><td>Halimé Nour</td><td>Abena</td><td>280 m²</td><td>Résidentiel</td><td><span class="badge b-red">Litige</span></td></tr>
+                  <tr><td><span class="mono">TF-4478</span></td><td>État Tchadien</td><td>Centre</td><td>5 000 m²</td><td>Public</td><td><span class="badge b-teal">Domaine public</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div class="card-title">Usage des sols</div></div>
+            <div class="card-body">
+              <div class="prog-item"><div class="prog-labels"><span>Résidentiel</span><span>68%</span></div><div class="prog-track"><div class="prog-fill" style="width:68%;background:#2870C2"></div></div></div>
+              <div class="prog-item"><div class="prog-labels"><span>Commercial</span><span>18%</span></div><div class="prog-track"><div class="prog-fill" style="width:18%;background:var(--gold2)"></div></div></div>
+              <div class="prog-item"><div class="prog-labels"><span>Industriel</span><span>8%</span></div><div class="prog-track"><div class="prog-fill" style="width:8%;background:var(--warning)"></div></div></div>
+              <div class="prog-item"><div class="prog-labels"><span>Équipements publics</span><span>6%</span></div><div class="prog-track"><div class="prog-fill" style="width:6%;background:var(--success)"></div></div></div>
+            </div>
+            <div style="padding:.6rem 1.2rem;background:var(--warning-bg);border-top:1px solid var(--cream2);font-size:.75rem;color:var(--warning);font-weight:600">⚠️ 52 litiges fonciers actifs · Consulter le service juridique</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ▓▓▓▓ INFRASTRUCTURES ▓▓▓▓ -->
+      <div class="view" id="view-infrastr">
+        <div class="sec-head"><h2>Suivi des Infrastructures</h2><button class="btn btn-gold">+ Nouveau projet</button></div>
+        <div class="kpi-grid kpi-3 mb">
+          <div class="kpi-card kc-blue"><div class="kpi-top"><div class="kpi-icon">🛣</div></div><div class="kpi-val">12</div><div class="kpi-label">Projets en cours</div></div>
+          <div class="kpi-card kc-green"><div class="kpi-top"><div class="kpi-icon">✅</div></div><div class="kpi-val">8</div><div class="kpi-label">Livrés 2025</div></div>
+          <div class="kpi-card kc-gold"><div class="kpi-top"><div class="kpi-icon">💰</div></div><div class="kpi-val">2,4 Md</div><div class="kpi-label">Budget FCFA 2025</div></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div class="card-title">Projets d'infrastructure</div></div>
+          <div class="card-body-flush">
+            <table class="tbl">
+              <thead><tr><th>Projet</th><th>Type</th><th>Quartier</th><th>Budget FCFA</th><th>Avancement</th><th>Fin prévue</th><th>Statut</th></tr></thead>
+              <tbody id="tbl-infrastr">
+                <tr><td><strong>Réhabilitation Route Farcha</strong></td><td>Voirie</td><td>Farcha</td><td>450 000 000</td><td><div class="infra-prog"><div class="infra-bar"><div class="infra-fill" style="width:72%;background:var(--success)"></div></div><span style="font-size:.7rem;font-weight:700;color:var(--success)">72%</span></div></td><td>Déc. 2025</td><td><span class="badge b-green">En cours</span></td></tr>
+                <tr><td><strong>École Primaire Moursal</strong></td><td>Éducation</td><td>Moursal</td><td>180 000 000</td><td><div class="infra-prog"><div class="infra-bar"><div class="infra-fill" style="width:45%;background:#2870C2"></div></div><span style="font-size:.7rem;font-weight:700;color:#2870C2">45%</span></div></td><td>Avr. 2026</td><td><span class="badge b-blue">En cours</span></td></tr>
+                <tr><td><strong>Centre de Santé Abena</strong></td><td>Santé</td><td>Abena</td><td>320 000 000</td><td><div class="infra-prog"><div class="infra-bar"><div class="infra-fill" style="width:100%;background:var(--success)"></div></div><span style="font-size:.7rem;font-weight:700;color:var(--success)">100%</span></div></td><td>Livré oct. 2025</td><td><span class="badge b-teal">Livré ✓</span></td></tr>
+                <tr><td><strong>Marché couvert Chagoua</strong></td><td>Commerce</td><td>Chagoua</td><td>650 000 000</td><td><div class="infra-prog"><div class="infra-bar"><div class="infra-fill" style="width:18%;background:var(--gold2)"></div></div><span style="font-size:.7rem;font-weight:700;color:var(--gold2)">18%</span></div></td><td>Déc. 2026</td><td><span class="badge b-amber">Démarrage</span></td></tr>
+                <tr><td><strong>Adduction eau potable Habena</strong></td><td>Eau</td><td>Habena</td><td>280 000 000</td><td><div class="infra-prog"><div class="infra-bar"><div class="infra-fill" style="width:0%;background:var(--text4)"></div></div><span style="font-size:.7rem;font-weight:700;color:var(--text4)">0%</span></div></td><td>Juin 2026</td><td><span class="badge b-gray">Planifié</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ▓▓▓▓ RAPPORTS ▓▓▓▓ -->
+      <div class="view" id="view-rapports">
+        <div class="sec-head"><h2>Rapports & Statistiques</h2><div class="actions"><button class="btn btn-outline btn-sm">📅 Période</button><button class="btn btn-primary">⬇ Exporter PDF</button></div></div>
+        <div class="kpi-grid kpi-3 mb">
+          <div class="kpi-card kc-blue"><div class="kpi-top"><div class="kpi-icon">📊</div></div><div class="kpi-val">14</div><div class="kpi-label">Rapports générés 2025</div></div>
+          <div class="kpi-card kc-green"><div class="kpi-top"><div class="kpi-icon">✅</div></div><div class="kpi-val">11</div><div class="kpi-label">Validés</div></div>
+          <div class="kpi-card kc-gold"><div class="kpi-top"><div class="kpi-icon">📥</div></div><div class="kpi-val">3</div><div class="kpi-label">En attente</div></div>
+        </div>
+        <div class="gl-2">
+          <div class="card">
+            <div class="card-head"><div class="card-title">Rapports disponibles</div></div>
+            <div class="card-body-flush">
+              <table class="tbl">
+                <thead><tr><th>Rapport</th><th>Période</th><th>Généré le</th><th>Statut</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Bilan État Civil</strong></td><td>Oct. 2025</td><td>01/11/2025</td><td><span class="badge b-amber">En attente</span></td><td><button class="btn btn-primary btn-xs">⬇ PDF</button></td></tr>
+                  <tr><td><strong>Rapport Urbanisme Q3</strong></td><td>Juil–Sep 2025</td><td>05/10/2025</td><td><span class="badge b-green">Validé</span></td><td><button class="btn btn-outline btn-xs">⬇ PDF</button></td></tr>
+                  <tr><td><strong>Bilan État Civil Sep.</strong></td><td>Sep. 2025</td><td>01/10/2025</td><td><span class="badge b-green">Validé</span></td><td><button class="btn btn-outline btn-xs">⬇ PDF</button></td></tr>
+                  <tr><td><strong>Rapport annuel 2024</strong></td><td>Année 2024</td><td>15/01/2025</td><td><span class="badge b-green">Validé</span></td><td><button class="btn btn-outline btn-xs">⬇ PDF</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div class="card-title">Générer un rapport</div></div>
+            <div class="card-body">
+              <div class="fg fg-2" style="margin-bottom:1rem">
+                <div class="ff"><label>Type</label><select><option>Bilan État Civil</option><option>Rapport Urbanisme</option><option>Rapport combiné</option><option>Stats démographiques</option></select></div>
+                <div class="ff"><label>Période</label><select><option>Mois courant</option><option>Trimestre</option><option>Semestre</option><option>Année</option></select></div>
+                <div class="ff"><label>Date début</label><input type="date" value="2025-10-01"/></div>
+                <div class="ff"><label>Date fin</label><input type="date" value="2025-10-31"/></div>
+                <div class="ff full"><label>Format</label><select><option>PDF</option><option>Excel (XLSX)</option><option>CSV</option></select></div>
+              </div>
+              <button class="btn btn-primary" onclick="toast('📊 Rapport en cours de génération…','info')">📊 Générer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ▓▓▓▓ COURRIER ▓▓▓▓ -->
+      <div class="view" id="view-courrier">
+        <div class="sec-head"><h2>Gestion du Courrier</h2><button class="btn btn-gold">+ Nouveau courrier</button></div>
+        <div class="kpi-grid kpi-4 mb">
+          <div class="kpi-card kc-red"><div class="kpi-top"><div class="kpi-icon">📨</div></div><div class="kpi-val">5</div><div class="kpi-label">Non traités</div></div>
+          <div class="kpi-card kc-green"><div class="kpi-top"><div class="kpi-icon">✅</div></div><div class="kpi-val">128</div><div class="kpi-label">Traités ce mois</div></div>
+          <div class="kpi-card kc-gold"><div class="kpi-top"><div class="kpi-icon">📤</div></div><div class="kpi-val">43</div><div class="kpi-label">Courriers sortants</div></div>
+          <div class="kpi-card kc-red"><div class="kpi-top"><div class="kpi-icon">⚡</div></div><div class="kpi-val">2</div><div class="kpi-label">Très urgents</div></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div class="card-title">Boîte de réception</div></div>
+          <div class="card-body-flush">
+            <table class="tbl">
+              <thead><tr><th>Réf.</th><th>Objet</th><th>Expéditeur</th><th>Reçu le</th><th>Priorité</th><th>Statut</th><th>Actions</th></tr></thead>
+              <tbody id="tbl-courrier">
+                <tr style="background:#FFF8F8"><td><span class="mono">C-2025-542</span></td><td><strong>Demande d'acte — urgence adm.</strong></td><td>Ministère de l'Intérieur</td><td>28/10/2025</td><td><span class="badge b-red">🚨 Très urgent</span></td><td><span class="badge b-amber">Non traité</span></td><td><button class="btn btn-primary btn-xs" onclick="toast('✅ Courrier C-2025-542 pris en charge','ok')">Traiter</button></td></tr>
+                <tr><td><span class="mono">C-2025-541</span></td><td><strong>Réclamation foncière TF-4479</strong></td><td>M. Khamis Moussa</td><td>27/10/2025</td><td><span class="badge b-red">⚠ Urgent</span></td><td><span class="badge b-amber">Non traité</span></td><td><button class="btn btn-primary btn-xs" onclick="toast('✅ Courrier C-2025-541 pris en charge','ok')">Traiter</button></td></tr>
+                <tr><td><span class="mono">C-2025-540</span></td><td><strong>Rapport inspection sanitaire Q3</strong></td><td>Ministère de la Santé</td><td>25/10/2025</td><td><span class="badge b-gray">Normal</span></td><td><span class="badge b-amber">Non traité</span></td><td><button class="btn btn-primary btn-xs" onclick="toast('✅ Courrier pris en charge','ok')">Traiter</button></td></tr>
+                <tr><td><span class="mono">C-2025-539</span></td><td>Approbation budget supplémentaire</td><td>Conseil Municipal</td><td>24/10/2025</td><td><span class="badge b-gray">Normal</span></td><td><span class="badge b-green">Traité</span></td><td><button class="btn btn-outline btn-xs">👁 Voir</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ▓▓▓▓ PARAMÈTRES ▓▓▓▓ -->
+      <div class="view" id="view-parametres">
+        <div class="sec-head"><h2>Paramètres de la Plateforme</h2><button class="btn btn-gold" onclick="toast('💾 Paramètres enregistrés avec succès','ok')">💾 Enregistrer</button></div>
+        <div class="gl-2">
+          <div class="card mb">
+            <div class="card-head"><div class="card-title">⚙️ Informations de la Mairie</div></div>
+            <div class="card-body">
+              <div class="fg fg-2">
+                <div class="ff full"><label>Nom officiel</label><input value="Mairie de N'Djaména — Administration Centrale"/></div>
+                <div class="ff"><label>Maire</label><input value="S.E. Oumar Boukar"/></div>
+                <div class="ff"><label>Secrétaire Général</label><input value="M. Mahamat Saleh"/></div>
+                <div class="ff"><label>Téléphone</label><input value="+235 22 52 15 00"/></div>
+                <div class="ff"><label>Email officiel</label><input value="mairie.ndjamena@gov.td"/></div>
+                <div class="ff full"><label>Adresse</label><input value="Avenue Charles de Gaulle, N'Djaména, Tchad"/></div>
+              </div>
+            </div>
+          </div>
+          <div class="card mb">
+            <div class="card-head"><div class="card-title">🗄 Connexion base de données</div></div>
+            <div class="card-body">
+              <div class="alert alert-info" style="margin-bottom:1rem"><span class="alert-icon">🐬</span><div><strong>MySQL / MariaDB via phpMyAdmin</strong><p>Importez le fichier <code style="font-family:var(--font-mono);font-size:.8em;background:rgba(0,0,0,.06);padding:.1rem .3rem;border-radius:3px">schema.sql</code> dans phpMyAdmin pour initialiser la base de données.</p></div></div>
+              <div class="fg fg-2">
+                <div class="ff"><label>Hôte</label><input value="localhost"/></div>
+                <div class="ff"><label>Base de données</label><input value="mairie_ndjamena"/></div>
+                <div class="ff"><label>Utilisateur</label><input value="root"/></div>
+                <div class="ff"><label>Mot de passe</label><input type="password" placeholder="••••••••"/></div>
+                <div class="ff full"><label>Port</label><input value="3306"/></div>
+              </div>
+              <div style="margin-top:.9rem;display:flex;gap:.5rem">
+                <button class="btn btn-outline btn-sm" onclick="toast('🔄 Test de connexion…','info')">🔌 Tester la connexion</button>
+                <button class="btn btn-primary btn-sm" onclick="toast('💾 Config. base de données enregistrée','ok')">Enregistrer</button>
+              </div>
+            </div>
+          </div>
+          <div class="card mb">
+            <div class="card-head"><div class="card-title">👥 Utilisateurs</div></div>
+            <div class="card-body-flush">
+              <table class="tbl">
+                <thead><tr><th>Nom</th><th>Matricule</th><th>Rôle</th><th>Dernier accès</th><th>Statut</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Admin Mairie</strong></td><td><span class="mono">ADM-NDJ-001</span></td><td>Administrateur</td><td>Aujourd'hui</td><td><span class="badge b-green">Actif</span></td></tr>
+                  <tr><td>Karim Djibrine</td><td><span class="mono">EC-NDJ-012</span></td><td>Agent État Civil</td><td>Aujourd'hui</td><td><span class="badge b-green">Actif</span></td></tr>
+                  <tr><td>Halimé Oumar</td><td><span class="mono">EC-NDJ-013</span></td><td>Agent État Civil</td><td>Hier</td><td><span class="badge b-green">Actif</span></td></tr>
+                  <tr><td>Moussa Abba</td><td><span class="mono">URB-NDJ-005</span></td><td>Agent Urbanisme</td><td>28/10/2025</td><td><span class="badge b-green">Actif</span></td></tr>
+                  <tr><td>Adoum Brahim</td><td><span class="mono">URB-NDJ-006</span></td><td>Agent Urbanisme</td><td>25/10/2025</td><td><span class="badge b-amber">Inactif</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card mb">
+            <div class="card-head"><div class="card-title">🖨 Modèles de documents</div></div>
+            <div class="card-body" style="display:flex;flex-direction:column;gap:.6rem">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:.75rem;background:var(--cream);border-radius:var(--r-sm);border:1px solid var(--cream3)"><div><div style="font-size:.85rem;font-weight:600">📄 Acte de naissance</div><div style="font-size:.68rem;color:var(--text3)">Màj : 12/09/2025</div></div><div style="display:flex;gap:.35rem"><button class="btn btn-outline btn-xs">Modifier</button><button class="btn btn-primary btn-xs" onclick="openModal('modal-acte')">Aperçu</button></div></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:.75rem;background:var(--cream);border-radius:var(--r-sm);border:1px solid var(--cream3)"><div><div style="font-size:.85rem;font-weight:600">💍 Acte de mariage</div><div style="font-size:.68rem;color:var(--text3)">Màj : 05/08/2025</div></div><div style="display:flex;gap:.35rem"><button class="btn btn-outline btn-xs">Modifier</button><button class="btn btn-primary btn-xs">Aperçu</button></div></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:.75rem;background:var(--cream);border-radius:var(--r-sm);border:1px solid var(--cream3)"><div><div style="font-size:.85rem;font-weight:600">🏗 Permis de construire</div><div style="font-size:.68rem;color:var(--text3)">Màj : 20/07/2025</div></div><div style="display:flex;gap:.35rem"><button class="btn btn-outline btn-xs">Modifier</button><button class="btn btn-primary btn-xs">Aperçu</button></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /page-content -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- ══════════════════════════════════════════════
+     MODALS
+     ══════════════════════════════════════════════ -->
+
+<!-- Modal Naissance -->
+<div class="modal-overlay" id="modal-naissance">
+  <div class="modal" style="max-width:720px">
+    <div class="modal-head"><h3>👶 Déclaration de Naissance</h3><button class="modal-close" onclick="closeModal('modal-naissance')">✕</button></div>
+    <div class="modal-body">
+      <div class="alert alert-info" style="margin-bottom:1.2rem"><span class="alert-icon">⚖️</span><div><strong>Délai légal : 30 jours</strong><p>Passé ce délai, une déclaration tardive requiert un jugement supplétif (art. 55 du Code Civil tchadien).</p></div></div>
+      <div class="fg fg-1" style="margin-bottom:1rem"><div class="form-section">Informations sur l'enfant</div></div>
+      <div class="fg fg-3" style="margin-bottom:1.2rem">
+        <div class="ff"><label>Prénom <span class="req">*</span></label><input placeholder="Prénom de l'enfant"/></div>
+        <div class="ff"><label>2ème prénom</label><input placeholder="Optionnel"/></div>
+        <div class="ff"><label>Nom de famille <span class="req">*</span></label><input placeholder="Nom de famille"/></div>
+        <div class="ff"><label>Sexe <span class="req">*</span></label><select><option>Masculin</option><option>Féminin</option></select></div>
+        <div class="ff"><label>Date de naissance <span class="req">*</span></label><input type="date"/></div>
+        <div class="ff"><label>Heure de naissance</label><input type="time"/></div>
+        <div class="ff full"><label>Lieu de naissance <span class="req">*</span></label><select><option>Hôpital Général de Référence</option><option>Centre Médical Amriguébé</option><option>Hôpital La Renaissance</option><option>Clinique Al Mouna</option><option>CHU Bon Samaritain</option><option>Clinique El Feth</option><option>Centre Médical Chagoua</option><option>Domicile familial</option><option>Autre établissement</option></select></div>
+      </div>
+      <div class="fg fg-1" style="margin-bottom:1rem"><div class="form-section">Père</div></div>
+      <div class="fg fg-3" style="margin-bottom:1.2rem">
+        <div class="ff full"><label>Prénom & Nom</label><input placeholder="Nom complet du père"/></div>
+        <div class="ff"><label>Date de naissance</label><input type="date"/></div>
+        <div class="ff"><label>Profession</label><input placeholder="Profession"/></div>
+        <div class="ff"><label>NNI (N° National d'Identité)</label><input placeholder="TC..."/></div>
+      </div>
+      <div class="fg fg-1" style="margin-bottom:1rem"><div class="form-section">Mère</div></div>
+      <div class="fg fg-3" style="margin-bottom:1.2rem">
+        <div class="ff full"><label>Prénom & Nom</label><input placeholder="Nom complet de la mère"/></div>
+        <div class="ff"><label>Date de naissance</label><input type="date"/></div>
+        <div class="ff"><label>Profession</label><input placeholder="Profession"/></div>
+        <div class="ff"><label>NNI</label><input placeholder="TC..."/></div>
+      </div>
+      <div class="fg fg-1" style="margin-bottom:1rem"><div class="form-section">Déclarant</div></div>
+      <div class="fg fg-2">
+        <div class="ff"><label>Nom du déclarant <span class="req">*</span></label><input placeholder="Nom complet"/></div>
+        <div class="ff"><label>Qualité</label><select><option>Père</option><option>Mère</option><option>Parent</option><option>Témoin</option><option>Représentant légal</option></select></div>
+        <div class="ff"><label>N° CNI / Passeport</label><input placeholder="Numéro du document"/></div>
+        <div class="ff"><label>Téléphone de contact</label><input placeholder="+235 XX XX XX XX"/></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" onclick="closeModal('modal-naissance')">Annuler</button>
+      <button class="btn btn-warning">💾 Brouillon</button>
+      <button class="btn btn-primary" onclick="submitForm('modal-naissance','Déclaration de naissance enregistrée · Réf. N-2025-1248')">✅ Soumettre</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Mariage -->
+<div class="modal-overlay" id="modal-mariage">
+  <div class="modal">
+    <div class="modal-head"><h3>💍 Enregistrement de Mariage Civil</h3><button class="modal-close" onclick="closeModal('modal-mariage')">✕</button></div>
+    <div class="modal-body">
+      <div class="fg fg-1" style="margin-bottom:1rem"><div class="form-section">Époux</div></div>
+      <div class="fg fg-2" style="margin-bottom:1.2rem">
+        <div class="ff"><label>Prénom & Nom <span class="req">*</span></label><input placeholder="Nom complet de l'époux"/></div>
+        <div class="ff"><label>Date de naissance</label><input type="date"/></div>
+        <div class="ff"><label>Profession</label><input placeholder="Profession"/></div>
+        <div class="ff"><label>NNI</label><input placeholder="Numéro NNI"/></div>
+      </div>
+      <div class="fg fg-1" style="margin-bottom:1rem"><div class="form-section">Épouse</div></div>
+      <div class="fg fg-2" style="margin-bottom:1.2rem">
+        <div class="ff"><label>Prénom & Nom <span class="req">*</span></label><input placeholder="Nom complet de l'épouse"/></div>
+        <div class="ff"><label>Date de naissance</label><input type="date"/></div>
+        <div class="ff"><label>Profession</label><input placeholder="Profession"/></div>
+        <div class="ff"><label>NNI</label><input placeholder="Numéro NNI"/></div>
+      </div>
+      <div class="fg fg-1" style="margin-bottom:1rem"><div class="form-section">Cérémonie</div></div>
+      <div class="fg fg-2">
+        <div class="ff"><label>Date & Heure <span class="req">*</span></label><input type="datetime-local"/></div>
+        <div class="ff"><label>Régime matrimonial</label><select><option>Communauté réduite aux acquêts</option><option>Séparation de biens</option><option>Communauté universelle</option></select></div>
+        <div class="ff"><label>Officiant</label><select><option>M. le Maire</option><option>Adjoint au Maire</option><option>Secrétaire Général</option></select></div>
+        <div class="ff"><label>Témoin 1</label><input placeholder="Nom du premier témoin"/></div>
+        <div class="ff"><label>Témoin 2</label><input placeholder="Nom du second témoin"/></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" onclick="closeModal('modal-mariage')">Annuler</button>
+      <button class="btn btn-primary" onclick="submitForm('modal-mariage','Dossier de mariage enregistré avec succès')">✅ Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Décès -->
+<div class="modal-overlay" id="modal-deces">
+  <div class="modal">
+    <div class="modal-head"><h3>📜 Déclaration de Décès</h3><button class="modal-close" onclick="closeModal('modal-deces')">✕</button></div>
+    <div class="modal-body">
+      <div class="fg fg-2">
+        <div class="ff"><label>Prénom & Nom du défunt <span class="req">*</span></label><input placeholder="Nom complet"/></div>
+        <div class="ff"><label>Date de naissance</label><input type="date"/></div>
+        <div class="ff"><label>Âge au décès</label><input type="number" placeholder="ex: 68" min="0" max="130"/></div>
+        <div class="ff"><label>Sexe</label><select><option>Masculin</option><option>Féminin</option></select></div>
+        <div class="ff"><label>Date de décès <span class="req">*</span></label><input type="date"/></div>
+        <div class="ff"><label>Heure du décès</label><input type="time"/></div>
+        <div class="ff"><label>Lieu du décès <span class="req">*</span></label><select><option>Hôpital Général de Référence</option><option>Clinique Al Mouna</option><option>CHU Bon Samaritain</option><option>Hôpital La Renaissance</option><option>Domicile</option><option>Autre</option></select></div>
+        <div class="ff"><label>Cause du décès</label><input placeholder="Cause (si connue)"/></div>
+        <div class="ff"><label>Déclarant <span class="req">*</span></label><input placeholder="Nom complet du déclarant"/></div>
+        <div class="ff"><label>Lien avec le défunt</label><select><option>Conjoint(e)</option><option>Enfant</option><option>Parent</option><option>Frère / Sœur</option><option>Autre</option></select></div>
+        <div class="ff"><label>Téléphone</label><input placeholder="+235 XX XX XX XX"/></div>
+        <div class="ff full"><label>Observations</label><textarea placeholder="Informations complémentaires…"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" onclick="closeModal('modal-deces')">Annuler</button>
+      <button class="btn btn-primary" onclick="submitForm('modal-deces','Déclaration de décès enregistrée · Réf. D-2025-090')">✅ Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Permis -->
+<div class="modal-overlay" id="modal-permis">
+  <div class="modal" style="max-width:720px">
+    <div class="modal-head"><h3>🏗 Demande de Permis de Construire</h3><button class="modal-close" onclick="closeModal('modal-permis')">✕</button></div>
+    <div class="modal-body">
+      <div class="alert alert-warning" style="margin-bottom:1.2rem"><span class="alert-icon">📋</span><div><strong>Délai d'instruction : 28 jours réglementaires</strong><p>Dossier incomplet → suspension du délai. Pièces requises : plan de masse, plan de situation, titre foncier ou autorisation d'occupation.</p></div></div>
+      <div class="fg fg-1" style="margin-bottom:1rem"><div class="form-section">Demandeur</div></div>
+      <div class="fg fg-2" style="margin-bottom:1.2rem">
+        <div class="ff"><label>Nom / Raison sociale <span class="req">*</span></label><input placeholder="Nom complet ou société"/></div>
+        <div class="ff"><label>NNI / RCCM</label><input placeholder="Identifiant légal"/></div>
+        <div class="ff"><label>Téléphone <span class="req">*</span></label><input placeholder="+235 XX XX XX XX"/></div>
+        <div class="ff"><label>Email</label><input type="email" placeholder="email@exemple.com"/></div>
+      </div>
+      <div class="fg fg-1" style="margin-bottom:1rem"><div class="form-section">Projet de construction</div></div>
+      <div class="fg fg-2" style="margin-bottom:1.2rem">
+        <div class="ff"><label>Type de travaux <span class="req">*</span></label><select><option>Construction neuve — R+0</option><option>Construction neuve — R+1</option><option>Construction neuve — R+2 ou plus</option><option>Extension / Agrandissement</option><option>Rénovation</option><option>Clôture / Portail</option><option>Bâtiment commercial</option><option>Bâtiment industriel</option></select></div>
+        <div class="ff"><label>Surface au sol (m²) <span class="req">*</span></label><input type="number" placeholder="ex: 150" min="1"/></div>
+        <div class="ff full"><label>Adresse exacte du terrain <span class="req">*</span></label><input placeholder="Quartier, rue, numéro de lot"/></div>
+        <div class="ff"><label>Arrondissement <span class="req">*</span></label><select><option>1er — Farcha</option><option>2ème — Moursal</option><option>3ème</option><option>4ème — Abena</option><option>5ème — Ndrouaw</option><option>6ème — Diguel</option><option>7ème — Habena</option><option>8ème — Lamadji</option></select></div>
+        <div class="ff"><label>N° Titre foncier</label><input placeholder="ex: TF-4482"/></div>
+        <div class="ff full"><label>Description des travaux</label><textarea placeholder="Décrivez brièvement le projet de construction…"></textarea></div>
+      </div>
+      <div class="fg fg-1" style="margin-bottom:1rem"><div class="form-section">Pièces jointes</div></div>
+      <div class="fg fg-2">
+        <div class="ff"><label>Plan de masse</label><input type="file" style="padding:.4rem;font-size:.8rem"/></div>
+        <div class="ff"><label>Plan de situation</label><input type="file" style="padding:.4rem;font-size:.8rem"/></div>
+        <div class="ff"><label>Titre foncier / Autorisation</label><input type="file" style="padding:.4rem;font-size:.8rem"/></div>
+        <div class="ff"><label>Pièce d'identité</label><input type="file" style="padding:.4rem;font-size:.8rem"/></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" onclick="closeModal('modal-permis')">Annuler</button>
+      <button class="btn btn-warning">💾 Brouillon</button>
+      <button class="btn btn-primary" onclick="submitForm('modal-permis','Demande PC-2025-035 soumise · Délai : 28 jours')">📤 Soumettre</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Détail Permis -->
+<div class="modal-overlay" id="modal-detail-permis">
+  <div class="modal">
+    <div class="modal-head"><h3>🏗 Instruction — PC-2025-034</h3><button class="modal-close" onclick="closeModal('modal-detail-permis')">✕</button></div>
+    <div class="modal-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;background:var(--cream);padding:1rem;border-radius:var(--r);margin-bottom:1.4rem;font-size:.83rem">
+        <div><span style="color:var(--text3);font-size:.68rem;display:block;margin-bottom:.15rem">DEMANDEUR</span><strong>M. Oumar Brahim</strong></div>
+        <div><span style="color:var(--text3);font-size:.68rem;display:block;margin-bottom:.15rem">TYPE DE TRAVAUX</span><strong>Construction villa R+1</strong></div>
+        <div><span style="color:var(--text3);font-size:.68rem;display:block;margin-bottom:.15rem">ADRESSE</span><strong>Quartier Moursal, Rue 42</strong></div>
+        <div><span style="color:var(--text3);font-size:.68rem;display:block;margin-bottom:.15rem">DÉLAI LÉGAL</span><span style="color:var(--danger);font-weight:700;font-family:var(--font-mono)">⏰ J+26 — 2 jours restants</span></div>
+      </div>
+      <div style="font-family:var(--font-serif);font-size:.9rem;margin-bottom:1rem">Avancement de l'instruction</div>
+      <div class="tl">
+        <div class="tl-item"><div class="tl-dot done">✓</div><div class="tl-body"><div class="tl-title">Dépôt du dossier complet</div><div class="tl-sub">02/10/2025 · Réceptionné par M. Moussa Abba</div></div></div>
+        <div class="tl-item"><div class="tl-dot done">✓</div><div class="tl-body"><div class="tl-title">Vérification de la conformité du dossier</div><div class="tl-sub">05/10/2025 · Toutes les pièces présentes et conformes</div></div></div>
+        <div class="tl-item"><div class="tl-dot done">✓</div><div class="tl-body"><div class="tl-title">Visite terrain effectuée</div><div class="tl-sub">12/10/2025 · Aucun obstacle identifié sur site</div></div></div>
+        <div class="tl-item"><div class="tl-dot active">→</div><div class="tl-body"><div class="tl-title">Avis technique du service urbanisme</div><div class="tl-sub">En cours · Conformité PLU à confirmer</div></div></div>
+        <div class="tl-item"><div class="tl-dot">5</div><div class="tl-body"><div class="tl-title">Décision finale</div><div class="tl-sub">En attente de l'avis urbanisme</div></div></div>
+      </div>
+      <div class="fg fg-2" style="margin-top:1.2rem">
+        <div class="ff full"><label>Observations / Réserves</label><textarea placeholder="Ajoutez vos observations sur ce dossier…"></textarea></div>
+        <div class="ff"><label>Décision</label><select><option>— Choisir une décision —</option><option>Accorder le permis</option><option>Refuser</option><option>Demander un complément</option><option>Surseoir à statuer</option></select></div>
+        <div class="ff"><label>Motif (si refus ou complément)</label><input placeholder="Motif de la décision"/></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" onclick="closeModal('modal-detail-permis')">Fermer</button>
+      <button class="btn btn-danger">❌ Refuser</button>
+      <button class="btn btn-success" onclick="submitForm('modal-detail-permis','✅ Permis PC-2025-034 accordé et notifié au demandeur')">✅ Accorder le permis</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Aperçu Acte -->
+<div class="modal-overlay" id="modal-acte">
+  <div class="modal" style="max-width:540px">
+    <div class="modal-head"><h3>📄 Aperçu — Acte N-2025-1247</h3><button class="modal-close" onclick="closeModal('modal-acte')">✕</button></div>
+    <div class="modal-body">
+      <div class="acte-preview">
+        <div class="watermark">VALIDÉ</div>
+        <div class="acte-republic">République du Tchad · Unité · Travail · Progrès</div>
+        <div class="acte-mairie">MAIRIE DE N'DJAMÉNA</div>
+        <div class="acte-sub">Direction de l'État Civil — Administration Centrale</div>
+        <div class="acte-title">ACTE DE NAISSANCE N° 1247 / 2025</div>
+        <div class="acte-body">
+          <p>L'an deux mille vingt-cinq et le vingt-huit octobre, nous, officier d'état civil soussigné de la commune de N'Djaména, avons dressé l'acte de naissance de :</p>
+          <div class="acte-name">MAHAMAT IDRISS</div>
+          <p>Du sexe <strong>masculin</strong>, né le <strong>28 octobre 2025</strong> à <strong>07 heures 45 minutes</strong> au <strong>Centre Médical Amriguébé</strong>, N'Djaména, République du Tchad.</p>
+          <p style="margin-top:.5rem">Fils de <strong>Idriss Mahamat</strong>, de profession commerçant, et de <strong>Fatime Idriss</strong>, de profession institutrice.</p>
+          <p style="margin-top:.5rem">Sur la déclaration de <strong>Idriss Mahamat</strong>, père de l'enfant, porteur de la CIN n° TC-2019-12345.</p>
+        </div>
+        <div class="acte-foot">
+          <span>N'Djaména, le 28 octobre 2025</span>
+          <strong>L'Officier d'État Civil</strong>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" onclick="closeModal('modal-acte')">Fermer</button>
+      <button class="btn btn-warning">✏ Modifier</button>
+      <button class="btn btn-primary" onclick="toast('🖨 Acte envoyé à l\'imprimante','ok');closeModal('modal-acte')">🖨 Imprimer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast container -->
+
+<script>
+// ════════════════════════════════════════════════════════════════
+// MAIRIE DE N'DJAMÉNA — Moteur Temps Réel v3.0
+// Connexion directe MySQL via API PHP
+// ════════════════════════════════════════════════════════════════
+
+// ── CONFIGURATION ────────────────────────────────────────────────
+// Adaptez selon votre hébergement :
+// XAMPP : 'http://localhost/mairie/api/api.php'
+// Serveur: 'https://votre-domaine.com/api/api.php'
+const API_BASE = 'api/api.php';
+const REFRESH_MS = 25000; // 25 secondes entre chaque actualisation
+
+// ── STATE ────────────────────────────────────────────────────────
+let currentView  = 'dashboard';
+let refreshTimer = null;
+let dbConnected  = false;
+let searchVal    = '';
+let naissancePage = 1, naissanceFiltre = '';
+let malagePage   = 1;
+let decesPage    = 1;
+let permisPage   = 1, permisFiltre = '';
+let foncierPage  = 1;
+let courrierPage = 1;
+
+const VIEWS = {
+  dashboard:'Tableau de bord', portail:'Portail Citoyen',
+  naissances:'Registre des Naissances', mariages:'Registre des Mariages',
+  deces:'Registre des Décès', registres:'Registres & Archives',
+  permis:'Permis de Construire', foncier:'Foncier & Parcelles',
+  infrastr:'Infrastructures', rapports:'Rapports & Statistiques',
+  courrier:'Gestion du Courrier', parametres:'Paramètres'
+};
+
+// ════════════════════════════════════════════════════════════════
+// COUCHE API
+// ════════════════════════════════════════════════════════════════
+async function api(path, method = 'GET', body = null) {
+  const url = API_BASE + (path.startsWith('?') ? path : '/' + path.replace(/^\//, ''));
+  const opts = { method, headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' } };
+  if (body) opts.body = JSON.stringify(body);
+  const res = await fetch(url, opts);
+  if (!res.ok) throw new Error(`HTTP ${res.status} — ${res.statusText}`);
+  const json = await res.json();
+  return json;
+}
+
+// ════════════════════════════════════════════════════════════════
+// AUTO-REFRESH AVEC BADGE VISUEL
+// ════════════════════════════════════════════════════════════════
+function startAutoRefresh() {
+  stopAutoRefresh();
+  loadCurrentView();
+  refreshTimer = setInterval(() => {
+    loadCurrentView();
+    animateRefreshBadge();
+  }, REFRESH_MS);
+}
+function stopAutoRefresh() {
+  if (refreshTimer) { clearInterval(refreshTimer); refreshTimer = null; }
+}
+function animateRefreshBadge() {
+  const badge = document.getElementById('db-status-badge');
+  if (!badge) return;
+  badge.style.opacity = '.5';
+  setTimeout(() => badge.style.opacity = '1', 400);
+}
+
+// ════════════════════════════════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════════════════════════════════
+function go(viewId, el) {
+  currentView = viewId;
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const v = document.getElementById('view-' + viewId);
+  if (v) v.classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+  if (el) el.classList.add('active');
+  else { const f = document.querySelector(`.nav-link[data-view="${viewId}"]`); if(f) f.classList.add('active'); }
+  document.getElementById('topTitle').textContent = VIEWS[viewId] || viewId;
+  document.getElementById('topSub').textContent   = viewId === 'dashboard'
+    ? 'Vue générale en temps réel · Actualisé toutes les ' + (REFRESH_MS/1000) + 's'
+    : 'Module ' + (VIEWS[viewId]||viewId) + ' · Données en temps réel';
+  document.getElementById('notifPanel').classList.remove('open');
+  document.getElementById('pageContent').scrollTop = 0;
+  setTimeout(loadCurrentView, 30);
+}
+
+// ════════════════════════════════════════════════════════════════
+// DISPATCH DE CHARGEMENT SELON LA VUE ACTIVE
+// ════════════════════════════════════════════════════════════════
+function loadCurrentView() {
+  switch(currentView) {
+    case 'dashboard':  loadDashboard(); break;
+    case 'naissances': loadNaissances(); break;
+    case 'mariages':   loadMariages(); break;
+    case 'deces':      loadDeces(); break;
+    case 'permis':     loadPermis(); break;
+    case 'foncier':    loadFoncier(); break;
+    case 'infrastr':   loadInfrastr(); break;
+    case 'courrier':   loadCourrier(); break;
+  }
+}
+
+// ════════════════════════════════════════════════════════════════
+// DASHBOARD — STATS EN TEMPS RÉEL
+// ════════════════════════════════════════════════════════════════
+async function loadDashboard() {
+  try {
+    const r = await api('stats');
+    if (!r.success) throw new Error(r.error);
+    const d = r.data;
+    dbConnected = true;
+
+    // KPIs principaux
+    animNum('kpi-pop',        d.population       || 0, true);
+    animNum('kpi-naiss',      d.naissances_mois  || 0, false);
+    animNum('kpi-mar',        d.mariages_celebres|| d.mariages_mois|| 0, false);
+    animNum('kpi-dec',        d.deces_mois       || 0, false);
+    animNum('kpi-permis-val', d.permis_actifs    || 0, false);
+    animNum('kpi-retard-val', d.permis_retard    || 0, false);
+
+    // Badges compteurs nav
+    setEl('cnt-naissances', d.naissances_attente || d.actes_attente || 0);
+    setEl('cnt-permis',     d.permis_retard || 0);
+    setEl('cnt-courrier',   d.courriers_non_traites || 0);
+
+    // Graphique mensuel depuis MySQL
+    if (d.chart_mensuel?.length) buildChart(d.chart_mensuel);
+
+    // Alertes dynamiques depuis DB
+    renderAlertes(d.alertes || []);
+
+    // Activité récente depuis DB
+    if (d.activite_recente?.length) renderActivite(d.activite_recente);
+
+    // Derniers actes
+    await loadDerniersActes();
+
+    setDbBadge(true);
+    updateLastSync();
+  } catch(e) {
+    console.warn('[Dashboard] DB:', e.message);
+    setDbBadge(false);
+  }
+}
+
+async function loadDerniersActes() {
+  try {
+    const r = await api('naissances?page=1&limit=5');
+    if (!r.success) return;
+    const el = document.getElementById('dash-actes');
+    if (!el || !r.data.items?.length) return;
+    el.innerHTML = r.data.items.map(n => `
+      <tr>
+        <td><span class="mono">${esc(n.reference)}</span></td>
+        <td><span class="badge b-blue b-dot">Naissance</span></td>
+        <td><strong>${esc(n.prenom_enfant)} ${esc(n.nom_enfant)}</strong></td>
+        <td>${badgeStatut(n.statut)}</td>
+        <td><button class="btn btn-ghost btn-xs" onclick="openModal('modal-acte')">👁</button></td>
+      </tr>`).join('');
+  } catch(e) {}
+}
+
+// ════════════════════════════════════════════════════════════════
+// NAISSANCES — TEMPS RÉEL
+// ════════════════════════════════════════════════════════════════
+async function loadNaissances(filtre, page) {
+  if (filtre !== undefined) naissanceFiltre = filtre;
+  if (page   !== undefined) naissancePage   = page;
+  showLoader('tbl-naissances', 7);
+  try {
+    const r = await api(`naissances?page=${naissancePage}&statut=${naissanceFiltre}&q=${enc(searchVal)}`);
+    if (!r.success) throw new Error(r.error);
+    const { items, total, pages } = r.data;
+
+    // Mise à jour KPIs naissances
+    const attente = items.filter(n => n.statut === 'en_attente').length;
+    setEl('kpi-naiss-total',  total);
+    setEl('kpi-naiss-attente', r.data.total_attente || attente);
+
+    document.getElementById('tbl-naissances').innerHTML = items.length
+      ? items.map(rowNaissance).join('')
+      : emptyRow(7, 'Aucune naissance trouvée');
+
+    renderPag('pag-naissances', naissancePage, pages, total,
+      p => loadNaissances(naissanceFiltre, p));
+    setDbBadge(true);
+  } catch(e) {
+    console.warn('[Naissances]', e.message);
+    setDbBadge(false);
+    document.getElementById('tbl-naissances').innerHTML = errRow(7, e.message);
+  }
+}
+
+function rowNaissance(n) {
+  const wait = n.statut === 'en_attente';
+  return `<tr>
+    <td><span class="mono">${esc(n.reference)}</span></td>
+    <td><strong>${esc(n.prenom_enfant)} ${esc(n.nom_enfant)}</strong></td>
+    <td>${fmtDate(n.date_naissance)}</td>
+    <td style="font-size:.78rem">${esc(n.lieu_naissance||'—')}</td>
+    <td style="font-size:.73rem;color:var(--text3)">${n.nom_pere?esc(n.nom_pere)+'<br>':''}${n.nom_mere?esc(n.nom_mere):''}</td>
+    <td>${badgeStatut(n.statut)}</td>
+    <td><div style="display:flex;gap:.3rem">
+      ${wait?`<button class="btn btn-success btn-xs" onclick="validerNaissance(${n.id},this)">✓ Valider</button>`:''}
+      <button class="btn btn-outline btn-xs" onclick="voirActeNaissance(${n.id})">📄 Acte</button>
+    </div></td>
+  </tr>`;
+}
+
+async function validerNaissance(id, btn) {
+  btn.disabled = true; btn.innerHTML = '<div class="spinner" style="width:12px;height:12px;border-width:1.5px"></div>';
+  try {
+    const r = await api(`naissances/${id}`, 'PUT', { statut: 'valide' });
+    if (r?.success) {
+      toast('✅ Acte de naissance N°'+id+' validé avec succès', 'ok');
+      loadNaissances(); loadDashboard();
+    } else throw new Error(r?.error);
+  } catch(e) {
+    toast('⚠️ '+e.message, 'err'); btn.disabled = false; btn.textContent = '✓ Valider';
+  }
+}
+
+async function voirActeNaissance(id) {
+  try {
+    const r = await api(`naissances/${id}`);
+    if (!r.success) throw new Error();
+    const n = r.data;
+    // Remplir le modal acte avec les données réelles
+    const modal = document.getElementById('modal-acte');
+    modal.querySelector('h3').textContent = `📄 Acte — ${n.reference}`;
+    const preview = modal.querySelector('.acte-preview');
+    if (preview) {
+      preview.innerHTML = `
+        <div class="watermark">${n.statut==='valide'?'VALIDÉ':'EN ATTENTE'}</div>
+        <div class="acte-republic">République du Tchad · Unité · Travail · Progrès</div>
+        <div class="acte-mairie">MAIRIE DE N'DJAMÉNA</div>
+        <div class="acte-sub">Direction de l'État Civil — Administration Centrale</div>
+        <div class="acte-title">ACTE DE NAISSANCE N° ${esc(n.reference)}</div>
+        <div class="acte-body">
+          <p>L'an deux mille vingt-cinq, nous, officier d'état civil soussigné de la commune de N'Djaména, avons dressé l'acte de naissance de&nbsp;:</p>
+          <div class="acte-name">${esc(n.prenom_enfant)} ${n.prenom2_enfant?esc(n.prenom2_enfant)+' ':''}<strong>${esc(n.nom_enfant)}</strong></div>
+          <p>Du sexe <strong>${n.sexe==='M'?'masculin':'féminin'}</strong>, né(e) le <strong>${fmtDate(n.date_naissance)}</strong>${n.heure_naissance?' à '+n.heure_naissance:''} au <strong>${esc(n.lieu_naissance)}</strong>, N'Djaména.</p>
+          ${n.nom_pere?`<p style="margin-top:.5rem">Fils/Fille de <strong>${esc(n.nom_pere)}</strong>${n.profession_pere?', '+esc(n.profession_pere):''}${n.nom_mere?' et de <strong>'+esc(n.nom_mere)+'</strong>'+(n.profession_mere?', '+esc(n.profession_mere):''):''}.`:''}
+          ${n.nom_declarant?`<p style="margin-top:.5rem">Sur déclaration de <strong>${esc(n.nom_declarant)}</strong>${n.qualite_declarant?', '+esc(n.qualite_declarant):''}.`:''}
+        </div>
+        <div class="acte-foot">
+          <span>N'Djaména, le ${fmtDate(n.cree_le)}</span>
+          <strong>L'Officier d'État Civil</strong>
+        </div>`;
+    }
+    openModal('modal-acte');
+  } catch(e) { openModal('modal-acte'); }
+}
+
+// ════════════════════════════════════════════════════════════════
+// MARIAGES — TEMPS RÉEL
+// ════════════════════════════════════════════════════════════════
+async function loadMariages(page) {
+  if (page !== undefined) malagePage = page;
+  showLoader('tbl-mariages', 8);
+  try {
+    const r = await api(`mariages?page=${malagePage}&q=${enc(searchVal)}`);
+    if (!r.success) throw new Error(r.error);
+    const { items, total, pages } = r.data;
+    document.getElementById('tbl-mariages').innerHTML = items.length
+      ? items.map(rowMariage).join('')
+      : emptyRow(8, 'Aucun mariage trouvé');
+    renderPag('pag-mariages', malagePage, pages||1, total, p => loadMariages(p));
+    setDbBadge(true);
+  } catch(e) {
+    document.getElementById('tbl-mariages').innerHTML = errRow(8, e.message);
+    setDbBadge(false);
+  }
+}
+
+function rowMariage(m) {
+  const dt = m.date_ceremonie ? new Date(m.date_ceremonie) : null;
+  const dtStr = dt ? dt.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'2-digit'}) + ' · ' + (dt.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})) : '—';
+  return `<tr>
+    <td><span class="mono">${esc(m.reference)}</span></td>
+    <td>${esc(m.nom_epoux||'—')}</td>
+    <td>${esc(m.nom_epouse||'—')}</td>
+    <td>${dtStr}</td>
+    <td style="font-size:.73rem">${esc(m.regime_matrimonial||'—')}</td>
+    <td>${esc(m.officiant||'—')}</td>
+    <td>${badgeStatut(m.statut)}</td>
+    <td>${m.statut==='celebre'?`<button class="btn btn-outline btn-xs" onclick="openModal('modal-acte')">📄 Acte</button>`:`<button class="btn btn-warning btn-xs" onclick="openModal('modal-mariage')">✏</button>`}</td>
+  </tr>`;
+}
+
+// ════════════════════════════════════════════════════════════════
+// DÉCÈS — TEMPS RÉEL
+// ════════════════════════════════════════════════════════════════
+async function loadDeces(page) {
+  if (page !== undefined) decesPage = page;
+  showLoader('tbl-deces', 8);
+  try {
+    const r = await api(`deces?page=${decesPage}&q=${enc(searchVal)}`);
+    if (!r.success) throw new Error(r.error);
+    const { items, total, pages } = r.data;
+    document.getElementById('tbl-deces').innerHTML = items.length
+      ? items.map(rowDeces).join('')
+      : emptyRow(8, 'Aucun décès trouvé');
+    renderPag('pag-deces', decesPage, pages||1, total, p => loadDeces(p));
+    setDbBadge(true);
+  } catch(e) {
+    document.getElementById('tbl-deces').innerHTML = errRow(8, e.message);
+    setDbBadge(false);
+  }
+}
+
+function rowDeces(d) {
+  return `<tr>
+    <td><span class="mono">${esc(d.reference)}</span></td>
+    <td><strong>${esc(d.nom_defunt)}</strong> ${d.age_defunt?`<span style="font-size:.7rem;color:var(--text3)">· ${d.age_defunt} ans</span>`:''}</td>
+    <td>${fmtDate(d.date_deces)}</td>
+    <td>${esc(d.lieu_deces||'—')}</td>
+    <td>${esc(d.cause_deces||'Non renseignée')}</td>
+    <td>${esc(d.nom_declarant||'—')}</td>
+    <td>${badgeStatut(d.statut)}</td>
+    <td><div style="display:flex;gap:.3rem">
+      ${d.statut==='en_attente'?`<button class="btn btn-success btn-xs" onclick="validerDeces(${d.id},this)">✓</button>`:''}
+      <button class="btn btn-outline btn-xs" onclick="openModal('modal-acte')">📄</button>
+    </div></td>
+  </tr>`;
+}
+
+async function validerDeces(id, btn) {
+  btn.disabled = true; btn.innerHTML = '<div class="spinner" style="width:12px;height:12px;border-width:1.5px"></div>';
+  try {
+    const r = await api(`deces/${id}`, 'PUT', { statut: 'valide' });
+    if (r?.success) { toast('✅ Décès validé avec succès', 'ok'); loadDeces(); loadDashboard(); }
+  } catch(e) { toast('⚠️ '+e.message, 'err'); btn.disabled = false; btn.textContent = '✓'; }
+}
+
+// ════════════════════════════════════════════════════════════════
+// PERMIS — TEMPS RÉEL
+// ════════════════════════════════════════════════════════════════
+async function loadPermis(filtre, page) {
+  if (filtre !== undefined) permisFiltre = filtre;
+  if (page   !== undefined) permisPage   = page;
+  showLoader('tbl-permis', 8);
+  try {
+    const r = await api(`permis?page=${permisPage}&statut=${permisFiltre}&q=${enc(searchVal)}`);
+    if (!r.success) throw new Error(r.error);
+    const { items, total, pages } = r.data;
+    document.getElementById('tbl-permis').innerHTML = items.length
+      ? items.map(rowPermis).join('')
+      : emptyRow(8, 'Aucun permis trouvé');
+    renderPag('pag-permis', permisPage, pages||1, total, p => loadPermis(permisFiltre, p));
+    setDbBadge(true);
+  } catch(e) {
+    document.getElementById('tbl-permis').innerHTML = errRow(8, e.message);
+    setDbBadge(false);
+  }
+}
+
+function rowPermis(p) {
+  const j = parseInt(p.jours_restants);
+  let chip;
+  if (['accorde','refuse','perime'].includes(p.statut))
+    chip = `<span class="delay-chip delay-ok">✓ Terminé</span>`;
+  else if (j < 0)
+    chip = `<span class="delay-chip delay-over">⏰ +${Math.abs(j)}j dépassé</span>`;
+  else if (j <= 5)
+    chip = `<span class="delay-chip delay-warn">⚠ ${j}j restants</span>`;
+  else
+    chip = `<span class="delay-chip delay-ok">✓ ${j}j restants</span>`;
+
+  return `<tr>
+    <td><span class="mono">${esc(p.reference)}</span></td>
+    <td><strong>${esc(p.nom_demandeur)}</strong></td>
+    <td style="font-size:.78rem">${esc(p.type_travaux)}</td>
+    <td style="font-size:.73rem;color:var(--text3)">${esc((p.adresse_terrain||'—').slice(0,32))}…</td>
+    <td>${p.surface_m2?Number(p.surface_m2).toLocaleString('fr-FR')+' m²':'—'}</td>
+    <td>${chip}</td>
+    <td>${badgeStatut(p.statut)}</td>
+    <td><div style="display:flex;gap:.3rem">
+      ${['en_instruction','recu'].includes(p.statut)?`<button class="btn btn-success btn-xs" onclick="accorderPermis(${p.id},'${esc(p.reference)}',this)">✓</button>`:''}
+      <button class="btn btn-outline btn-xs" onclick="openModal('modal-detail-permis')">👁</button>
+    </div></td>
+  </tr>`;
+}
+
+async function accorderPermis(id, ref, btn) {
+  btn.disabled = true; btn.innerHTML = '<div class="spinner" style="width:12px;height:12px;border-width:1.5px"></div>';
+  try {
+    const r = await api(`permis/${id}`, 'PUT', { statut: 'accorde' });
+    if (r?.success) { toast(`✅ Permis ${ref} accordé · Demandeur notifié`, 'ok'); loadPermis(); loadDashboard(); }
+  } catch(e) { toast('⚠️ '+e.message, 'err'); btn.disabled = false; btn.textContent = '✓'; }
+}
+
+// ════════════════════════════════════════════════════════════════
+// FONCIER — TEMPS RÉEL
+// ════════════════════════════════════════════════════════════════
+async function loadFoncier(page) {
+  if (page !== undefined) foncierPage = page;
+  showLoader('tbl-foncier', 6);
+  try {
+    const r = await api(`parcelles?page=${foncierPage}&q=${enc(searchVal)}`);
+    if (!r.success) throw new Error(r.error);
+    const { items, total, pages } = r.data;
+    document.getElementById('tbl-foncier').innerHTML = items.length
+      ? items.map(p => `<tr>
+          <td><span class="mono">${esc(p.numero_titre)}</span></td>
+          <td>${esc(p.proprietaire)}</td>
+          <td>${esc(p.quartier||'—')}</td>
+          <td>${p.superficie_m2?Number(p.superficie_m2).toLocaleString('fr-FR')+' m²':'—'}</td>
+          <td>${fmtUsageSol(p.usage_sol)}</td>
+          <td>${badgeStatut(p.statut)}</td>
+        </tr>`).join('')
+      : emptyRow(6, 'Aucune parcelle trouvée');
+    renderPag('pag-foncier', foncierPage, pages||1, total, p => loadFoncier(p));
+    setDbBadge(true);
+  } catch(e) {
+    document.getElementById('tbl-foncier').innerHTML = errRow(6, e.message);
+    setDbBadge(false);
+  }
+}
+
+// ════════════════════════════════════════════════════════════════
+// INFRASTRUCTURES — TEMPS RÉEL
+// ════════════════════════════════════════════════════════════════
+async function loadInfrastr() {
+  showLoader('tbl-infrastr', 7);
+  try {
+    const r = await api('infrastr');
+    if (!r.success) throw new Error(r.error);
+    const tbody = document.getElementById('tbl-infrastr');
+    if (!tbody) return;
+    tbody.innerHTML = r.data.length
+      ? r.data.map(p => {
+          const pct = p.avancement_pct || 0;
+          const col = pct===100?'var(--success)':pct>50?'#2870C2':'var(--gold2)';
+          return `<tr>
+            <td><strong>${esc(p.nom_projet)}</strong></td>
+            <td>${fmtTypeProjet(p.type_projet)}</td>
+            <td>${esc(p.quartier||'—')}</td>
+            <td>${p.budget_fcfa?Number(p.budget_fcfa).toLocaleString('fr-FR')+' F':'—'}</td>
+            <td>
+              <div class="infra-prog">
+                <div class="infra-bar"><div class="infra-fill" style="width:${pct}%;background:${col}"></div></div>
+                <span style="font-size:.7rem;font-weight:700;color:${col};min-width:2.5rem">${pct}%</span>
+              </div>
+            </td>
+            <td>${p.date_fin_prevue?fmtDate(p.date_fin_prevue):'—'}</td>
+            <td>${badgeStatut(p.statut)}</td>
+          </tr>`;
+        }).join('')
+      : emptyRow(7, 'Aucun projet trouvé');
+    setDbBadge(true);
+  } catch(e) {
+    document.getElementById('tbl-infrastr').innerHTML = errRow(7, e.message);
+    setDbBadge(false);
+  }
+}
+
+// ════════════════════════════════════════════════════════════════
+// COURRIER — TEMPS RÉEL
+// ════════════════════════════════════════════════════════════════
+async function loadCourrier(page) {
+  if (page !== undefined) courrierPage = page;
+  showLoader('tbl-courrier', 7);
+  try {
+    const r = await api(`courriers?page=${courrierPage}&q=${enc(searchVal)}`);
+    if (!r.success) throw new Error(r.error);
+    const { items, total, pages } = r.data;
+    document.getElementById('tbl-courrier').innerHTML = items.length
+      ? items.map(c => `<tr${c.priorite==='tres_urgent'?' style="background:#FFF8F8"':''}>
+          <td><span class="mono">${esc(c.reference)}</span></td>
+          <td><strong>${esc(c.objet)}</strong></td>
+          <td>${esc(c.expediteur)}</td>
+          <td>${fmtDate(c.date_reception)}</td>
+          <td>${badgePriorite(c.priorite)}</td>
+          <td>${badgeStatut(c.statut)}</td>
+          <td>${c.statut!=='traite'?`<button class="btn btn-primary btn-xs" onclick="traiterCourrier(${c.id},'${esc(c.reference)}',this)">Traiter</button>`:`<button class="btn btn-outline btn-xs">👁 Voir</button>`}</td>
+        </tr>`).join('')
+      : emptyRow(7, 'Aucun courrier');
+    renderPag('pag-courrier', courrierPage, pages||1, total, p => loadCourrier(p));
+    setDbBadge(true);
+  } catch(e) {
+    document.getElementById('tbl-courrier').innerHTML = errRow(7, e.message);
+    setDbBadge(false);
+  }
+}
+
+async function traiterCourrier(id, ref, btn) {
+  btn.disabled = true; btn.textContent = '…';
+  try {
+    const r = await api(`courriers/${id}`, 'PUT', { statut: 'traite' });
+    if (r?.success) { toast(`✅ Courrier ${ref} marqué traité`, 'ok'); loadCourrier(); loadDashboard(); }
+  } catch(e) { toast('⚠️ '+e.message, 'err'); btn.disabled = false; btn.textContent = 'Traiter'; }
+}
+
+// ════════════════════════════════════════════════════════════════
+// SOUMISSION FORMULAIRES → API → MYSQL
+// ════════════════════════════════════════════════════════════════
+async function soumettreDossier(modalId, endpoint, getData) {
+  const foot = document.querySelector(`#${modalId} .modal-foot`);
+  const btn = foot?.querySelector('.btn-primary');
+  if (btn) { btn.disabled=true; btn.textContent = 'Envoi en cours…'; }
+  try {
+    const data = getData();
+    const r = await api(endpoint, 'POST', data);
+    if (r?.success) {
+      closeModal(modalId);
+      toast(`✅ ${r.data?.reference || 'Dossier'} enregistré en base de données`, 'ok');
+      loadCurrentView();
+      loadDashboard();
+    } else throw new Error(r?.error || 'Erreur inconnue');
+  } catch(e) {
+    toast(`⚠️ ${e.message || 'Connexion à la base de données impossible'}`, 'err');
+    if (btn) { btn.disabled=false; btn.textContent = '✅ Soumettre'; }
+  }
+}
+
+// Récupérer les valeurs du form naissance
+function getDossierNaissance() {
+  const modal = document.getElementById('modal-naissance');
+  const inputs = modal.querySelectorAll('input, select, textarea');
+  const vals = [...inputs].map(i => i.value);
+  return {
+    prenom_enfant: vals[0], prenom2_enfant: vals[1], nom_enfant: vals[2],
+    sexe: vals[3]==='Masculin'?'M':'F', date_naissance: vals[4],
+    heure_naissance: vals[5], lieu_naissance: vals[6],
+    nom_pere: vals[7], ddn_pere: vals[8], profession_pere: vals[9], nni_pere: vals[10],
+    nom_mere: vals[11], ddn_mere: vals[12], profession_mere: vals[13], nni_mere: vals[14],
+    nom_declarant: vals[15], qualite_declarant: vals[16], cni_declarant: vals[17], tel_declarant: vals[18]
+  };
+}
+
+// ════════════════════════════════════════════════════════════════
+// GRAPHIQUE MENSUEL DYNAMIQUE (données MySQL)
+// ════════════════════════════════════════════════════════════════
+function buildChart(data) {
+  const c = document.getElementById('dashChart'); if (!c) return;
+  const maxVal = Math.max(...data.map(d => Math.max(d.naissances||0, d.mariages||0, d.deces||0)), 1);
+  const nowIdx = new Date().getMonth(); // index mois actuel dans les 12 derniers
+
+  c.innerHTML = data.map((d, i) => {
+    const isCurrent = (i === 9); // le 10ème (index 9) est le mois courant dans le tableau des 12
+    const empty = !d.naissances && !d.mariages && !d.deces;
+    const nh = Math.round(((d.naissances||0)/maxVal)*100);
+    const mh = Math.round(((d.mariages  ||0)/maxVal)*100);
+    const dh = Math.round(((d.deces     ||0)/maxVal)*100);
+    return `<div class="chart-col${isCurrent?' current':''}">
+      ${isCurrent?`<div style="font-size:.55rem;font-weight:700;color:var(--gold);text-align:center;margin-bottom:.2rem">${d.naissances||0}</div>`:''}
+      <div class="chart-bars" style="opacity:${empty?'.12':'1'}">
+        <div class="chart-bar" style="height:${Math.max(nh,2)}%;background:${isCurrent?'#1E5FA8':'#BFDBFE'}"></div>
+        <div class="chart-bar" style="height:${Math.max(mh,2)}%;background:${isCurrent?'#6B3FA0':'#C4B5FD'}"></div>
+        <div class="chart-bar" style="height:${Math.max(dh,2)}%;background:${isCurrent?'#8B1A1A':'#FECACA'}"></div>
+      </div>
+      <div class="chart-lbl">${esc(d.mois)}${isCurrent?' ●':''}</div>
+    </div>`;
+  }).join('');
+}
+
+// ════════════════════════════════════════════════════════════════
+// ALERTES DYNAMIQUES DEPUIS DB
+// ════════════════════════════════════════════════════════════════
+function renderAlertes(alertes) {
+  const el = document.getElementById('dash-alertes');
+  if (!el) return;
+  const typeMap = { error:'alert-error', warning:'alert-warning', success:'alert-success', info:'alert-info' };
+  const icoMap  = { error:'🚨', warning:'⚠️', success:'✅', info:'ℹ️' };
+  el.innerHTML = alertes.map(a => `
+    <div class="alert ${typeMap[a.type]||'alert-info'}">
+      <span class="alert-icon">${icoMap[a.type]||'ℹ️'}</span>
+      <div><strong>${esc(a.msg)}</strong><p>${esc(a.detail||'')}</p></div>
+    </div>`).join('');
+}
+
+// ════════════════════════════════════════════════════════════════
+// ACTIVITÉ RÉCENTE DEPUIS DB
+// ════════════════════════════════════════════════════════════════
+function renderActivite(items) {
+  const el = document.getElementById('dash-activity'); if (!el) return;
+  const col = { CREATION:'#2870C2', MODIFICATION:'#D4A017', DECISION:'#1A6B3A', VALIDATION:'#1A6B3A' };
+  el.innerHTML = items.map(a => `
+    <div class="activity-item">
+      <div class="a-dot" style="background:${col[a.action]||'#8A7860'}"></div>
+      <div class="a-text">
+        <strong>${esc(a.action)} — ${esc(a.entite)} ${a.entite_id?'#'+a.entite_id:''}</strong>
+        <span>${esc(a.agent||'Système')}</span>
+      </div>
+      <div class="a-time">${timeAgo(a.cree_le)}</div>
+    </div>`).join('');
+}
+
+// ════════════════════════════════════════════════════════════════
+// BADGE CONNEXION DB (affiché en permanence)
+// ════════════════════════════════════════════════════════════════
+function setDbBadge(connected) {
+  dbConnected = connected;
+  const el = document.getElementById('db-status-badge');
+  if (!el) return;
+  if (connected) {
+    el.className = 'db-badge db-badge-ok';
+    el.innerHTML = `<span class="db-dot db-dot-ok"></span>MySQL · En ligne · Auto-refresh ${REFRESH_MS/1000}s`;
+  } else {
+    el.className = 'db-badge db-badge-off';
+    el.innerHTML = `<span class="db-dot db-dot-off"></span>Base de données hors ligne · <a href="#" onclick="retryDb()" style="color:inherit;text-decoration:underline">Reconnecter</a>`;
+  }
+}
+
+async function retryDb() {
+  toast('🔄 Reconnexion à MySQL…', 'info');
+  await loadDashboard();
+}
+
+function updateLastSync() {
+  const el = document.getElementById('last-sync');
+  if (el) el.textContent = 'Sync ' + new Date().toLocaleTimeString('fr-FR', {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+
+// ════════════════════════════════════════════════════════════════
+// RECHERCHE GLOBALE TEMPS RÉEL
+// ════════════════════════════════════════════════════════════════
+let searchTO;
+function handleSearch(val) {
+  searchVal = val;
+  clearTimeout(searchTO);
+  if (val.length === 0 || val.length >= 2) {
+    searchTO = setTimeout(() => loadCurrentView(), 350);
+  }
+}
+
+// ════════════════════════════════════════════════════════════════
+// FILTRES PILULES
+// ════════════════════════════════════════════════════════════════
+function pillSwitch(btn) {
+  btn.closest('.pill-row').querySelectorAll('.pill').forEach(p => p.classList.remove('on'));
+  btn.classList.add('on');
+  const txt = btn.textContent.toLowerCase();
+  if (currentView === 'naissances') {
+    if (txt.includes('attente')) loadNaissances('en_attente',1);
+    else if (txt.includes('valid')) loadNaissances('valide',1);
+    else loadNaissances('',1);
+  } else if (currentView === 'permis') {
+    if (txt.includes('instruction')) loadPermis('en_instruction',1);
+    else if (txt.includes('accord'))  loadPermis('accorde',1);
+    else if (txt.includes('refus'))   loadPermis('refuse',1);
+    else if (txt.includes('délai'))   loadPermis('en_instruction',1);
+    else loadPermis('',1);
+  }
+}
+
+// ════════════════════════════════════════════════════════════════
+// LOGIN / LOGOUT
+// ════════════════════════════════════════════════════════════════
+let currentRole = 'Secrétaire Général';
+
+function pickRole(btn, role) {
+  document.querySelectorAll('.role-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentRole = role;
+}
+
+async function doLogin() {
+  const btn  = document.querySelector('.btn-login-main');
+  const span = btn.querySelector('span');
+  span.textContent = 'Connexion…';
+  btn.disabled = true;
+
+  // Test connexion DB en arrière-plan
+  let dbOk = false;
+  try {
+    const pong = await api('ping');
+    dbOk = pong?.success === true;
+  } catch(e) {}
+
+  setTimeout(() => {
+    document.getElementById('login-page').style.display = 'none';
+    document.getElementById('app').style.display        = 'block';
+
+    const initials = currentRole.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+    document.getElementById('sbAvatar').textContent = initials;
+    document.getElementById('sbName').textContent   = document.getElementById('loginMat')?.value || 'Agent';
+    document.getElementById('sbRole').textContent   = currentRole;
+
+    setDate();
+    startAutoRefresh();
+
+    if (dbOk) toast('🔗 Base de données MySQL connectée avec succès', 'ok');
+    else      toast('⚠️ Base de données non accessible — mode hors-ligne', 'err');
+  }, 600);
+}
+
+function doLogout() {
+  stopAutoRefresh();
+  document.getElementById('app').style.display        = 'none';
+  document.getElementById('login-page').style.display = 'flex';
+  document.querySelector('.btn-login-main span').textContent = 'Accéder à la plateforme  →';
+  document.querySelector('.btn-login-main').disabled = false;
+  currentView = 'dashboard';
+}
+
+// ════════════════════════════════════════════════════════════════
+// MODALS
+// ════════════════════════════════════════════════════════════════
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
+    document.getElementById('notifPanel').classList.remove('open');
+  }
+});
+document.addEventListener('click', e => {
+  if (e.target.classList.contains('modal-overlay')) e.target.classList.remove('open');
+});
+
+// ════════════════════════════════════════════════════════════════
+// UTILITAIRES
+// ════════════════════════════════════════════════════════════════
+function esc(s) {
+  if (s==null) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function setEl(id, val) { const e=document.getElementById(id); if(e) e.textContent=val; }
+function enc(s) { return encodeURIComponent(s||''); }
+
+function animNum(id, target, locale=false) {
+  const el = document.getElementById(id); if (!el) return;
+  const from = parseInt(el.textContent.replace(/\s/g,''))||0;
+  const steps = 20; let i=0;
+  const iv = setInterval(() => {
+    i++;
+    const val = Math.round(from + (target-from)*(i/steps));
+    el.textContent = locale ? val.toLocaleString('fr-FR') : val;
+    if (i>=steps) clearInterval(iv);
+  }, 30);
+}
+
+function fmtDate(d) {
+  if (!d) return '—';
+  const dt = new Date(d);
+  if (isNaN(dt)) return esc(d);
+  return dt.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric'});
+}
+
+function timeAgo(s) {
+  if (!s) return '—';
+  const diff = (Date.now()-new Date(s))/1000;
+  if (diff<60) return 'Instant';
+  if (diff<3600) return Math.floor(diff/60)+'min';
+  if (diff<86400) return Math.floor(diff/3600)+'h';
+  return Math.floor(diff/86400)+'j';
+}
+
+function setDate() {
+  const el = document.getElementById('tbDate');
+  if (el) el.textContent = new Date().toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+}
+
+function badgeStatut(s) {
+  const m={en_attente:['b-amber','En attente'],valide:['b-green','Validé'],rejete:['b-red','Rejeté'],celebre:['b-green','Célébré'],brouillon:['b-gray','Brouillon'],annule:['b-red','Annulé'],recu:['b-blue','Reçu'],en_instruction:['b-amber','En instruction'],complementaire:['b-amber','Complément req.'],accorde:['b-green','Accordé'],refuse:['b-red','Refusé'],perime:['b-gray','Périmé'],non_traite:['b-amber','Non traité'],en_cours:['b-blue','En cours'],traite:['b-green','Traité'],archive:['b-gray','Archivé'],immatricule:['b-green','Immatriculé'],litige:['b-red','Litige'],domaine_public:['b-teal','Dom. public'],planifie:['b-gray','Planifié'],suspendu:['b-amber','Suspendu'],livre:['b-teal','Livré ✓']};
+  const [c,l]=m[s]||['b-gray',s||'—'];
+  return `<span class="badge ${c}">${l}</span>`;
+}
+function badgePriorite(p) {
+  const m={tres_urgent:['b-red','🚨 Très urgent'],urgent:['b-red','⚠ Urgent'],normal:['b-gray','Normal']};
+  const [c,l]=m[p]||['b-gray',p||'—'];
+  return `<span class="badge ${c}">${l}</span>`;
+}
+function fmtUsageSol(u) {
+  return {residentiel:'🏘 Résidentiel',commercial:'🏪 Commercial',industriel:'🏭 Industriel',public:'🏛 Public',agricole:'🌱 Agricole',autre:'⬜ Autre'}[u]||u||'—';
+}
+function fmtTypeProjet(t) {
+  return {voirie:'🛣 Voirie',education:'🏫 Éducation',sante:'🏥 Santé',commerce:'🏪 Commerce',sport:'⚽ Sport',culture:'🎭 Culture',eau:'💧 Eau',electricite:'⚡ Électricité',autre:'🔧 Autre'}[t]||t||'—';
+}
+
+function showLoader(id, cols) {
+  const el = document.getElementById(id); if (!el) return;
+  el.innerHTML = `<tr><td colspan="${cols}">
+    <div class="loading"><div class="spinner"></div><span>Chargement depuis MySQL…</span></div>
+  </td></tr>`;
+}
+function emptyRow(cols, msg='Aucun résultat') {
+  return `<tr><td colspan="${cols}" style="text-align:center;padding:2rem;color:var(--text3)">📂 ${msg}</td></tr>`;
+}
+function errRow(cols, msg='') {
+  return `<tr><td colspan="${cols}" style="text-align:center;padding:2rem;color:var(--danger)">
+    ⚠️ Connexion impossible à la base de données${msg?' · '+esc(msg):''}
+    <br><button class="btn btn-outline btn-sm" style="margin-top:.5rem" onclick="retryDb()">🔄 Réessayer</button>
+  </td></tr>`;
+}
+
+function renderPag(id, page, pages, total, onPage) {
+  const el = document.getElementById(id); if (!el) return;
+  if (!pages || pages <= 1) {
+    el.innerHTML = `<span>Total : <strong>${(total||0).toLocaleString('fr-FR')}</strong> enregistrements</span><div></div>`;
+    return;
+  }
+  let btns = '';
+  if (page > 1) btns += `<button class="btn btn-outline btn-xs" onclick="(${onPage.toString()})(${page-1})">← Préc.</button>`;
+  for (let i=Math.max(1,page-2); i<=Math.min(pages,page+2); i++)
+    btns += `<button class="btn ${i===page?'btn-primary':'btn-outline'} btn-xs" onclick="(${onPage.toString()})(${i})">${i}</button>`;
+  if (page<pages) btns += `<button class="btn btn-outline btn-xs" onclick="(${onPage.toString()})(${page+1})">Suiv. →</button>`;
+  el.innerHTML = `<span>Total : <strong>${total.toLocaleString('fr-FR')}</strong></span><div style="display:flex;gap:.4rem">${btns}</div>`;
+}
+
+function toggleNotif() { document.getElementById('notifPanel').classList.toggle('open'); }
+
+function showTracking() {
+  const r = document.getElementById('trackResult');
+  if (r) r.style.display = 'block';
+}
+
+// ════════════════════════════════════════════════════════════════
+// TOAST
+// ════════════════════════════════════════════════════════════════
+function toast(msg, type='ok') {
+  const wrap = document.getElementById('toastWrap');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.innerHTML = `<span>${msg}</span>`;
+  wrap.appendChild(t);
+  setTimeout(() => { t.style.transition='all .3s'; t.style.opacity='0'; t.style.transform='translateX(20px)'; setTimeout(()=>t.remove(),300); }, 3500);
+}
+</script>
+</body>
+</html>

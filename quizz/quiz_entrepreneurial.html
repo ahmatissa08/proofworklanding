@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz — Culture Entrepreneuriale</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131a;
+    --surface2: #1c1c28;
+    --border: #2a2a3d;
+    --accent: #7c3aed;
+    --accent2: #06b6d4;
+    --green: #10b981;
+    --red: #ef4444;
+    --text: #f0f0f8;
+    --muted: #6b7280;
+    --highlight: #a78bfa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated bg */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: 
+      radial-gradient(ellipse at 20% 20%, rgba(124,58,237,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(6,182,212,0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    padding: 3rem 0 2.5rem;
+  }
+
+  .badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    background: rgba(6,182,212,0.08);
+    border: 1px solid rgba(6,182,212,0.2);
+    padding: 0.35rem 0.9rem;
+    border-radius: 2px;
+    margin-bottom: 1.2rem;
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #f0f0f8 0%, var(--highlight) 60%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.6rem;
+  }
+
+  .subtitle {
+    font-size: 0.95rem;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  /* Mode selector */
+  .mode-bar {
+    display: flex;
+    gap: 0.5rem;
+    margin: 2rem 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.4rem;
+  }
+
+  .mode-btn {
+    flex: 1;
+    padding: 0.6rem 1rem;
+    border: none;
+    border-radius: 5px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: transparent;
+    color: var(--muted);
+  }
+
+  .mode-btn.active {
+    background: var(--accent);
+    color: white;
+  }
+
+  .mode-btn:hover:not(.active) {
+    background: var(--surface2);
+    color: var(--text);
+  }
+
+  /* Progress */
+  .progress-area {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 4px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+
+  .progress-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* Score pill */
+  .score-pill {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .pill {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.7rem 1rem;
+    text-align: center;
+  }
+
+  .pill-val {
+    font-size: 1.4rem;
+    font-weight: 800;
+  }
+
+  .pill-label {
+    font-size: 0.7rem;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .pill.good .pill-val { color: var(--green); }
+  .pill.bad .pill-val { color: var(--red); }
+  .pill.neutral .pill-val { color: var(--highlight); }
+
+  /* Question Card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    animation: slideIn 0.3s ease;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.2rem;
+  }
+
+  .q-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent2);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .q-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    background: var(--surface2);
+    padding: 0.25rem 0.6rem;
+    border-radius: 3px;
+  }
+
+  .q-text {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+
+  /* MCQ Options */
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.85rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.18s;
+    background: var(--surface2);
+    font-size: 0.93rem;
+    font-weight: 500;
+    color: var(--text);
+    user-select: none;
+  }
+
+  .option:hover:not(.disabled) {
+    border-color: var(--accent);
+    background: rgba(124,58,237,0.08);
+  }
+
+  .option.selected {
+    border-color: var(--accent);
+    background: rgba(124,58,237,0.12);
+  }
+
+  .option.correct {
+    border-color: var(--green);
+    background: rgba(16,185,129,0.1);
+    color: var(--green);
+  }
+
+  .option.wrong {
+    border-color: var(--red);
+    background: rgba(239,68,68,0.08);
+    color: var(--red);
+  }
+
+  .option.show-correct {
+    border-color: var(--green);
+    background: rgba(16,185,129,0.08);
+  }
+
+  .opt-letter {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 500;
+    min-width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    opacity: 0.7;
+  }
+
+  /* Open question */
+  .open-area {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .hint-box {
+    background: rgba(6,182,212,0.06);
+    border: 1px solid rgba(6,182,212,0.15);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: #94a3b8;
+  }
+
+  .hint-box strong {
+    color: var(--accent2);
+    display: block;
+    margin-bottom: 0.4rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .hint-box ul {
+    padding-left: 1.2rem;
+  }
+
+  .hint-box li { margin-bottom: 0.25rem; }
+
+  /* Buttons */
+  .actions {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.4rem;
+    border-radius: 7px;
+    border: none;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+  }
+  .btn-primary:hover { background: #6d28d9; transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--accent); }
+
+  .btn-reveal {
+    background: rgba(6,182,212,0.1);
+    color: var(--accent2);
+    border: 1px solid rgba(6,182,212,0.25);
+  }
+  .btn-reveal:hover { background: rgba(6,182,212,0.18); }
+
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* Feedback */
+  .feedback {
+    margin-top: 1rem;
+    padding: 1rem 1.2rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    animation: fadeIn 0.3s ease;
+    display: none;
+  }
+
+  .feedback.visible { display: block; }
+
+  .feedback.correct-fb {
+    background: rgba(16,185,129,0.08);
+    border: 1px solid rgba(16,185,129,0.25);
+    color: #6ee7b7;
+  }
+
+  .feedback.wrong-fb {
+    background: rgba(239,68,68,0.07);
+    border: 1px solid rgba(239,68,68,0.2);
+    color: #fca5a5;
+  }
+
+  .feedback strong { display: block; margin-bottom: 0.3rem; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Results screen */
+  #results-screen {
+    display: none;
+    text-align: center;
+    animation: slideIn 0.4s ease;
+  }
+
+  .result-score {
+    font-size: 5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--highlight), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin: 1.5rem 0 0.5rem;
+  }
+
+  .result-label {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .result-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .result-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem;
+  }
+
+  .result-card .val {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.3rem;
+  }
+
+  .result-card .lbl {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .result-card.rc-good { border-color: rgba(16,185,129,0.3); }
+  .result-card.rc-good .val { color: var(--green); }
+  .result-card.rc-bad { border-color: rgba(239,68,68,0.3); }
+  .result-card.rc-bad .val { color: var(--red); }
+  .result-card.rc-pct { border-color: rgba(124,58,237,0.3); }
+  .result-card.rc-pct .val { color: var(--highlight); }
+
+  .review-list {
+    text-align: left;
+    margin-top: 1.5rem;
+  }
+
+  .review-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 0.7rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .review-item.ri-wrong { border-left: 3px solid var(--red); }
+  .review-item.ri-right { border-left: 3px solid var(--green); }
+
+  .ri-q { color: var(--muted); margin-bottom: 0.4rem; font-size: 0.82rem; }
+  .ri-ans { font-weight: 600; }
+  .ri-correct { color: var(--green); font-size: 0.85rem; margin-top: 0.2rem; }
+  .ri-wrong-txt { color: var(--red); font-size: 0.85rem; }
+
+  /* Filter buttons */
+  .filter-bar {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    padding: 0.4rem 0.9rem;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .filter-btn.active {
+    border-color: var(--accent);
+    background: rgba(124,58,237,0.15);
+    color: var(--highlight);
+  }
+
+  /* Divider */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2rem 0;
+  }
+
+  /* Emoji */
+  .emoji { font-style: normal; }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    .result-grid { grid-template-columns: 1fr 1fr; }
+    .score-pill { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <header>
+    <div class="badge">Mundiapolis · M1 DS&IA</div>
+    <h1>Culture Entrepreneuriale</h1>
+    <p class="subtitle">42 questions · QCM + Réponses ouvertes · Préparation examen final</p>
+  </header>
+
+  <div id="quiz-screen">
+    <div class="mode-bar">
+      <button class="mode-btn active" onclick="setMode('all')">Tout (42)</button>
+      <button class="mode-btn" onclick="setMode('mcq')">QCM uniquement</button>
+      <button class="mode-btn" onclick="setMode('open')">Questions ouvertes</button>
+      <button class="mode-btn" onclick="setMode('random')">Aléatoire (15)</button>
+    </div>
+
+    <div class="score-pill">
+      <div class="pill good"><div class="pill-val" id="score-correct">0</div><div class="pill-label">✓ Correctes</div></div>
+      <div class="pill bad"><div class="pill-val" id="score-wrong">0</div><div class="pill-label">✗ Erreurs</div></div>
+      <div class="pill neutral"><div class="pill-val" id="score-pct">0%</div><div class="pill-label">Score</div></div>
+    </div>
+
+    <div class="progress-area">
+      <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      <span class="progress-label" id="progress-label">0 / 0</span>
+    </div>
+
+    <div id="question-container"></div>
+
+    <div class="actions" id="action-bar">
+      <button class="btn btn-primary" id="btn-validate" onclick="validate()">Valider</button>
+      <button class="btn btn-secondary" id="btn-next" onclick="nextQuestion()" style="display:none">Question suivante →</button>
+      <button class="btn btn-reveal" id="btn-reveal" onclick="revealAnswer()" style="display:none">Voir la réponse</button>
+    </div>
+  </div>
+
+  <div id="results-screen">
+    <div class="badge">Session terminée</div>
+    <div class="result-score" id="final-pct">—</div>
+    <div class="result-label" id="final-msg"></div>
+
+    <div class="result-grid">
+      <div class="result-card rc-good"><div class="val" id="f-correct">0</div><div class="lbl">Correctes</div></div>
+      <div class="result-card rc-bad"><div class="val" id="f-wrong">0</div><div class="lbl">Erreurs</div></div>
+      <div class="result-card rc-pct"><div class="val" id="f-total">0</div><div class="lbl">Questions</div></div>
+    </div>
+
+    <div class="actions" style="justify-content:center;margin-bottom:2rem">
+      <button class="btn btn-primary" onclick="restartSame()">↺ Recommencer</button>
+      <button class="btn btn-secondary" onclick="restartAll()">Nouveau quiz</button>
+    </div>
+
+    <hr class="divider">
+    <div class="review-list" id="review-list"></div>
+  </div>
+
+</div>
+
+<script>
+const ALL_QUESTIONS = [
+  // MCQ Q1–Q11
+  {
+    id: 1, type: 'mcq',
+    text: "L'entrepreneuriat se définit comme :",
+    options: ["Une activité administrative","Un processus de création et de gestion d'une activité innovante","Une stratégie marketing","Une fonction financière"],
+    correct: 1
+  },
+  {
+    id: 2, type: 'mcq',
+    text: "Une startup se caractérise par :",
+    options: ["Une faible croissance","Une innovation et un fort potentiel de croissance","Une activité locale stable","Une structure publique"],
+    correct: 1
+  },
+  {
+    id: 3, type: 'mcq',
+    text: "L'intrapreneuriat correspond à :",
+    options: ["Créer une entreprise","Innover dans une entreprise existante","Investir en bourse","Copier un modèle"],
+    correct: 1
+  },
+  {
+    id: 4, type: 'mcq',
+    text: "Le growth mindset signifie :",
+    options: ["Refuser le changement","La capacité d'apprentissage et d'adaptation","Éviter les risques","Copier les autres"],
+    correct: 1
+  },
+  {
+    id: 5, type: 'mcq',
+    text: "L'entrepreneur privilégie :",
+    options: ["Sécurité","Salaire fixe","Opportunité","Routine"],
+    correct: 2
+  },
+  {
+    id: 6, type: 'mcq',
+    text: "Une caractéristique clé de l'ingénieur entrepreneur :",
+    options: ["Passivité","Innovation","Routine","Dépendance"],
+    correct: 1
+  },
+  {
+    id: 7, type: 'mcq',
+    text: "Le sens commercial permet :",
+    options: ["Identifier des opportunités","Programmer","Gérer un serveur","Créer un logo"],
+    correct: 0
+  },
+  {
+    id: 8, type: 'mcq',
+    text: "L'innovation incrémentale représente une forme de :",
+    options: ["Rupture totale","Invention","Imitation","Amélioration progressive"],
+    correct: 3
+  },
+  {
+    id: 9, type: 'mcq',
+    text: "L'innovation radicale correspond à :",
+    options: ["Amélioration légère","Changement majeur","Marketing","Organisation"],
+    correct: 1
+  },
+  {
+    id: 10, type: 'mcq',
+    text: "Le design thinking est :",
+    options: ["Une méthode centrée sur l'utilisateur","Une méthode comptable","Une stratégie juridique","Une technique marketing"],
+    correct: 0
+  },
+  {
+    id: 11, type: 'mcq',
+    text: "Les 4P du marketing incluent :",
+    options: ["Produit, Prix, Place, Promotion","Produit, Plan, Profit, Public","Prix, Personnel, Process, Produit","Produit, Process, Promotion, Plan"],
+    correct: 0
+  },
+  // Open Q12–Q20
+  {
+    id: 12, type: 'open',
+    text: "Quelle est la différence entre un profil entrepreneur et un profil salarié ?",
+    answer: "Profil Entrepreneur : forte capacité de prise de risque, aptitude à saisir les opportunités.\nProfil Salarié : cherche la stabilité, la sécurité d'emploi et le revenu fixe.",
+    points: ["Entrepreneur : prise de risque + saisir les opportunités","Salarié : stabilité, sécurité, revenu fixe"]
+  },
+  {
+    id: 13, type: 'open',
+    text: "Citer deux types d'entrepreneuriat.",
+    answer: "Les 4 formes : Startup, social, imitation, intrapreneuriat.",
+    points: ["Startup","Social","Imitation","Intrapreneuriat"]
+  },
+  {
+    id: 14, type: 'open',
+    text: "Qu'est-ce qu'une proposition de valeur ?",
+    answer: "La proposition de valeur représente une solution apportée à un problème client.",
+    points: ["Solution à un problème client","Ce qui différencie le produit/service"]
+  },
+  {
+    id: 15, type: 'open',
+    text: "Quelle est la différence entre invention et innovation ?",
+    answer: "Invention = idée nouvelle\nInnovation = application de l'idée + création de valeur",
+    points: ["Invention = idée","Innovation = application + valeur"]
+  },
+  {
+    id: 16, type: 'open',
+    text: "Citer 2 types d'innovation.",
+    answer: "Innovation Produit, Innovation Procédé, Innovation Organisationnelle (au choix).",
+    points: ["Innovation Produit","Innovation Procédé","Innovation Organisationnelle"]
+  },
+  {
+    id: 17, type: 'open',
+    text: "Quelles sont les étapes d'une étude de marché ?",
+    answer: "1. Définir l'objectif\n2. Analyser la demande\n3. Étudier l'offre\n4. Réaliser un benchmark de la concurrence",
+    points: ["Définir objectif","Analyser demande","Étudier offre","Benchmark concurrence"]
+  },
+  {
+    id: 18, type: 'open',
+    text: "Pourquoi segmenter le marché ?",
+    answer: "Pour mieux cibler les clients en divisant le marché en groupes homogènes selon leurs besoins.",
+    points: ["Mieux cibler les clients","Groupes homogènes","Adapter l'offre"]
+  },
+  {
+    id: 19, type: 'open',
+    text: "Qu'est-ce que le branding ?",
+    answer: "Ensemble des actions menées pour construire une bonne image de marque d'un produit ou service.",
+    points: ["Image de marque","Actions de communication","Identité visuelle et valeurs"]
+  },
+  {
+    id: 20, type: 'open',
+    text: "Citer les 9 blocs du Business Model Canvas.",
+    answer: "1. Partenaires clés\n2. Activités clés\n3. Ressources clés\n4. Proposition de valeur\n5. Produit/service\n6. Cible visée\n7. Canaux de communication\n8. Structure de revenus\n9. Viabilité financière",
+    points: ["Partenaires clés","Activités clés","Ressources clés","Proposition de valeur","Relation client","Canaux","Segments clients","Revenus","Coûts"]
+  },
+  // MCQ Q21–Q28 + Q30 + Q32–Q33 + Q35–Q36 + Q42
+  {
+    id: 21, type: 'mcq',
+    text: "Le mindset entrepreneurial est :",
+    options: ["Un ensemble de compétences techniques","Une manière de penser orientée opportunités","Une méthode financière","Un outil marketing"],
+    correct: 1
+  },
+  {
+    id: 22, type: 'mcq',
+    text: "Le leadership entrepreneurial permet :",
+    options: ["D'éviter les risques","D'augmenter la production","De réduire les coûts","De motiver et fédérer une équipe"],
+    correct: 3
+  },
+  {
+    id: 23, type: 'mcq',
+    text: "L'innovation de rupture implique :",
+    options: ["Une amélioration mineure","Une baisse des coûts","Une stratégie marketing","Une transformation majeure du marché"],
+    correct: 3
+  },
+  {
+    id: 24, type: 'mcq',
+    text: "L'objectif principal d'une étude de marché est :",
+    options: ["Comprendre le besoin du client","Produire plus","Recruter","Financer"],
+    correct: 0
+  },
+  {
+    id: 25, type: 'mcq',
+    text: "Le benchmark concurrentiel permet de :",
+    options: ["Produire plus pour couvrir les besoins du marché","Financer certaines activités","Comparer les offres existantes","Recruter plus de personnel"],
+    correct: 2
+  },
+  {
+    id: 26, type: 'mcq',
+    text: "Le Marketing consiste à :",
+    options: ["Générer des solutions nouvelles","Diviser le marché en groupes homogènes","Trouver une solution à un problème client","Identifier et satisfaire les besoins clients"],
+    correct: 3
+  },
+  {
+    id: 27, type: 'open',
+    text: "Donnez une définition de la stratégie commerciale.",
+    answer: "La stratégie commerciale regroupe l'ensemble des moyens marketing et commerciaux utilisés par l'entreprise pour atteindre les objectifs commerciaux fixés. Élément essentiel d'un business plan ou plan de développement.",
+    points: ["Moyens marketing et commerciaux","Atteindre les objectifs commerciaux","Élément du business plan"]
+  },
+  {
+    id: 28, type: 'mcq',
+    text: "La faisabilité économique permet de :",
+    options: ["Analyser les coûts et revenus","Étudier la concurrence","Créer un produit","Recruter"],
+    correct: 0
+  },
+  {
+    id: 29, type: 'open',
+    text: "Citez les 5 types de faisabilité d'un projet.",
+    answer: "1. Faisabilité technique\n2. Faisabilité organisationnelle\n3. Faisabilité économique\n4. Faisabilité commerciale\n5. Faisabilité juridique & réglementaire",
+    points: ["Technique","Organisationnelle","Économique","Commerciale","Juridique & réglementaire"]
+  },
+  {
+    id: 30, type: 'mcq',
+    text: "La propriété intellectuelle consiste à protéger :",
+    options: ["Les employés","Les idées et innovations","Les clients","Les fournisseurs"],
+    correct: 1
+  },
+  {
+    id: 31, type: 'open',
+    text: "Quels sont les 4 types de protection de la propriété intellectuelle ? Développez chaque type.",
+    answer: "1. Brevet : protection juridique pour les inventions\n2. Droit d'auteur : protège les œuvres de création (écrits, tableaux, photos…)\n3. Marque de commerce : mot, dessin ou symbole qui distingue un produit/marque\n4. Secret industriel : informations confidentielles à valeur concurrentielle (algorithmes, formules)",
+    points: ["Brevet = inventions","Droit d'auteur = œuvres créatives","Marque de commerce = symbole distinctif","Secret industriel = infos confidentielles"]
+  },
+  {
+    id: 32, type: 'mcq',
+    text: "Les fonds propres pour le financement d'un projet correspondent à :",
+    options: ["Un crédit bancaire","Un investissement externe","L'argent personnel de l'entrepreneur","Une subvention"],
+    correct: 2
+  },
+  {
+    id: 33, type: 'mcq',
+    text: "Le financement externe d'un projet inclut :",
+    options: ["Épargne personnelle","Apport personnel","Crédit bancaire et investisseurs","Autofinancement"],
+    correct: 2
+  },
+  {
+    id: 34, type: 'open',
+    text: "Citez les principales catégories de financement de projet.",
+    answer: "1. Financement interne\n2. Financement externe non dilutif (dette)\n3. Financement externe dilutif (capital)\n4. Financement public\n5. Financement alternatif",
+    points: ["Financement interne","Dette (non dilutif)","Capital (dilutif)","Public","Alternatif"]
+  },
+  {
+    id: 35, type: 'mcq',
+    text: "Un investisseur en capital risque (venture capital) cherche principalement :",
+    options: ["Sécurité","Retour sur investissement","Stabilité","Rendement élevé"],
+    correct: 3
+  },
+  {
+    id: 36, type: 'mcq',
+    text: "Le crowdfunding consiste à :",
+    options: ["Lever des fonds auprès d'un grand nombre de personnes","Emprunter à la banque","Financer par l'État","Autofinancer"],
+    correct: 0
+  },
+  {
+    id: 37, type: 'open',
+    text: "Qu'est-ce qu'un seuil de rentabilité ?",
+    answer: "Le seuil de rentabilité (point mort) correspond au niveau de ventes nécessaire pour couvrir l'ensemble des coûts. Au-delà de ce seuil, l'entreprise commence à générer des profits.",
+    points: ["Niveau de ventes pour couvrir tous les coûts","= point mort","Au-delà → bénéfice"]
+  },
+  {
+    id: 38, type: 'open',
+    text: "Donnez une définition du budget prévisionnel.",
+    answer: "Document de gestion comptable regroupant, sur une période donnée (exercice comptable), les recettes et dépenses attendues.",
+    points: ["Document comptable","Recettes et dépenses prévues","Sur une période donnée"]
+  },
+  {
+    id: 39, type: 'open',
+    text: "Proposer deux sources de financement pour une startup digitale.",
+    answer: "Business Angels et Crowdfunding.",
+    points: ["Business Angels","Crowdfunding"]
+  },
+  {
+    id: 40, type: 'open',
+    text: "Quel est le lien entre Business Model et financement ?",
+    answer: "Le modèle économique permet de montrer la viabilité du projet et rassure les financeurs.",
+    points: ["Montre la viabilité du projet","Rassure les investisseurs/financeurs"]
+  },
+  {
+    id: 41, type: 'open',
+    text: "Identifier trois besoins financiers d'un projet.",
+    answer: "Investissement initial, Marketing, Charges fixes.",
+    points: ["Investissement initial","Marketing","Charges fixes"]
+  },
+  {
+    id: 42, type: 'mcq',
+    text: "Le choix du mode de financement dépend :",
+    options: ["Du type de projet et du risque","Des charges fixes du projet","Des partenaires","Du hasard"],
+    correct: 0
+  }
+];
+
+let queue = [];
+let current = 0;
+let answered = false;
+let correctCount = 0;
+let wrongCount = 0;
+let userAnswers = [];
+let currentMode = 'all';
+let selectedOption = null;
+let revealed = false;
+
+function setMode(mode) {
+  currentMode = mode;
+  document.querySelectorAll('.mode-btn').forEach((b, i) => {
+    b.classList.toggle('active', ['all','mcq','open','random'][i] === mode);
+  });
+  restart();
+}
+
+function restart() {
+  let base = [...ALL_QUESTIONS];
+  if (currentMode === 'mcq') base = base.filter(q => q.type === 'mcq');
+  else if (currentMode === 'open') base = base.filter(q => q.type === 'open');
+  else if (currentMode === 'random') {
+    base = base.sort(() => Math.random() - 0.5).slice(0, 15);
+  }
+  queue = base;
+  current = 0;
+  correctCount = 0;
+  wrongCount = 0;
+  userAnswers = [];
+  document.getElementById('results-screen').style.display = 'none';
+  document.getElementById('quiz-screen').style.display = 'block';
+  updateScore();
+  renderQuestion();
+}
+
+function renderQuestion() {
+  if (current >= queue.length) {
+    showResults();
+    return;
+  }
+  answered = false;
+  selectedOption = null;
+  revealed = false;
+  const q = queue[current];
+  const container = document.getElementById('question-container');
+
+  let html = `<div class="card">
+    <div class="q-meta">
+      <span class="q-num">Question ${current + 1} / ${queue.length}</span>
+      <span class="q-type">${q.type === 'mcq' ? 'QCM' : 'Ouverte'}</span>
+    </div>
+    <div class="q-text">${q.text}</div>`;
+
+  if (q.type === 'mcq') {
+    html += `<div class="options" id="options">`;
+    const letters = ['A','B','C','D'];
+    q.options.forEach((opt, i) => {
+      html += `<div class="option" id="opt-${i}" onclick="selectOption(${i})">
+        <span class="opt-letter">${letters[i]}</span>
+        <span>${opt}</span>
+      </div>`;
+    });
+    html += `</div>`;
+  } else {
+    html += `<div class="open-area">
+      <div class="hint-box" id="answer-box" style="display:none">
+        <strong>Réponse attendue</strong>
+        ${formatAnswer(q)}
+      </div>
+    </div>`;
+  }
+
+  html += `<div class="feedback" id="feedback"></div>`;
+  html += `</div>`;
+  container.innerHTML = html;
+
+  // Update buttons
+  document.getElementById('btn-validate').style.display = q.type === 'mcq' ? 'inline-flex' : 'none';
+  document.getElementById('btn-next').style.display = 'none';
+  document.getElementById('btn-reveal').style.display = q.type === 'open' ? 'inline-flex' : 'none';
+  document.getElementById('btn-validate').disabled = true;
+
+  updateProgress();
+}
+
+function formatAnswer(q) {
+  if (q.points) {
+    return `<div style="margin-bottom:0.5rem">${q.answer.replace(/\n/g, '<br>')}</div>
+    <ul>${q.points.map(p => `<li>${p}</li>`).join('')}</ul>`;
+  }
+  return q.answer.replace(/\n/g, '<br>');
+}
+
+function selectOption(i) {
+  if (answered) return;
+  selectedOption = i;
+  document.querySelectorAll('.option').forEach((el, idx) => {
+    el.classList.toggle('selected', idx === i);
+  });
+  document.getElementById('btn-validate').disabled = false;
+}
+
+function validate() {
+  if (answered) return;
+  const q = queue[current];
+  answered = true;
+
+  if (q.type === 'mcq') {
+    if (selectedOption === null) return;
+    const opts = document.querySelectorAll('.option');
+    const letters = ['A','B','C','D'];
+    const isCorrect = selectedOption === q.correct;
+
+    opts.forEach((el, i) => {
+      el.classList.add('disabled');
+      if (i === q.correct) el.classList.add('correct');
+      else if (i === selectedOption && !isCorrect) el.classList.add('wrong');
+    });
+
+    const fb = document.getElementById('feedback');
+    if (isCorrect) {
+      correctCount++;
+      fb.className = 'feedback correct-fb visible';
+      fb.innerHTML = `<strong>✓ Correct !</strong>`;
+    } else {
+      wrongCount++;
+      fb.className = 'feedback wrong-fb visible';
+      fb.innerHTML = `<strong>✗ Incorrect</strong> La bonne réponse était : <strong>${letters[q.correct]}. ${q.options[q.correct]}</strong>`;
+    }
+
+    userAnswers.push({ q, userAnswer: q.options[selectedOption], correct: isCorrect, type: 'mcq' });
+    updateScore();
+    document.getElementById('btn-next').style.display = 'inline-flex';
+  }
+}
+
+function revealAnswer() {
+  const q = queue[current];
+  if (!revealed) {
+    revealed = true;
+    document.getElementById('answer-box').style.display = 'block';
+    document.getElementById('btn-reveal').textContent = '✓ Je savais';
+    document.getElementById('btn-reveal').onclick = () => markOpen(true);
+    // Add wrong button
+    const bar = document.getElementById('action-bar');
+    const wrongBtn = document.createElement('button');
+    wrongBtn.className = 'btn btn-secondary';
+    wrongBtn.style.borderColor = 'rgba(239,68,68,0.4)';
+    wrongBtn.style.color = '#fca5a5';
+    wrongBtn.textContent = '✗ Je ne savais pas';
+    wrongBtn.onclick = () => markOpen(false);
+    wrongBtn.id = 'btn-wrong-open';
+    bar.appendChild(wrongBtn);
+  }
+}
+
+function markOpen(isCorrect) {
+  if (answered) return;
+  answered = true;
+  const q = queue[current];
+  if (isCorrect) correctCount++;
+  else wrongCount++;
+  userAnswers.push({ q, correct: isCorrect, type: 'open' });
+  updateScore();
+
+  const fb = document.getElementById('feedback');
+  if (isCorrect) {
+    fb.className = 'feedback correct-fb visible';
+    fb.innerHTML = '<strong>✓ Bien joué !</strong>';
+  } else {
+    fb.className = 'feedback wrong-fb visible';
+    fb.innerHTML = '<strong>Revoyez ce concept pour l\'examen.</strong>';
+  }
+
+  document.getElementById('btn-reveal').style.display = 'none';
+  const wb = document.getElementById('btn-wrong-open');
+  if (wb) wb.remove();
+  document.getElementById('btn-next').style.display = 'inline-flex';
+}
+
+function nextQuestion() {
+  current++;
+  renderQuestion();
+}
+
+function updateScore() {
+  const total = correctCount + wrongCount;
+  document.getElementById('score-correct').textContent = correctCount;
+  document.getElementById('score-wrong').textContent = wrongCount;
+  document.getElementById('score-pct').textContent = total > 0 ? Math.round(correctCount / total * 100) + '%' : '0%';
+}
+
+function updateProgress() {
+  const pct = queue.length > 0 ? (current / queue.length * 100) : 0;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = `${current} / ${queue.length}`;
+}
+
+function showResults() {
+  document.getElementById('quiz-screen').style.display = 'none';
+  const res = document.getElementById('results-screen');
+  res.style.display = 'block';
+
+  const total = queue.length;
+  const pct = Math.round(correctCount / total * 100);
+
+  document.getElementById('final-pct').textContent = pct + '%';
+  document.getElementById('f-correct').textContent = correctCount;
+  document.getElementById('f-wrong').textContent = wrongCount;
+  document.getElementById('f-total').textContent = total;
+
+  let msg = '';
+  if (pct >= 80) msg = '🏆 Excellent ! Tu es prêt(e) pour l\'examen.';
+  else if (pct >= 60) msg = '👍 Bien ! Revois les erreurs pour viser l\'excellence.';
+  else msg = '📚 Continue à réviser, tu vas y arriver !';
+  document.getElementById('final-msg').textContent = msg;
+
+  // Review
+  const rev = document.getElementById('review-list');
+  rev.innerHTML = '<div style="font-size:1rem;font-weight:700;margin-bottom:1rem">Révision détaillée</div>';
+  userAnswers.forEach((ua, i) => {
+    const cls = ua.correct ? 'ri-right' : 'ri-wrong';
+    const icon = ua.correct ? '✓' : '✗';
+    let ans = '';
+    if (ua.type === 'open') {
+      ans = `<div class="ri-correct">${ua.q.answer.split('\n')[0]}</div>`;
+    } else {
+      ans = ua.correct
+        ? `<div class="ri-ans" style="color:var(--green)">${icon} ${ua.userAnswer}</div>`
+        : `<div class="ri-wrong-txt">${icon} ${ua.userAnswer}</div><div class="ri-correct">✓ ${ua.q.options[ua.q.correct]}</div>`;
+    }
+    rev.innerHTML += `<div class="review-item ${cls}">
+      <div class="ri-q">Q${ua.q.id} · ${ua.q.type === 'mcq' ? 'QCM' : 'Ouverte'}</div>
+      <div style="font-size:0.87rem;color:var(--muted);margin-bottom:0.4rem">${ua.q.text}</div>
+      ${ans}
+    </div>`;
+  });
+}
+
+function restartSame() {
+  document.getElementById('results-screen').style.display = 'none';
+  restart();
+}
+
+function restartAll() {
+  document.getElementById('results-screen').style.display = 'none';
+  setMode('all');
+}
+
+// Init
+restart();
+</script>
+</body>
+</html>
